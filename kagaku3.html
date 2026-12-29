@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>化学基礎③：同素体・炎色反応・沈殿反応</title>
+    <style>
+        :root {
+            --primary: #1a3a6b;
+            --accent: #F5A623;
+            --bg: #f4f6fb;
+            --correct: #d4edda;
+            --wrong: #f8d7da;
+            --drop-bg: #fff9c4;
+        }
+        body { font-family: 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; background: var(--bg); margin: 0; padding: 0; overflow-x: hidden; }
+        .page-nav { background: #fff; padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .nav-btn { text-decoration: none; padding: 8px 15px; background: #eee; color: #333; border-radius: 4px; font-size: 0.85em; font-weight: bold; border: 1px solid #ccc; transition: 0.2s; }
+        .nav-btn:hover { background: #ddd; }
+        .nav-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .sticky-header { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 1000; border-bottom: 2px solid #ddd; }
+        .challenge-panel { background: var(--primary); color: #fff; padding: 10px; border-radius: 8px; display: flex; justify-content: space-around; align-items: center; max-width: 1050px; margin: 0 auto 8px; }
+        .timer { font-size: 1.5em; color: var(--accent); font-family: monospace; }
+        .word-bank-container { background: #eee; padding: 12px; border-radius: 8px; border: 1px solid #ccc; max-width: 1050px; margin: 0 auto; }
+        .word-bank { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+        .drag-item { background: #fff; color: #cc0000; border: 1px solid #333; padding: 4px 12px; cursor: pointer; font-weight: bold; font-size: 0.9em; border-radius: 3px; }
+        .drag-item.selected { background: var(--accent); color: #333; }
+        .container { max-width: 1050px; margin: 20px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .section-box { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .section-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; border-left: 6px solid var(--primary); padding-left: 10px; color: var(--primary); }
+        .drop-zone { display: inline-block; min-width: 80px; height: 1.5em; background: var(--drop-bg); border: 1px solid #999; vertical-align: middle; cursor: pointer; text-align: center; font-weight: bold; color: #cc0000; padding: 2px 6px; white-space: nowrap; border-radius: 3px; }
+        .drop-zone.correct { background: var(--correct) !important; color: #155724 !important; }
+        .drop-zone.wrong { background: var(--wrong) !important; color: #721c24 !important; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #999; padding: 10px 12px; vertical-align: middle; line-height: 1.8; }
+        th { background: #e8edf5; font-weight: bold; text-align: center; }
+        td { text-align: center; }
+        td.left { text-align: left; }
+        .point-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px; padding: 10px 15px; margin: 10px 0; }
+        .sub-title { font-weight: bold; margin-top: 15px; margin-bottom: 5px; color: #333; }
+        .controls { text-align: center; margin-top: 30px; padding-bottom: 80px; }
+        .main-btn { padding: 14px 28px; font-size: 1.05rem; cursor: pointer; border: none; border-radius: 8px; font-weight: bold; color: white; margin: 6px 8px; }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+        /* ── 赤シート ── */
+        .sheet-bar { position: sticky; top: 0; z-index: 1000; background: var(--primary); color: #fff; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+        .sheet-bar .sb-title { font-weight: bold; font-size: .9em; width: 100%; text-align: center; }
+        .sheet-bar .sb-hint { font-size: .78em; opacity: .9; width: 100%; text-align: center; }
+        .sheet-btn, .voice-btn { font-family: inherit; font-size: .92em; font-weight: bold; padding: 8px 16px; border-radius: 30px; border: 2px solid #fff; background: #e2746a; color: #fff; cursor: pointer; }
+        .sheet-btn.off, .voice-btn.off { background: #fff; color: var(--primary); }
+        .voice-btn { background: #16a34a; }
+        .rs { color: #cc0000; font-weight: bold; border-radius: 3px; padding: 0 3px; cursor: pointer; display: inline-block; white-space: nowrap; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+        body.sheet-on .rs:not(.peek) { color: transparent; background: #e2746a; user-select: none; -webkit-user-select: none; }
+        body.sheet-on .rs.peek { background: #fde2df; }
+        @media (max-width: 760px) {
+            div[style*="position:relative"] > div[style*="position:absolute"] { position: static !important; margin-top: 8px; font-size: .9em !important; }
+        }
+        /* ── 4択ミニテスト ── */
+        .mt-box { margin-top: 30px; padding: 20px; border: 2px solid var(--accent); border-radius: 10px; background: #fffaf0; }
+        .mt-head { font-size: 1.15rem; font-weight: bold; color: #b45309; margin-bottom: 6px; }
+        .mt-lead { font-size: .88em; color: #555; margin-bottom: 14px; }
+        .q4 { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #e5c07b; }
+        .q4:last-of-type { border-bottom: none; }
+        .q4-stem { font-weight: bold; line-height: 1.7; margin-bottom: 8px; }
+        .q4-num { display: inline-block; background: var(--primary); color: #fff; font-size: .78em; padding: 1px 8px; border-radius: 5px; margin-right: 6px; }
+        .q4-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .q4-c { font-family: inherit; text-align: left; padding: 10px 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; font-size: .92em; font-weight: bold; cursor: pointer; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+        .q4-c:hover { border-color: var(--primary); }
+        .q4-c.correct { background: #16a34a; border-color: #16a34a; color: #fff; }
+        .q4-c.wrong { background: #dc2626; border-color: #dc2626; color: #fff; }
+        .q4-c:disabled { cursor: default; }
+        .q4-again { display: none; margin-top: 6px; font-family: inherit; font-size: .82em; background: none; border: none; color: var(--primary); text-decoration: underline; cursor: pointer; }
+        .q4.done .q4-again { display: inline-block; }
+        .mt-result { text-align: center; font-weight: bold; font-size: 1.1em; margin: 10px 0; color: var(--primary); min-height: 1.4em; }
+        .mt-btns { text-align: center; }
+        @media (max-width: 520px) { .q4-choices { grid-template-columns: 1fr; } }
+        /* ── ポップ説明 ── */
+        .pop-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; z-index: 5000; padding: 16px; }
+        .pop-bg.show { display: flex; }
+        .pop { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 22px 20px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: popin .18s ease-out; }
+        @keyframes popin { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .pop-mark { font-size: 1.6em; font-weight: bold; text-align: center; margin-bottom: 6px; }
+        .pop-mark.ok { color: #16a34a; } .pop-mark.ng { color: #dc2626; }
+        .pop-ans { text-align: center; font-weight: bold; margin-bottom: 10px; }
+        .pop-exp { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 12px; border-radius: 0 8px 8px 0; line-height: 1.8; font-size: .95em; }
+        .pop-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        .pop-btns button { font-family: inherit; font-weight: bold; font-size: .95em; padding: 10px 18px; border-radius: 30px; border: 2px solid var(--primary); cursor: pointer; }
+        .pop-say { background: #fff; color: var(--primary); }
+        .pop-close { background: var(--primary); color: #fff; }
+        /* ── まとめ（赤シート） ── */
+        .matome { margin-top: 30px; padding: 20px; border: 2px solid #e2746a; border-radius: 10px; background: #fff7f6; }
+        .matome-head { font-size: 1.15rem; font-weight: bold; color: #b91c1c; margin-bottom: 6px; }
+        .matome-lead { font-size: .86em; color: #555; margin-bottom: 10px; }
+        .matome ol { margin: 0; padding-left: 1.6em; }
+        .matome li { line-height: 2.1; margin-bottom: 6px; }
+        .say-btn { font-family: inherit; font-size: .8em; border: 1px solid #94a3b8; background: #fff; border-radius: 14px; padding: 0 8px; margin-left: 6px; cursor: pointer; vertical-align: middle; }
+        .next-link { display: inline-block; margin: 20px 8px 0; padding: 12px 24px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: bold; text-decoration: none; }
+        .next-link.sub { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
+<style>/* 高認版で足した部品 */
+.kounin-box{margin:14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;padding:12px 16px;font-size:.93em;line-height:1.85;color:#431407}
+.kounin-box .kb-t{font-weight:700;color:#c2410c;margin-bottom:4px}.kounin-box ul{margin-left:1.2em}
+.kg-fig{margin:14px 16px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.kg-fig{overflow-x:auto}.kg-fig svg{width:100%;min-width:480px;height:auto;display:block}.kg-fig figcaption{position:sticky;left:0;font-size:.82em;color:#475569;text-align:center;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.container table,.section-box table{display:block;overflow-x:auto;max-width:100%}.page-nav{gap:4px}}
+.kg-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#1e3a8a;font-size:.86em}.kg-nav a{color:#fff;text-decoration:none;font-weight:700}
+.kg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 14px 28px}.kg-foot a{background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.92em}.kg-foot a.s{background:#fff;color:#1e3a8a;border:2px solid #bfdbfe}
+.q-header>div{min-width:0;flex:1}.q-stem .kg-fig{margin:10px 0 8px -30px;padding:6px}.q-stem .kg-fig svg{min-width:0;max-width:460px;margin:auto}.q-stem .kg-fig svg[viewBox="0 0 580 228"]{min-width:440px;max-width:none}
+</style></head>
+<body class="sheet-on">
+<canvas id="confetti-canvas"></canvas>
+<nav class="page-nav">
+    <a href="index.html" class="nav-btn">📊 単元表</a>
+    <a href="kagaku1.html" class="nav-btn">① 純物質・混合物</a>
+    <a href="kagaku1-1.html" class="nav-btn">② 演習</a>
+    <a href="kagaku2.html" class="nav-btn">③ 元素と単体</a>
+    <a href="kagaku2-1.html" class="nav-btn">④ 演習</a>
+    <a href="kagaku3.html" class="nav-btn active">⑤ 同素体・炎色反応</a>
+    <a href="kagaku3-1.html" class="nav-btn">⑥ 演習</a>
+</nav>
+<div class="sheet-bar" id="sheetBar">
+    <span class="sb-title">化学基礎③：同素体・炎色反応・沈殿反応</span>
+    <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+    <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+    <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます</span>
+</div>
+
+<div class="container"><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li><b>同素体</b>の組み合わせを選ぶ問題がよく出ます（令和4・5年度の第1回、令和6年度第2回など）。</li><li><b>炎色反応</b>は令和3〜5年度にくり返し出ています。、Na 黄・K 赤紫・Li 赤・Cu 青緑を優先して覚えましょう。</li></ul></div>
+
+    <!-- セクション1：同素体 -->
+    <div class="section-box">
+        <div class="section-title">1. 同素体</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku3-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+
+
+        <p>
+            <span class="rs">同素体</span>……同じ<span class="rs">元素</span>からできている単体であるが、原子の結合の仕方が異なるため性質の異なる物質どうしをいう。
+        </p>
+        <div class="point-box">
+            【暗記】同素体は
+            <span class="rs">S</span>
+            <span class="rs">C</span>
+            <span class="rs">O</span>
+            <span class="rs">P</span>
+            ＝「<span class="rs">スコップ</span>」
+        </div>
+
+        <div class="sub-title">① イオウの同素体</div>
+        <table>
+            <tr><th>斜方イオウ</th><th>単斜イオウ</th><th>ゴム状イオウ</th></tr>
+            <tr>
+                <td><span class="rs">王冠</span>型の分子。室温で<span class="rs">黄</span>色の固体。安定している。化学式 S₈</td>
+                <td>王冠型の分子。黄色の針状。放置すると<span class="rs">斜方イオウ</span>になる。</td>
+                <td>液体のイオウを加熱し急冷すると生じる。放置すると<span class="rs">斜方イオウ</span>になる。</td>
+            </tr>
+        </table>
+
+        <div class="sub-title">② 炭素の同素体</div>
+        <table>
+            <tr><th>ダイヤモンド</th><th>黒鉛（グラファイト）</th><th>フラーレン</th></tr>
+            <tr>
+                <td>非常に<span class="rs">かたく</span>、電気を<span class="rs">通さない</span>。正四面体の構造。</td>
+                <td>やわらかく層状にはがれやすい。電気を<span class="rs">通す</span>。</td>
+                <td><span class="rs">サッカーボール</span>型分子。</td>
+            </tr>
+        </table>
+
+        <div class="sub-title">③ 酸素の同素体</div>
+        <table>
+            <tr><th style="width:50%;">酸素 O₂</th><th style="width:50%;">オゾン O₃</th></tr>
+            <tr>
+                <td>無色<span class="rs">無臭</span>。空気の約21%。</td>
+                <td><span class="rs">淡青</span>色で特異臭あり。強い<span class="rs">酸化</span>力をもつ。飲料水の殺菌消毒などに使われる。</td>
+            </tr>
+        </table>
+
+        <div class="sub-title">④ リンの同素体</div>
+        <table>
+            <tr><th style="width:50%;">黄リン</th><th style="width:50%;">赤リン</th></tr>
+            <tr>
+                <td>発火点は約<span class="rs">60</span>℃で自然発火するので<span class="rs">水中</span>で保存。淡黄色のロウ状固体。強い<span class="rs">毒性</span>あり。</td>
+                <td>常温で安定し毒性は少ない。マッチをこする<span class="rs">側板</span>に使われる。</td>
+            </tr>
+        </table>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 同素体は <b>S・C・O・P</b>（スコップ）</li><li>② 黒鉛は電気を<b>通す</b>、ダイヤモンドは通さない</li><li>③ 黄リンは<b>水中</b>で保存</li></ul></div><!--/koe-->
+</div>
+
+    <!-- セクション2：炎色反応 -->
+    <div class="section-box">
+        <div class="section-title">2. 炎色反応による元素の識別</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku3-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+
+
+        <p>白金線に金属をつけ火中に入れると炎の色が特定の色に変わる。これを<span class="rs">炎色反応</span>という。</p>
+        <div class="point-box">
+            【暗記】「リアカーなき K村、動力を借るとうすれどもくれない馬力」<br>
+            <span style="font-size:0.9em;">Li<span style="color:red;">赤</span>・Na<span style="color:orange;">黄</span>・K<span style="color:purple;">紫</span>・Ca<span style="color:darkorange;">橙</span>・Sr<span style="color:crimson;">紅</span>・Ba<span style="color:yellowgreen;">黄緑</span>・Cu<span style="color:green;">緑</span></span>
+        </div>
+        <table>
+            <tr>
+                <th>元素</th>
+                <th>Li<br>リチウム</th>
+                <th>Na<br>ナトリウム</th>
+                <th>K<br>カリウム</th>
+                <th>Ca<br>カルシウム</th>
+                <th>Sr<br>ストロンチウム</th>
+                <th>Ba<br>バリウム</th>
+                <th>Cu<br>銅</th>
+            </tr>
+            <tr>
+                <th>炎色</th>
+                <td><span class="rs">赤</span></td>
+                <td><span class="rs">黄</span></td>
+                <td><span class="rs">紫</span></td>
+                <td><span class="rs">橙</span></td>
+                <td><span class="rs">紅</span></td>
+                <td><span class="rs">黄緑</span></td>
+                <td><span class="rs">緑</span></td>
+            </tr>
+        </table>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① Na は<b>黄</b>、K は<b>紫</b>、Cu は<b>緑</b></li><li>② Li <b>赤</b>・Sr <b>紅</b>・Ca <b>橙</b>・Ba <b>黄緑</b></li></ul></div><!--/koe-->
+</div>
+
+    <!-- セクション3：沈殿反応 -->
+    <div class="section-box">
+        <div class="section-title">3. 沈殿反応による元素の識別</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku3-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+
+
+        <table>
+            <tr>
+                <th style="width:20%;">検出する元素</th>
+                <th>方法</th>
+                <th>結果</th>
+            </tr>
+            <tr>
+                <td>塩素 Cl の検出</td>
+                <td class="left">食塩水に<span class="rs">硝酸銀</span>水溶液を加える<br>Ag⁺ + Cl⁻ → AgCl↓</td>
+                <td class="left"><span class="rs">塩化銀</span> AgCl の<span class="rs">白</span>色沈殿が生じる</td>
+            </tr>
+            <tr>
+                <td>二酸化炭素 CO₂ の検出</td>
+                <td class="left"><span class="rs">石灰水</span>（水酸化カルシウム水溶液）に CO₂ を通じる</td>
+                <td class="left"><span class="rs">炭酸カルシウム</span> CaCO₃ の白色沈殿が生じる<br>Ca(OH)₂ ＋ CO₂ → CaCO₃↓</td>
+            </tr>
+        </table>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 塩素 → <b>硝酸銀</b>で AgCl の白色沈殿</li><li>② 二酸化炭素 → <b>石灰水</b>が白くにごる</li></ul></div><!--/koe-->
+</div>
+
+    <div class="mt-box" id="minitest">
+        <div class="mt-head">✏️ ミニテスト（4択・7問）</div>
+        <div class="mt-lead">赤シートで覚えたら、答えてみよう。答えるとポップで説明が出て、音声で読み上げます。</div>
+        <div id="mtList"></div>
+        <div class="mt-result" id="mtResult"></div>
+        <div class="mt-btns"><button class="main-btn" onclick="mtReset()" style="background:#7f8c8d;">↺ もう一度挑戦</button></div>
+    </div>
+    <div class="matome" id="matome">
+        <div class="matome-head">📝 まとめ（赤シート）</div>
+        <div class="matome-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+        <ol>
+            <li>同素体：同じ<span class="rs">元素</span>からできている、性質の異なる単体。S・C・O・P ＝「<span class="rs">スコップ</span>」<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>イオウ：<span class="rs">斜方イオウ</span>（安定・S₈）・単斜イオウ・ゴム状イオウ<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>炭素：ダイヤモンド（硬い・電気を<span class="rs">通さない</span>）・黒鉛（軟らかい・電気を<span class="rs">通す</span>）・<span class="rs">フラーレン</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>酸素：酸素 O₂（無色無臭）・オゾン O₃（<span class="rs">淡青</span>色・特異臭・強い<span class="rs">酸化</span>力）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>リン：<span class="rs">黄リン</span>（自然発火→<span class="rs">水中</span>で保存・毒性）・赤リン（安定・マッチ）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>炎色反応：Li <span class="rs">赤</span>・Na <span class="rs">黄</span>・K <span class="rs">紫</span>・Ca <span class="rs">橙</span>・Sr <span class="rs">紅</span>・Ba <span class="rs">黄緑</span>・Cu <span class="rs">緑</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>塩素の検出：<span class="rs">硝酸銀</span>水溶液を加える → <span class="rs">塩化銀</span> AgCl の白色沈殿<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>二酸化炭素の検出：<span class="rs">石灰水</span>に通じる → <span class="rs">炭酸カルシウム</span> CaCO₃ の白色沈殿<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+        </ol>
+    </div>
+    <div style="text-align:center;padding-bottom:60px;">
+        <a class="next-link" href="kagaku3-1.html">🎯 演習へ進む</a>
+        <a class="next-link sub" href="index.html">🏠 単元表へ</a>
+    </div>
+</div>
+
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+    <div class="pop" role="dialog" aria-modal="true">
+        <div class="pop-mark" id="popMark"></div>
+        <div class="pop-ans" id="popAns"></div>
+        <div class="pop-exp" id="popExp"></div>
+        <div class="pop-btns">
+            <button class="pop-say" onclick="say(POP_SAY)">🔊 もう一度聞く</button>
+            <button class="pop-close" onclick="closePop()">OK</button>
+        </div>
+    </div>
+</div>
+<script>
+/* 赤シート：はじめはかかった状態。言葉をタップすると1つずつ見える */
+function toggleSheet(){
+    var on = document.body.classList.toggle('sheet-on');
+    document.querySelectorAll('.rs.peek').forEach(function(e){ e.classList.remove('peek'); });
+    var b = document.getElementById('sheetBtn');
+    b.textContent = on ? '🔴 赤シートを外す' : '🔴 赤シートを付ける';
+    b.classList.toggle('off', !on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+    e.addEventListener('click', function(){ if(document.body.classList.contains('sheet-on')) e.classList.toggle('peek'); });
+});
+
+/* 音声（ブラウザの読み上げ機能） */
+var VOICE_KEY = 'kagaku_voice', voiceOn = localStorage.getItem(VOICE_KEY) !== 'off';
+function setVoiceBtn(){ var b=document.getElementById('voiceBtn'); b.textContent = voiceOn ? '🔊 音声 ON' : '🔇 音声 OFF'; b.classList.toggle('off', !voiceOn); }
+function toggleVoice(){ voiceOn = !voiceOn; localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); if(!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); setVoiceBtn(); if(voiceOn) say('音声をオンにしました'); }
+setVoiceBtn();
+if(!('speechSynthesis' in window)) document.getElementById('voiceBtn').style.display = 'none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+    var c = el.cloneNode(true); c.querySelectorAll('button').forEach(function(b){ b.remove(); });
+    return c.textContent.replace(/[→／]/g, '、').replace(/・/g, '、').replace(/[＝]/g, 'は').replace(/\s+/g, ' ');
+}
+function sayLine(btn){ say(readable(btn.parentElement), true); }
+
+/* 4択ミニテスト */
+var QUIZ = [
+{
+"q": "同素体をもつ元素「スコップ」の組み合わせは？",
+"c": [
+"S・C・O・P",
+"S・Ca・O・P",
+"Si・C・O・P",
+"S・C・O・Pb"
+],
+"e": "同素体をもつおもな元素は、硫黄S・炭素C・酸素O・リンPの4つで、「スコップ」と覚えます。",
+"v": "同素体をもつおもな元素は、硫黄、炭素、酸素、リンの4つで、スコップと覚えます。"
+},
+{
+"q": "炭素の同素体のうち、電気を通すのはどれ？",
+"c": [
+"黒鉛",
+"ダイヤモンド",
+"フラーレン",
+"斜方イオウ"
+],
+"e": "黒鉛（グラファイト）は電気を通します。ダイヤモンドはとてもかたく、電気を通しません。"
+},
+{
+"q": "自然発火するので水中で保存するのはどれ？",
+"c": [
+"黄リン",
+"赤リン",
+"斜方イオウ",
+"黒鉛"
+],
+"e": "黄リンは約60℃で自然発火し、毒性も強いので水中で保存します。赤リンは安定でマッチに使われます。"
+},
+{
+"q": "炎色反応で、炎が黄色になる元素は？",
+"c": [
+"Na（ナトリウム）",
+"K（カリウム）",
+"Li（リチウム）",
+"Cu（銅）"
+],
+"e": "ナトリウムは黄色です。カリウムは紫、リチウムは赤、銅は緑です。"
+},
+{
+"q": "炎色反応で、炎が緑色になる元素は？",
+"c": [
+"Cu（銅）",
+"Ba（バリウム）",
+"Ca（カルシウム）",
+"Sr（ストロンチウム）"
+],
+"e": "銅は緑色です。バリウムは黄緑、カルシウムは橙、ストロンチウムは紅です。"
+},
+{
+"q": "食塩水に硝酸銀水溶液を加えるとできる白色沈殿は？",
+"c": [
+"AgCl（塩化銀）",
+"CaCO₃（炭酸カルシウム）",
+"NaCl（塩化ナトリウム）",
+"AgNO₃（硝酸銀）"
+],
+"e": "銀イオンと塩化物イオンが結びついて、塩化銀AgClの白色沈殿ができます。これで塩素を検出できます。",
+"v": "銀イオンと塩化物イオンが結びついて、塩化銀の白色沈殿ができます。これで塩素を検出できます。"
+},
+{
+"q": "石灰水に二酸化炭素を通すと白く濁る。この白い沈殿は？",
+"c": [
+"炭酸カルシウム",
+"水酸化カルシウム",
+"塩化銀",
+"酸化カルシウム"
+],
+"e": "石灰水（水酸化カルシウム水溶液）と二酸化炭素が反応して、炭酸カルシウムCaCO₃の白色沈殿ができます。",
+"v": "石灰水と二酸化炭素が反応して、炭酸カルシウムの白色沈殿ができます。"
+}
+];
+var POP_SAY = '';
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function mtBuild(){
+    var box = document.getElementById('mtList'); box.innerHTML = '';
+    QUIZ.forEach(function(q, i){
+        var d = document.createElement('div'); d.className = 'q4';
+        var s = document.createElement('div'); s.className = 'q4-stem';
+        s.innerHTML = '<span class="q4-num">問' + (i+1) + '</span>'; s.appendChild(document.createTextNode(q.q));
+        d.appendChild(s);
+        var g = document.createElement('div'); g.className = 'q4-choices';
+        shuffle(q.c).forEach(function(c){
+            var b = document.createElement('button'); b.className = 'q4-c'; b.textContent = c;
+            b.onclick = function(){ answer(d, q, b, c); };
+            g.appendChild(b);
+        });
+        d.appendChild(g);
+        var a = document.createElement('button'); a.className = 'q4-again'; a.textContent = '💬 説明をもう一度見る';
+        a.onclick = function(){ showPop(q, d.dataset.ok === '1'); };
+        d.appendChild(a);
+        box.appendChild(d);
+    });
+    document.getElementById('mtResult').textContent = '';
+}
+function answer(d, q, btn, c){
+    if(d.classList.contains('done')) return;
+    var ok = (c === q.c[0]);
+    d.classList.add('done'); d.dataset.ok = ok ? '1' : '0';
+    d.querySelectorAll('.q4-c').forEach(function(b){ b.disabled = true; if(b.textContent === q.c[0]) b.classList.add('correct'); });
+    if(!ok) btn.classList.add('wrong');
+    showPop(q, ok);
+    var all = document.querySelectorAll('.q4'), done = document.querySelectorAll('.q4.done');
+    if(done.length === all.length){
+        var n = document.querySelectorAll('.q4[data-ok="1"]').length;
+        document.getElementById('mtResult').textContent = n + ' / ' + all.length + ' 問正解' + (n === all.length ? '　🎉 全問正解！' : '　間違えた問題は、上の赤シートで確かめよう');
+        if(n === all.length) setTimeout(startCnf, 400);
+    }
+}
+function showPop(q, ok){
+    document.getElementById('popMark').textContent = ok ? '⭕ 正解！' : '❌ 残念…';
+    document.getElementById('popMark').className = 'pop-mark ' + (ok ? 'ok' : 'ng');
+    document.getElementById('popAns').textContent = '答え：' + q.c[0];
+    document.getElementById('popExp').textContent = q.e;
+    document.getElementById('popBg').classList.add('show');
+    POP_SAY = (ok ? '正解！' : '残念。答えは、' + (q.ra || q.c[0]) + '。') + (q.v || q.e);
+    say(POP_SAY);
+}
+function closePop(){ document.getElementById('popBg').classList.remove('show'); if(window.speechSynthesis) speechSynthesis.cancel(); }
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePop(); });
+function mtReset(){ mtBuild(); document.getElementById('minitest').scrollIntoView({behavior:'smooth'}); }
+mtBuild();
+
+var cvs=document.getElementById("confetti-canvas"), ctx=cvs.getContext("2d"), pts=[];
+function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(var i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,sp:Math.random()*3+2,c:"hsl("+Math.random()*360+",80%,60%)"}); updateCnf(); setTimeout(function(){ pts=[]; ctx.clearRect(0,0,cvs.width,cvs.height); },3500); }
+function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(function(p){ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); requestAnimationFrame(updateCnf); }
+</script>
+<!--koe--><script>window.KOE={"kagaku3-0": [{"ic": "💎", "t": "同素体とは", "d": "同じ<b>元素</b>からできた単体なのに<br>結合の仕方がちがうので<b>性質がちがう</b>物質どうし", "say": "同素体とは、同じ元素からできている単体なのに、原子のつながり方がちがうため、性質がちがう物質どうしのことです。", "a": "koe/audio/kagaku3/0_0.mp3"}, {"ic": "🪏", "t": "覚え方は「スコップ」", "d": "同素体がある元素は<br><b>S・C・O・P</b> ＝「スコップ」", "say": "同素体がある元素は、硫黄、炭素、酸素、リンの4つです。元素記号の頭文字をつなげて、スコップと覚えます。", "a": "koe/audio/kagaku3/0_1.mp3"}, {"ic": "👑", "t": "硫黄の同素体", "d": "<b>斜方硫黄</b>：王冠型 S₈、黄色、いちばん安定<br>単斜硫黄：針状　ゴム状硫黄：急冷してできる<br>→ 放置すると<b>斜方硫黄</b>になる", "say": "硫黄の同素体は3つです。斜方硫黄は、王冠の形をした分子で、黄色い固体です。いちばん安定しています。単斜硫黄は針のような形、ゴム状硫黄は、とかした硫黄を急に冷やしてできます。どちらも、置いておくと斜方硫黄にもどります。", "a": "koe/audio/kagaku3/0_2.mp3"}, {"ic": "✏️", "t": "炭素の同素体", "d": "ダイヤモンド：とても<b>硬い</b>、電気を<b>通さない</b><br>黒鉛：軟らかい、電気を<b>通す</b><br>フラーレン：<b>サッカーボール</b>型", "say": "炭素の同素体です。ダイヤモンドはとても硬く、電気を通しません。鉛筆のしんに使われる黒鉛は、軟らかくて、電気を通します。フラーレンは、サッカーボールの形をした分子です。", "a": "koe/audio/kagaku3/0_3.mp3"}, {"ic": "🌬️", "t": "酸素の同素体", "d": "酸素 O₂：無色・無臭<br>オゾン O₃：<b>淡青色</b>・特異臭・強い<b>酸化</b>力<br>→ 水の殺菌に使われる", "say": "酸素の同素体は、酸素とオゾンです。酸素は色もにおいもありません。オゾンは、うすい青色で、独特のにおいがあり、強い酸化力をもちます。飲み水の殺菌にも使われます。", "a": "koe/audio/kagaku3/0_4.mp3"}, {"ic": "🔥", "t": "リンの同素体", "d": "<b>黄リン</b>：約60℃で自然発火 → <b>水中</b>で保存、毒性あり<br>赤リン：安定、マッチの側薬", "say": "リンの同素体は、黄リンと赤リンです。黄リンは、約60度で自然に火がつくので、水の中で保存します。毒性もあります。赤リンは安定していて、マッチ箱のこする面に使われます。", "a": "koe/audio/kagaku3/0_5.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 同素体は <b>S・C・O・P</b>（スコップ）<br>② 黒鉛は電気を<b>通す</b>、ダイヤモンドは通さない<br>③ 黄リンは<b>水中</b>で保存", "say": "ポイントです。同素体はスコップ。黒鉛は電気を通すけれど、ダイヤモンドは通しません。黄リンは自然発火するので水中で保存します。", "a": "koe/audio/kagaku3/0_6.mp3"}], "kagaku3-1": [{"ic": "🎆", "t": "炎色反応とは", "d": "金属を炎に入れると<br>元素ごとに<b>決まった色</b>の炎が出る", "say": "炎色反応は、白金線に金属の成分をつけて炎に入れると、元素ごとに決まった色の炎が出る現象です。花火の色も、この炎色反応です。", "a": "koe/audio/kagaku3/1_0.mp3"}, {"ic": "🛒", "t": "ごろ合わせ", "d": "「<b>リアカーなき K村、動力を借るとうすれども くれない馬力</b>」", "say": "ごろ合わせで覚えましょう。リアカーなき、ケーむら、どうりょくをかるとうすれども、くれないばりき、です。", "a": "koe/audio/kagaku3/1_1.mp3"}, {"ic": "🌈", "t": "7つの色", "d": "Li <b>赤</b>　Na <b>黄</b>　K <b>紫</b>　Ca <b>橙</b><br>Sr <b>紅</b>　Ba <b>黄緑</b>　Cu <b>緑</b>", "say": "リチウムは赤、ナトリウムは黄色、カリウムは紫、カルシウムはだいだい色、ストロンチウムは紅色、バリウムは黄緑、銅は緑です。", "a": "koe/audio/kagaku3/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① Na は<b>黄</b>、K は<b>紫</b>、Cu は<b>緑</b><br>② Li <b>赤</b>・Sr <b>紅</b>・Ca <b>橙</b>・Ba <b>黄緑</b>", "say": "ポイントです。特によく出るのは、ナトリウムの黄色、カリウムの紫、銅の緑です。リチウムの赤、ストロンチウムの紅、カルシウムのだいだい、バリウムの黄緑も、ごろ合わせで確かめましょう。", "a": "koe/audio/kagaku3/1_3.mp3"}], "kagaku3-2": [{"ic": "🧫", "t": "沈殿で見分ける", "d": "水に溶けない固体（<b>沈殿</b>）ができるかどうかで<br>元素や物質を見分ける", "say": "最後は沈殿反応です。水に溶けない固体、つまり沈殿ができるかどうかで、ふくまれている元素や物質を見分けます。", "a": "koe/audio/kagaku3/2_0.mp3"}, {"ic": "🧂", "t": "塩素の検出", "d": "<b>硝酸銀</b>水溶液を加える<br>→ 塩化銀 AgCl の<b>白色</b>沈殿", "say": "塩素を調べるときは、硝酸銀水溶液を加えます。塩素があれば、塩化銀の白い沈殿ができます。", "a": "koe/audio/kagaku3/2_1.mp3"}, {"ic": "🫧", "t": "二酸化炭素の検出", "d": "<b>石灰水</b>に通じる<br>→ 炭酸カルシウム CaCO₃ の<b>白色</b>沈殿（白くにごる）", "say": "二酸化炭素を調べるときは、石灰水に通します。二酸化炭素があれば、炭酸カルシウムの白い沈殿ができて、石灰水が白くにごります。", "a": "koe/audio/kagaku3/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 塩素 → <b>硝酸銀</b>で AgCl の白色沈殿<br>② 二酸化炭素 → <b>石灰水</b>が白くにごる", "say": "ポイントです。塩素は硝酸銀で塩化銀の白い沈殿。二酸化炭素は石灰水が白くにごる。この2つをセットで覚えましょう。", "a": "koe/audio/kagaku3/2_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
+</body>
+</html>

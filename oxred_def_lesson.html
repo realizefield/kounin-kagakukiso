@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酸化・還元の定義 | 高認GAMBA化学</title>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --teal:#0f766e;
+  --teal-light:#ccfbf1;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+  --ox:#dc2626;
+  --rd:#16a34a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── NAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#0f766e 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.stage{padding:16px;}
+.read-box{
+  background:#f8faff;border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+  line-height:1.9;font-size:.93em;margin-bottom:12px;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── 定義カード（酸化・還元の2列） ── */
+.def-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin:12px 0;
+}
+.def-card{
+  border-radius:10px;padding:14px;
+  border:2px solid;text-align:center;
+}
+.def-card.ox{
+  background:var(--accent-light);
+  border-color:#fca5a5;
+}
+.def-card.rd{
+  background:var(--success-light);
+  border-color:#86efac;
+}
+.def-card .dc-label{
+  font-size:.78em;font-weight:700;
+  padding:3px 12px;border-radius:20px;
+  display:inline-block;margin-bottom:8px;
+}
+.def-card.ox .dc-label{background:var(--ox);color:#fff;}
+.def-card.rd .dc-label{background:var(--rd);color:#fff;}
+.def-card .dc-body{
+  font-size:.92em;font-weight:700;
+  line-height:1.6;color:var(--text);
+}
+
+/* ── 反応式デモ ── */
+.rxn-demo{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;padding:14px 16px;margin:12px 0;
+}
+.rxn-demo .rxn-title{
+  font-size:.8em;font-weight:700;color:var(--text-sub);
+  margin-bottom:10px;border-bottom:1px dashed #e2e8f0;padding-bottom:6px;
+}
+.rxn-eq{
+  font-size:1.05em;font-weight:700;text-align:center;
+  letter-spacing:.04em;margin:8px 0;line-height:1.8;
+}
+.rxn-annotation{
+  display:flex;justify-content:center;gap:16px;
+  flex-wrap:wrap;margin-top:8px;
+}
+.ann-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:.84em;
+}
+.ann-dot{
+  width:12px;height:12px;border-radius:50%;flex-shrink:0;
+}
+.ann-dot.ox{background:var(--ox);}
+.ann-dot.rd{background:var(--rd);}
+
+/* ── 酸化数の変化図 ── */
+.oxnum-change{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:12px 0;flex-wrap:wrap;
+}
+.onc-atom{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.onc-circle{
+  width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1em;border:3px solid;
+}
+.onc-circle.ox{background:var(--accent-light);border-color:var(--ox);color:var(--ox);}
+.onc-circle.rd{background:var(--success-light);border-color:var(--rd);color:var(--rd);}
+.onc-circle.neu{background:#f1f5f9;border-color:#94a3b8;color:var(--text);}
+.onc-badge{
+  font-size:.75em;font-weight:700;padding:2px 10px;
+  border-radius:10px;
+}
+.onc-badge.ox{background:var(--accent-light);color:var(--ox);}
+.onc-badge.rd{background:var(--success-light);color:var(--rd);}
+.onc-label{font-size:.72em;color:var(--text-sub);}
+.onc-arrow{font-size:1.8em;color:#94a3b8;align-self:center;}
+
+/* ── 4視点まとめ表 ── */
+.summary-table{
+  overflow-x:auto;margin:12px 0;
+}
+.summary-table table{
+  border-collapse:collapse;width:100%;font-size:.88em;min-width:420px;
+}
+.summary-table th{
+  background:var(--primary-light);color:var(--primary-dark);
+  font-weight:700;padding:9px 12px;border:1.5px solid #bfdbfe;
+  text-align:center;
+}
+.summary-table td{
+  padding:8px 12px;border:1px solid #e2e8f0;text-align:center;
+  vertical-align:middle;
+}
+.summary-table .ox-cell{
+  background:var(--accent-light);color:var(--ox);font-weight:700;
+}
+.summary-table .rd-cell{
+  background:var(--success-light);color:var(--rd);font-weight:700;
+}
+.summary-table .vp-cell{
+  background:var(--primary-light);font-weight:700;color:var(--primary-dark);
+}
+
+/* ── ポイント・警告ボックス ── */
+.point-box{
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;margin:12px 0;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+.warn-box{
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;margin:12px 0;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── なぜ？ボタン ── */
+.why-btn{
+  font-family:inherit;
+  display:inline-flex;align-items:center;gap:6px;
+  margin:8px 0 4px;padding:7px 18px;
+  border-radius:50px;border:2px solid #f59e0b;
+  background:#fffbeb;color:#92400e;
+  font-size:.84em;font-weight:700;cursor:pointer;transition:.15s;
+}
+.why-btn:hover{background:#fef3c7;border-color:#d97706;}
+.why-btn.blue{border-color:#7dd3fc;background:#f0f9ff;color:#0c4a6e;}
+.why-btn.blue:hover{background:#e0f2fe;}
+.why-btn.green{border-color:#86efac;background:var(--success-light);color:#14532d;}
+.why-btn.green:hover{background:#bbf7d0;}
+
+/* ── ポップアップ ── */
+.popup-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:1000;
+  align-items:center;justify-content:center;padding:16px;
+}
+.popup-overlay.open{display:flex;}
+.popup-box{
+  background:#fff;border-radius:16px;
+  max-width:640px;width:100%;max-height:88vh;
+  overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  animation:popIn .22s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{
+  from{transform:scale(.88);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+.popup-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+  border-bottom:1.5px solid #e2e8f0;
+  border-radius:16px 16px 0 0;
+  position:sticky;top:0;z-index:1;
+}
+.popup-close{
+  font-family:inherit;background:none;border:none;
+  font-size:1.3em;cursor:pointer;padding:2px 8px;
+  border-radius:6px;line-height:1;
+}
+.popup-close:hover{background:#e2e8f0;}
+.popup-body{padding:16px 18px 20px;font-size:.88em;line-height:1.85;}
+.popup-body h4{
+  font-size:.92em;font-weight:700;color:var(--primary-dark);
+  border-left:4px solid var(--primary);
+  padding-left:10px;margin:14px 0 6px;
+}
+.popup-body p{margin-bottom:8px;}
+.popup-body .eq-line{
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:8px;padding:8px 14px;
+  font-weight:700;font-size:.95em;text-align:center;
+  margin:8px 0;letter-spacing:.03em;
+}
+.popup-body table{
+  border-collapse:collapse;width:100%;font-size:.88em;margin:8px 0;
+}
+.popup-body th{
+  background:var(--primary-light);color:var(--primary-dark);
+  font-weight:700;padding:7px 10px;
+  border:1.5px solid var(--border);text-align:center;
+}
+.popup-body td{
+  padding:7px 10px;border:1px solid #e2e8f0;
+  text-align:center;vertical-align:middle;
+}
+.popup-body .hl-ox{font-weight:700;color:var(--ox);}
+.popup-body .hl-rd{font-weight:700;color:var(--rd);}
+.popup-body .hl-b{font-weight:700;color:var(--primary-dark);}
+.popup-body .note-box{
+  background:var(--success-light);border-left:4px solid var(--success);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin-top:10px;
+}
+.popup-body .warn-inner{
+  background:var(--warn-light);border-left:4px solid var(--warn);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin-top:8px;
+}
+/* SVG 図解用 */
+.svg-wrap{
+  overflow-x:auto;margin:10px 0;
+  background:#f8faff;border-radius:10px;padding:8px;
+}
+
+/* ── ミニテスト ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:4px;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong{background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── 次のアクション ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .def-grid{grid-template-columns:1fr;}
+  .q4-choices{grid-template-columns:1fr;}
+  .oxnum-change{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+</style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
+<style>/* 高認版で足した部品 */
+.kounin-box{margin:14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;padding:12px 16px;font-size:.93em;line-height:1.85;color:#431407}
+.kounin-box .kb-t{font-weight:700;color:#c2410c;margin-bottom:4px}.kounin-box ul{margin-left:1.2em}
+.kg-fig{margin:14px 16px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.kg-fig{overflow-x:auto}.kg-fig svg{width:100%;min-width:480px;height:auto;display:block}.kg-fig figcaption{position:sticky;left:0;font-size:.82em;color:#475569;text-align:center;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.container table,.section-box table{display:block;overflow-x:auto;max-width:100%}.page-nav{gap:4px}}
+.kg-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#1e3a8a;font-size:.86em}.kg-nav a{color:#fff;text-decoration:none;font-weight:700}
+.kg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 14px 28px}.kg-foot a{background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.92em}.kg-foot a.s{background:#fff;color:#1e3a8a;border:2px solid #bfdbfe}
+.q-header>div{min-width:0;flex:1}.q-stem .kg-fig{margin:10px 0 8px -30px;padding:6px}.q-stem .kg-fig svg{min-width:0;max-width:460px;margin:auto}.q-stem .kg-fig svg[viewBox="0 0 580 228"]{min-width:440px;max-width:none}
+</style></head>
+<body class="sheet-on">
+
+<nav class="topnav">
+  <span class="brand">⚗️ 高認GAMBA化学</span>
+  <span class="sep">|</span>
+  <a href="index.html">📊 単元表</a>
+  <a href="oxnum_lesson.html">← 第1章：酸化数</a>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">高認 化学基礎 / 第5章 酸化還元と電池 / 第22単元</div>
+  <h1>酸化・還元の定義</h1>
+  <p class="sub">「酸化」「還元」は4つの視点から定義できます。<br>
+  これらはすべて<strong>同じ現象を別の角度から見たもの</strong>です。<br>
+  まず具体的な反応を見て、それぞれの定義を感覚でつかみましょう。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
+
+<main><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li>反応式の中から<b>酸化還元反応を見つける</b>問題が、令和5・6年度の第1回に出ました。単体が出てくる反応に注目しましょう。</li><li>電子や酸化数で、<b>酸化されたもの・還元されたもの</b>を選ぶ問題が出ます（令和6年度第2回など）。</li></ul></div>
+
+<!-- ============================================================ -->
+<!-- 単元0：導入 — 「酸化・還元ってどんな反応？」                    -->
+<!-- ============================================================ -->
+<div class="unit">
+  <div class="unit-title">
+    <span class="num">0</span>まず「イメージ」からつかもう
+  </div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="oxred_def_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+  <div class="stage">
+    <div class="read-box">
+      <p>「酸化」「還元」という言葉、聞いたことはありますか？<br>
+      たとえばこんな身近な例があります。</p>
+      <p>
+        🔩 鉄がさびる → 鉄が空気中の酸素と結びつく → <strong class="rs">酸化</strong><br>
+        🏭 鉄を作る  → 鉄鉱石から酸素を取り除く  → <strong class="rs">還元</strong>
+      </p>
+      <p>これが「酸化・還元」の最もシンプルなイメージです。<br>
+      しかし高校化学では、酸素が関係しない反応でも「酸化」「還元」が起こります。<br>
+      そこで <strong class="rs">4つの視点</strong> から定義を整理していきます。</p>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card ox">
+        <span class="dc-label">酸化（さんか）</span>
+        <div class="dc-body">
+          物質が<br>
+          「より酸化された状態」<br>
+          に変わること
+        </div>
+      </div>
+      <div class="def-card rd">
+        <span class="dc-label">還元（かんげん）</span>
+        <div class="dc-body">
+          物質が<br>
+          「より還元された状態」<br>
+          に変わること
+        </div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 最重要ポイント</span>
+      <ul>
+        <li>酸化と還元は<strong class="rs">必ず同時に起こる</strong>（片方だけ起きることはない）</li>
+        <li>ある物質が酸化されるとき、必ず別の物質が還元されている</li>
+        <li>この2つが同時に起こる反応を <strong class="rs">酸化還元反応</strong> という</li>
+      </ul>
+    </div>
+  </div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 酸化と還元は<b>必ず同時</b></li><li>② 同時に起こる反応 ＝ <b>酸化還元反応</b></li></ul></div><!--/koe-->
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 単元1：視点① 酸素による定義                                   -->
+<!-- ============================================================ -->
+<div class="unit">
+  <div class="unit-title">
+    <span class="num">1</span>視点①：酸素による定義
+  </div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="oxred_def_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+  <div class="stage">
+    <div class="read-box">
+      <p>最もわかりやすい定義です。中学理科でも登場します。</p>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card ox">
+        <span class="dc-label">酸化</span>
+        <div class="dc-body">酸素と<strong class="rs">結びつく</strong><br>（酸素を得る）</div>
+      </div>
+      <div class="def-card rd">
+        <span class="dc-label">還元</span>
+        <div class="dc-body">酸素を<strong class="rs">失う</strong><br>（酸素を奪われる）</div>
+      </div>
+    </div>
+
+    <!-- 例：CuO + H2 反応 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 具体例：酸化銅と水素の反応</div>
+      <div class="rxn-eq">CuO　+　H₂　→　Cu　+　H₂O</div>
+      <div class="rxn-annotation">
+        <div class="ann-item">
+          <div class="ann-dot rd"></div>
+          <span><strong class="rs">CuO</strong>：O を失った → <span style="color:var(--rd);font-weight:700;">還元された</span></span>
+        </div>
+        <div class="ann-item">
+          <div class="ann-dot ox"></div>
+          <span><strong class="rs">H₂</strong>：O と結びついた → <span style="color:var(--ox);font-weight:700;">酸化された</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 例：2Mg + O2 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 具体例：マグネシウムの燃焼</div>
+      <div class="rxn-eq">2Mg　+　O₂　→　2MgO</div>
+      <div class="rxn-annotation">
+        <div class="ann-item">
+          <div class="ann-dot ox"></div>
+          <span><strong class="rs">Mg</strong>：O と結びついた → <span style="color:var(--ox);font-weight:700;">酸化された</span></span>
+        </div>
+        <div class="ann-item">
+          <div class="ann-dot rd"></div>
+          <span><strong class="rs">O₂</strong>：Mg に O を与えた → <span style="color:var(--rd);font-weight:700;">（相手を酸化した）</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <div class="label">⚠️ 注意</div>
+      酸素による定義は「酸素が関係する反応」だけに使えます。<br>
+      酸素が登場しない反応（例：Na が水に溶ける）には使えません。<br>
+      → そこで視点②③④が必要になります。
+    </div>
+  </div>
+
+  <!-- ミニテスト1 -->
+  <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① O を<b>得る</b> → 酸化</li><li>② O を<b>失う</b> → 還元</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap">
+    <div class="mt-title">✏️ 確認問題（全5問）</div>
+
+    <div class="q4" data-correct="b">
+      <div class="q4-stem"><span class="q4-num">問1</span>
+        次の反応で酸化されたのはどれか。<br>
+        2Cu + O₂ → 2CuO
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：O₂</button>
+        <button class="q4-c" data-v="b">イ：Cu</button>
+        <button class="q4-c" data-v="c">ウ：CuO</button>
+        <button class="q4-c" data-v="d">エ：どちらも酸化されていない</button>
+      </div>
+      <div class="q4-exp">正解は<strong>イ：Cu</strong>。<br>
+      Cu は O₂ と結びついて CuO になった → <strong>酸素を得た → 酸化された</strong>。<br>
+      O₂ は Cu に酸素を与えた側（相手を酸化させた）。</div>
+    </div>
+
+    <div class="q4" data-correct="c">
+      <div class="q4-stem"><span class="q4-num">問2</span>
+        次の反応で還元されたのはどれか。<br>
+        Fe₂O₃ + 3CO → 2Fe + 3CO₂
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：CO</button>
+        <button class="q4-c" data-v="b">イ：CO₂</button>
+        <button class="q4-c" data-v="c">ウ：Fe₂O₃</button>
+        <button class="q4-c" data-v="d">エ：Fe</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ウ：Fe₂O₃</strong>。<br>
+      Fe₂O₃ は O を失って Fe になった → <strong>酸素を失った → 還元された</strong>。<br>
+      CO は O を得て CO₂ になった → 酸化された。</div>
+    </div>
+
+    <div class="q4" data-correct="a">
+      <div class="q4-stem"><span class="q4-num">問3</span>
+        酸化と還元について正しいのはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：酸化と還元は必ず同時に起こる</button>
+        <button class="q4-c" data-v="b">イ：酸化だけが起こることがある</button>
+        <button class="q4-c" data-v="c">ウ：還元だけが起こることがある</button>
+        <button class="q4-c" data-v="d">エ：酸素が関係しない反応は酸化還元ではない</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ア</strong>。<br>
+      ある物質が O を得る（酸化）とき、必ず別の物質が O を失う（還元）。<br>
+      酸素のやり取りは必ずペアで起きます。エは誤りで、酸素が関係しなくても酸化還元反応は起こります。</div>
+    </div>
+
+    <div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>2Mg ＋ O₂ → 2MgO で、酸素による定義で酸化されたのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：MgO</button>
+<button class="q4-c" data-v="b">イ：どれも酸化されていない</button>
+<button class="q4-c" data-v="c">ウ：Mg</button>
+<button class="q4-c" data-v="d">エ：O₂</button>
+</div><div class="q4-exp">正解は<strong>ウ：Mg</strong>。<br>Mg は酸素と結びついたので酸化されました。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>CuO ＋ H₂ → Cu ＋ H₂O で、酸素による定義で還元されたのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：H₂O</button>
+<button class="q4-c" data-v="b">イ：Cu</button>
+<button class="q4-c" data-v="c">ウ：CuO</button>
+<button class="q4-c" data-v="d">エ：H₂</button>
+</div><div class="q4-exp">正解は<strong>ウ：CuO</strong>。<br>CuO は酸素を失ったので還元されました。</div></div>
+<div class="mt-result" id="res1"></div>
+    <button class="mt-reset" onclick="resetMT(this)">↻ もう一度</button>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 単元2：視点② 水素による定義                                   -->
+<!-- ============================================================ -->
+<div class="unit">
+  <div class="unit-title">
+    <span class="num">2</span>視点②：水素による定義
+  </div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="oxred_def_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+  <div class="stage">
+    <div class="read-box">
+      <p>有機化学や生化学でよく使われる定義です。酸素とは<strong class="rs">逆の対応</strong>になるので注意しましょう。</p>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card ox">
+        <span class="dc-label">酸化</span>
+        <div class="dc-body">水素を<strong class="rs">失う</strong><br>（水素を奪われる）</div>
+      </div>
+      <div class="def-card rd">
+        <span class="dc-label">還元</span>
+        <div class="dc-body">水素と<strong class="rs">結びつく</strong><br>（水素を得る）</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <div class="label">⚠️ 酸素と逆！</div>
+      酸素：得ると酸化・失うと還元<br>
+      水素：<strong>失うと酸化・得ると還元</strong>（逆になっている）<br>
+      これは「H の酸化数が +1 だから」です。→ 詳しくは下の「なぜ？」ボタンで確認。
+    </div>
+
+    <!-- なぜ？ボタン -->
+    <button class="why-btn" onclick="openPopup('popup-why-h')">
+      ❓ なぜ水素を失うと酸化になるの？
+    </button>
+
+    <!-- 例：H2S の酸化 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 具体例：H₂S が酸化される</div>
+      <div class="rxn-eq">H₂S　→　S　+　2H⁺　+　2e⁻</div>
+      <div class="rxn-annotation">
+        <div class="ann-item">
+          <div class="ann-dot ox"></div>
+          <span><strong class="rs">H₂S</strong>：H を失った → <span style="color:var(--ox);font-weight:700;">酸化された</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 例：N2 + 3H2 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 具体例：アンモニアの合成</div>
+      <div class="rxn-eq">N₂　+　3H₂　→　2NH₃</div>
+      <div class="rxn-annotation">
+        <div class="ann-item">
+          <div class="ann-dot rd"></div>
+          <span><strong class="rs">N₂</strong>：H と結びついた → <span style="color:var(--rd);font-weight:700;">還元された</span></span>
+        </div>
+        <div class="ann-item">
+          <div class="ann-dot ox"></div>
+          <span><strong class="rs">H₂</strong>：H を N₂ に与えた → <span style="color:var(--ox);font-weight:700;">酸化された</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ミニテスト2 -->
+  <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① H を<b>失う</b> → 酸化</li><li>② H を<b>得る</b> → 還元</li><li>③ 酸素と<b>逆</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap">
+    <div class="mt-title">✏️ 確認問題（全5問）</div>
+
+    <div class="q4" data-correct="d">
+      <div class="q4-stem"><span class="q4-num">問1</span>
+        水素による定義で、「還元された」のはどちらか。<br>
+        CH₄ + 2O₂ → CO₂ + 2H₂O
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：CO₂</button>
+        <button class="q4-c" data-v="b">イ：O₂</button>
+        <button class="q4-c" data-v="c">ウ：H₂O</button>
+        <button class="q4-c" data-v="d">エ：この反応では水素を得た物質はない</button>
+      </div>
+      <div class="q4-exp">正解は<strong>エ</strong>。<br>
+      CH₄ は H を失った → 酸化された（視点②）。O₂ は H を得ていない。<br>
+      この反応は「酸素による定義」で見る方が自然です（CH₄ が O₂ と結びついた）。<br>
+      視点②は「H のやり取り」が中心の反応で使います。</div>
+    </div>
+
+    <div class="q4" data-correct="b">
+      <div class="q4-stem"><span class="q4-num">問2</span>
+        次のうち、水素による定義で酸化されているのはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：H₂ + Cl₂ → 2HCl の Cl₂</button>
+        <button class="q4-c" data-v="b">イ：2HI → H₂ + I₂ の HI</button>
+        <button class="q4-c" data-v="c">ウ：N₂ + 3H₂ → 2NH₃ の N₂</button>
+        <button class="q4-c" data-v="d">エ：SO₂ + 2H₂S → 3S + 2H₂O の SO₂</button>
+      </div>
+      <div class="q4-exp">正解は<strong>イ：HI</strong>。<br>
+      HI → H₂ + I₂ で HI は H を「失った」（H が引き抜かれて I₂ になった）。<br>
+      水素を失った → <strong>酸化された</strong>（視点②）。<br>
+      ウの N₂ は H を得た（還元）。ウとイを区別しましょう。</div>
+    </div>
+
+    <div class="q4" data-correct="c">
+      <div class="q4-stem"><span class="q4-num">問3</span>
+        酸素・水素の定義について正しいものはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：酸素を得ると還元、水素を得ると酸化</button>
+        <button class="q4-c" data-v="b">イ：酸素を失うと酸化、水素を失うと還元</button>
+        <button class="q4-c" data-v="c">ウ：酸素を得ると酸化、水素を得ると還元</button>
+        <button class="q4-c" data-v="d">エ：酸素・水素どちらも得ると酸化</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ウ</strong>。<br>
+      酸素：得ると→酸化、失うと→還元<br>
+      水素：得ると→還元、失うと→酸化<br>
+      <strong>酸素と水素で「得る・失う」の対応が逆</strong>になっている点が重要です。</div>
+    </div>
+
+    <div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>N₂ ＋ 3H₂ → 2NH₃ で、水素による定義で N₂ はどうなったか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：還元された</button>
+<button class="q4-c" data-v="b">イ：変化していない</button>
+<button class="q4-c" data-v="c">ウ：中和された</button>
+<button class="q4-c" data-v="d">エ：酸化された</button>
+</div><div class="q4-exp">正解は<strong>ア：還元された</strong>。<br>N₂ は水素と結びついたので、水素による定義では還元されました。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>水素による定義で「酸化された」といえるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：電子を得た</button>
+<button class="q4-c" data-v="b">イ：酸素を失った</button>
+<button class="q4-c" data-v="c">ウ：水素を失った</button>
+<button class="q4-c" data-v="d">エ：水素と結びついた</button>
+</div><div class="q4-exp">正解は<strong>ウ：水素を失った</strong>。<br>水素は酸素と逆で、水素を失うと酸化です。</div></div>
+<div class="mt-result" id="res2"></div>
+    <button class="mt-reset" onclick="resetMT(this)">↻ もう一度</button>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 単元3：視点③ 電子による定義                                   -->
+<!-- ============================================================ -->
+<div class="unit">
+  <div class="unit-title">
+    <span class="num">3</span>視点③：電子による定義
+  </div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="oxred_def_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+  <div class="stage">
+    <div class="read-box">
+      <p>最も本質的な定義です。酸素も水素も関係しない反応でも使えます。<br>
+      酸化還元の「本当の正体」は<strong class="rs">電子のやり取り</strong>です。</p>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card ox">
+        <span class="dc-label">酸化</span>
+        <div class="dc-body">電子を<strong class="rs">失う</strong><br>（電子を奪われる）</div>
+      </div>
+      <div class="def-card rd">
+        <span class="dc-label">還元</span>
+        <div class="dc-body">電子を<strong class="rs">得る</strong><br>（電子を受け取る）</div>
+      </div>
+    </div>
+
+    <!-- 電子移動の図 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 具体例：Zn と Cu²⁺ の反応（電子のやり取りがよくわかる）</div>
+      <div class="rxn-eq">Zn　+　Cu²⁺　→　Zn²⁺　+　Cu</div>
+
+      <!-- SVG 図解 -->
+      <div class="svg-wrap">
+        <svg width="100%" viewBox="0 0 600 160" role="img">
+          <title>ZnからCu²⁺への電子移動</title>
+          <!-- Zn -->
+          <circle cx="120" cy="80" r="48" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="20" font-weight="700" fill="#92400e" x="120" y="75" text-anchor="middle" dominant-baseline="central">Zn</text>
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="12" fill="#92400e" x="120" y="96" text-anchor="middle">酸化数 0</text>
+          <!-- 矢印（電子の流れ） -->
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <path d="M175 65 Q300 20 420 65" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr)"/>
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="13" font-weight="700" fill="#7c3aed" x="300" y="28" text-anchor="middle">e⁻ 2個 移動</text>
+          <!-- Cu2+ -->
+          <circle cx="480" cy="80" r="48" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="20" font-weight="700" fill="#1e40af" x="480" y="75" text-anchor="middle" dominant-baseline="central">Cu²⁺</text>
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="12" fill="#1e40af" x="480" y="96" text-anchor="middle">酸化数 +2</text>
+          <!-- 結果ラベル -->
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="11" fill="#dc2626" font-weight="700" x="120" y="142" text-anchor="middle">→ Zn²⁺（+2）酸化された</text>
+          <text font-family="'BIZ UDPGothic',sans-serif" font-size="11" fill="#16a34a" font-weight="700" x="480" y="142" text-anchor="middle">→ Cu（0）還元された</text>
+        </svg>
+      </div>
+
+      <div class="rxn-annotation" style="margin-top:4px;">
+        <div class="ann-item">
+          <div class="ann-dot ox"></div>
+          <span><strong class="rs">Zn</strong>：e⁻ 2個を失った → <span style="color:var(--ox);font-weight:700;">酸化された</span></span>
+        </div>
+        <div class="ann-item">
+          <div class="ann-dot rd"></div>
+          <span><strong class="rs">Cu²⁺</strong>：e⁻ 2個を得た → <span style="color:var(--rd);font-weight:700;">還元された</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 半反応式 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 半反応式で書くと…</div>
+      <div style="padding:4px 0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:.9em;">
+          <span style="min-width:50px;font-weight:700;color:var(--ox);">酸化：</span>
+          <span style="background:var(--accent-light);border-radius:8px;padding:6px 14px;font-weight:700;">Zn → Zn²⁺ + 2e⁻</span>
+          <span style="font-size:.8em;color:var(--text-sub);">（e⁻ を渡す）</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.9em;">
+          <span style="min-width:50px;font-weight:700;color:var(--rd);">還元：</span>
+          <span style="background:var(--success-light);border-radius:8px;padding:6px 14px;font-weight:700;">Cu²⁺ + 2e⁻ → Cu</span>
+          <span style="font-size:.8em;color:var(--text-sub);">（e⁻ を受け取る）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 電子の定義が「最も本質的」な理由</span>
+      <ul>
+        <li>酸素・水素が関係しない反応にも使える</li>
+        <li>視点①②③はすべて「電子のやり取り」に帰着する</li>
+        <li>渡した e⁻ の数 = 受け取った e⁻ の数（電子は必ずペアで移動）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ミニテスト3 -->
+  <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① e⁻ を<b>失う</b> → 酸化</li><li>② e⁻ を<b>得る</b> → 還元</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap">
+    <div class="mt-title">✏️ 確認問題（全5問）</div>
+
+    <div class="q4" data-correct="a">
+      <div class="q4-stem"><span class="q4-num">問1</span>
+        電子による定義で正しいものはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：電子を失うと酸化、電子を得ると還元</button>
+        <button class="q4-c" data-v="b">イ：電子を得ると酸化、電子を失うと還元</button>
+        <button class="q4-c" data-v="c">ウ：電子を失っても酸化にならない場合がある</button>
+        <button class="q4-c" data-v="d">エ：電子のやり取りは片方だけでも起こる</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ア</strong>。<br>
+      電子を<strong>失う</strong>→ 酸化（プラスになる方向）<br>
+      電子を<strong>得る</strong>→ 還元（マイナスになる方向）<br>
+      電子は必ず「渡す側」と「受け取る側」がセットです。</div>
+    </div>
+
+    <div class="q4" data-correct="c">
+      <div class="q4-stem"><span class="q4-num">問2</span>
+        反応 Fe + 2HCl → FeCl₂ + H₂ で酸化されたのはどれか。（電子の視点で考える）
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：HCl</button>
+        <button class="q4-c" data-v="b">イ：H₂</button>
+        <button class="q4-c" data-v="c">ウ：Fe</button>
+        <button class="q4-c" data-v="d">エ：FeCl₂</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ウ：Fe</strong>。<br>
+      Fe（酸化数 0）→ Fe²⁺（酸化数 +2）：酸化数が増えた = 電子を失った = <strong>酸化された</strong>。<br>
+      HCl の H（+1）→ H₂（0）：酸化数が減った = 電子を得た = 還元された。</div>
+    </div>
+
+    <div class="q4" data-correct="d">
+      <div class="q4-stem"><span class="q4-num">問3</span>
+        酸化剤とはどのような物質か。（電子の視点で）
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：相手に電子を渡し、自分も酸化される物質</button>
+        <button class="q4-c" data-v="b">イ：自分が酸化されて、相手も酸化する物質</button>
+        <button class="q4-c" data-v="c">ウ：電子を渡して相手を還元させる物質</button>
+        <button class="q4-c" data-v="d">エ：相手から電子を受け取り、相手を酸化させる物質</button>
+      </div>
+      <div class="q4-exp">正解は<strong>エ</strong>。<br>
+      酸化剤 = 相手から電子を<strong>受け取る</strong>（自分は還元される）→ 相手を<strong>酸化させる</strong>。<br>
+      「酸化剤」という名前ですが、自分自身は「還元される」点に注意！<br>
+      逆に「還元剤」は電子を渡して（自分は酸化されて）相手を還元させます。</div>
+    </div>
+
+    <div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>Zn → Zn²⁺ ＋ 2e⁻ の変化は、酸化・還元のどちらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：還元</button>
+<button class="q4-c" data-v="b">イ：どちらでもない</button>
+<button class="q4-c" data-v="c">ウ：酸化</button>
+<button class="q4-c" data-v="d">エ：中和</button>
+</div><div class="q4-exp">正解は<strong>ウ：酸化</strong>。<br>電子を失っているので酸化です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>電子による定義で「還元された」といえるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：電子を得た</button>
+<button class="q4-c" data-v="b">イ：電子を失った</button>
+<button class="q4-c" data-v="c">ウ：酸素と結びついた</button>
+<button class="q4-c" data-v="d">エ：水素を失った</button>
+</div><div class="q4-exp">正解は<strong>ア：電子を得た</strong>。<br>電子を得ると還元です。</div></div>
+<div class="mt-result" id="res3"></div>
+    <button class="mt-reset" onclick="resetMT(this)">↻ もう一度</button>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 単元4：視点④ 酸化数による定義                                  -->
+<!-- ============================================================ -->
+<div class="unit">
+  <div class="unit-title">
+    <span class="num">4</span>視点④：酸化数による定義（最も広い定義）
+  </div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="oxred_def_lesson-4"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+  <div class="stage">
+    <div class="read-box">
+      <p>第1章で学んだ「酸化数」を使った定義です。これが<strong>最も広く・正確に使える定義</strong>です。<br>
+      酸化数が変化したかどうかを見るだけで、酸化・還元の判定ができます。</p>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card ox">
+        <span class="dc-label">酸化</span>
+        <div class="dc-body">酸化数が<strong class="rs">増える</strong></div>
+      </div>
+      <div class="def-card rd">
+        <span class="dc-label">還元</span>
+        <div class="dc-body">酸化数が<strong class="rs">減る</strong></div>
+      </div>
+    </div>
+
+    <!-- 酸化数変化の視覚図 -->
+    <div style="margin:12px 0;">
+      <div style="font-size:.85em;font-weight:700;color:var(--text-sub);margin-bottom:8px;text-align:center;">
+        ▼ 反応 Zn + Cu²⁺ → Zn²⁺ + Cu での酸化数の変化
+      </div>
+      <div class="oxnum-change">
+        <div class="onc-atom">
+          <div class="onc-circle ox">Zn</div>
+          <div class="onc-badge ox">0 → +2</div>
+          <div class="onc-label">酸化数が増えた</div>
+          <div style="font-size:.8em;color:var(--ox);font-weight:700;">酸化された</div>
+        </div>
+        <div class="onc-arrow">⇄</div>
+        <div class="onc-atom">
+          <div class="onc-circle rd">Cu²⁺</div>
+          <div class="onc-badge rd">+2 → 0</div>
+          <div class="onc-label">酸化数が減った</div>
+          <div style="font-size:.8em;color:var(--rd);font-weight:700;">還元された</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 例：2Mg + O2 -->
+    <div class="rxn-demo">
+      <div class="rxn-title">📝 2Mg + O₂ → 2MgO で確認</div>
+      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.88em;padding:4px 0;">
+        <div>Mg：<span style="color:var(--text-sub);">0</span> → <span style="color:var(--ox);font-weight:700;">+2</span>（増加 → <strong class="rs">酸化</strong>）</div>
+        <div>O：<span style="color:var(--text-sub);">0</span> → <span style="color:var(--rd);font-weight:700;">−2</span>（減少 → <strong class="rs">還元</strong>）</div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 酸化数による定義が「最も広い」理由</span>
+      <ul>
+        <li>酸素・水素・電子どの変化も「酸化数の増減」として表現できる</li>
+        <li>複雑な反応でも「酸化数が変化したか」だけで判定できる</li>
+        <li>酸化数が変化しない反応 = 酸化還元反応ではない（例：中和、沈殿生成）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ミニテスト4 -->
+  <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 酸化数が<b>増える</b> → 酸化</li><li>② 酸化数が<b>減る</b> → 還元</li><li>③ 中和・沈殿は酸化還元ではない</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap">
+    <div class="mt-title">✏️ 確認問題（全5問）</div>
+
+    <div class="q4" data-correct="b">
+      <div class="q4-stem"><span class="q4-num">問1</span>
+        酸化数による定義で正しいものはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：酸化数が減ると酸化、増えると還元</button>
+        <button class="q4-c" data-v="b">イ：酸化数が増えると酸化、減ると還元</button>
+        <button class="q4-c" data-v="c">ウ：酸化数が変化しなくても酸化還元が起こる</button>
+        <button class="q4-c" data-v="d">エ：酸化数の変化は整数でなくてよい</button>
+      </div>
+      <div class="q4-exp">正解は<strong>イ</strong>。<br>
+      酸化数が<strong>増える</strong>→ 酸化（電子を失った）<br>
+      酸化数が<strong>減る</strong>→ 還元（電子を得た）<br>
+      この対応は必ず暗記しましょう。</div>
+    </div>
+
+    <div class="q4" data-correct="c">
+      <div class="q4-stem"><span class="q4-num">問2</span>
+        次の反応のうち、酸化還元反応でないものはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：2Na + 2H₂O → 2NaOH + H₂</button>
+        <button class="q4-c" data-v="b">イ：2H₂ + O₂ → 2H₂O</button>
+        <button class="q4-c" data-v="c">ウ：NaCl + AgNO₃ → AgCl + NaNO₃</button>
+        <button class="q4-c" data-v="d">エ：Cl₂ + 2NaI → 2NaCl + I₂</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ウ：NaCl + AgNO₃ → AgCl + NaNO₃</strong>。<br>
+      ウは沈殿生成反応（AgCl ↓）。全元素の酸化数を確認すると Na(+1)、Cl(−1)、Ag(+1)、N(+5)、O(−2) — すべて変化なし。<br>
+      ア：Na は 0 → +1（酸化）、H は +1 → 0（還元）。<br>
+      イ：H は 0 → +1（酸化）、O は 0 → −2（還元）。<br>
+      エ：Cl は 0 → −1（還元）、I は −1 → 0（酸化）。</div>
+    </div>
+
+    <div class="q4" data-correct="a">
+      <div class="q4-stem"><span class="q4-num">問3</span>
+        反応 H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O について正しいのはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：酸化還元反応ではない（中和反応）</button>
+        <button class="q4-c" data-v="b">イ：H が酸化された</button>
+        <button class="q4-c" data-v="c">ウ：S が還元された</button>
+        <button class="q4-c" data-v="d">エ：Na が酸化された</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ア</strong>。<br>
+      H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O は酸塩基の<strong>中和反応</strong>です。<br>
+      全元素の酸化数：H(+1→+1)、S(+6→+6)、O(−2→−2)、Na(+1→+1) — すべて変化なし。<br>
+      酸化数が変化していない = 酸化還元反応ではありません。</div>
+    </div>
+
+    <div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>酸化数が＋2から0に変化した原子は、どうなったか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：変化していない</button>
+<button class="q4-c" data-v="b">イ：酸化された</button>
+<button class="q4-c" data-v="c">ウ：還元された</button>
+<button class="q4-c" data-v="d">エ：中和された</button>
+</div><div class="q4-exp">正解は<strong>ウ：還元された</strong>。<br>酸化数が減ると還元です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>次のうち、酸化還元反応でないものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：HCl ＋ NaOH → NaCl ＋ H₂O</button>
+<button class="q4-c" data-v="b">イ：2Mg ＋ O₂ → 2MgO</button>
+<button class="q4-c" data-v="c">ウ：CuO ＋ H₂ → Cu ＋ H₂O</button>
+<button class="q4-c" data-v="d">エ：Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu</button>
+</div><div class="q4-exp">正解は<strong>ア：HCl ＋ NaOH → NaCl ＋ H₂O</strong>。<br>中和では酸化数が変化しないので、酸化還元反応ではありません。</div></div>
+<div class="mt-result" id="res4"></div>
+    <button class="mt-reset" onclick="resetMT(this)">↻ もう一度</button>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 単元5：4つの定義の総まとめ                                     -->
+<!-- ============================================================ -->
+<div class="unit">
+  <div class="unit-title">
+    <span class="num">5</span>4つの定義の総まとめ
+  </div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="oxred_def_lesson-5"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+  <div class="stage">
+    <div class="read-box">
+      <p>4つの定義をまとめると下の表になります。<br>
+      <strong>どの視点も「同じ現象」を別の角度から見ているだけ</strong>です。</p>
+    </div>
+
+    <div class="summary-table">
+      <table>
+        <thead>
+          <tr>
+            <th>視点</th>
+            <th class="ox-cell">酸化された</th>
+            <th class="rd-cell">還元された</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vp-cell">① 酸素</td>
+            <td class="ox-cell">酸素を<strong class="rs">得た</strong></td>
+            <td class="rd-cell">酸素を<strong class="rs">失った</strong></td>
+          </tr>
+          <tr>
+            <td class="vp-cell">② 水素</td>
+            <td class="ox-cell">水素を<strong class="rs">失った</strong></td>
+            <td class="rd-cell">水素を<strong class="rs">得た</strong></td>
+          </tr>
+          <tr>
+            <td class="vp-cell">③ 電子</td>
+            <td class="ox-cell">電子を<strong class="rs">失った</strong></td>
+            <td class="rd-cell">電子を<strong class="rs">得た</strong></td>
+          </tr>
+          <tr>
+            <td class="vp-cell">④ 酸化数</td>
+            <td class="ox-cell">酸化数が<strong class="rs">増えた</strong></td>
+            <td class="rd-cell">酸化数が<strong class="rs">減った</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 覚え方 -->
+    <button class="why-btn" onclick="openPopup('popup-why-h')" style="margin:12px 0 4px;">
+      ❓ 水素が離れると酸化になる理由（図解）
+    </button>
+
+    <div class="point-box">
+      <span class="label">★ 最終まとめ</span>
+      <ul>
+        <li>酸化 ＝「電子を失う」＝「酸化数が増える」</li>
+        <li>還元 ＝「電子を得る」＝「酸化数が減る」</li>
+        <li>酸化と還元は<strong class="rs">必ず同時</strong>に起こる</li>
+        <li>酸化数が変化しない反応は酸化還元反応ではない（中和、沈殿など）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ミニテスト5（総合） -->
+  <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 酸化 ＝ <b>電子を失う</b> ＝ <b>酸化数が増える</b></li><li>② 還元 ＝ 電子を得る ＝ 酸化数が減る</li><li>③ 酸化と還元は<b>同時</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap">
+    <div class="mt-title">✏️ 総合確認問題（全5問）</div>
+
+    <div class="q4" data-correct="d">
+      <div class="q4-stem"><span class="q4-num">問1</span>
+        次の記述のうち正しいものはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：酸化されると酸化数が減る</button>
+        <button class="q4-c" data-v="b">イ：還元されると電子を失う</button>
+        <button class="q4-c" data-v="c">ウ：水素を得ると酸化される</button>
+        <button class="q4-c" data-v="d">エ：還元されると酸化数が減る</button>
+      </div>
+      <div class="q4-exp">正解は<strong>エ：還元されると酸化数が減る</strong>。<br>
+      ア：酸化 → 酸化数が<strong>増える</strong>（誤）<br>
+      イ：還元 → 電子を<strong>得る</strong>（誤）<br>
+      ウ：水素を得ると<strong>還元</strong>（誤）<br>
+      エ：還元 = 酸化数が減る（○）</div>
+    </div>
+
+    <div class="q4" data-correct="b">
+      <div class="q4-stem"><span class="q4-num">問2</span>
+        反応 2Na + Cl₂ → 2NaCl で Na が「酸化された」ことを示す根拠として正しいのはどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：Na が Cl と結びついたから</button>
+        <button class="q4-c" data-v="b">イ：Na の酸化数が 0 → +1 に増えたから</button>
+        <button class="q4-c" data-v="c">ウ：Cl の酸化数が減ったから</button>
+        <button class="q4-c" data-v="d">エ：NaCl が安定な物質だから</button>
+      </div>
+      <div class="q4-exp">正解は<strong>イ</strong>。<br>
+      Na（単体、酸化数 0）→ NaCl 中の Na（酸化数 +1）：酸化数が増えた → 酸化された。<br>
+      酸化の根拠は「酸化数の増加」または「電子を失ったこと」で示します。</div>
+    </div>
+
+    <div class="q4" data-correct="c">
+      <div class="q4-stem"><span class="q4-num">問3</span>
+        次の4つの反応のうち、酸化還元反応はいくつあるか。<br>
+        ① 2H₂ + O₂ → 2H₂O<br>
+        ② HCl + NaOH → NaCl + H₂O<br>
+        ③ Zn + 2HCl → ZnCl₂ + H₂<br>
+        ④ BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：1つ</button>
+        <button class="q4-c" data-v="b">イ：3つ</button>
+        <button class="q4-c" data-v="c">ウ：2つ</button>
+        <button class="q4-c" data-v="d">エ：4つすべて</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ウ：2つ（①と③）</strong>。<br>
+      ①：H(0→+1)酸化、O(0→−2)還元 ✓ 酸化還元<br>
+      ②：中和反応。全酸化数変化なし ✗<br>
+      ③：Zn(0→+2)酸化、H(+1→0)還元 ✓ 酸化還元<br>
+      ④：沈殿生成反応。全酸化数変化なし ✗</div>
+    </div>
+
+    <div class="q4" data-correct="a">
+      <div class="q4-stem"><span class="q4-num">問4</span>
+        酸化剤と還元剤について正しい記述はどれか。
+      </div>
+      <div class="q4-choices">
+        <button class="q4-c" data-v="a">ア：酸化剤は電子を受け取り、自身は還元される</button>
+        <button class="q4-c" data-v="b">イ：酸化剤は電子を渡し、自身は酸化される</button>
+        <button class="q4-c" data-v="c">ウ：還元剤は電子を受け取り、自身は還元される</button>
+        <button class="q4-c" data-v="d">エ：酸化剤と還元剤は別々に反応することができる</button>
+      </div>
+      <div class="q4-exp">正解は<strong>ア</strong>。<br>
+      酸化剤：相手から電子を受け取る → 自身の酸化数が<strong>減る</strong> → 自身は<strong>還元される</strong><br>
+      還元剤：相手に電子を渡す → 自身の酸化数が<strong>増える</strong> → 自身は<strong>酸化される</strong><br>
+      「酸化剤なのに自分は還元される」という逆の関係をしっかり覚えましょう。</div>
+    </div>
+
+    <div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>「酸化」をいちばん広く正確に判定できる定義はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸化数による定義</button>
+<button class="q4-c" data-v="b">イ：質量による定義</button>
+<button class="q4-c" data-v="c">ウ：水素による定義</button>
+<button class="q4-c" data-v="d">エ：酸素による定義</button>
+</div><div class="q4-exp">正解は<strong>ア：酸化数による定義</strong>。<br>酸化数の増減を見るだけで、どんな反応でも判定できます。</div></div>
+<div class="mt-result" id="res5"></div>
+    <button class="mt-reset" onclick="resetMT(this)">↻ もう一度</button>
+  </div>
+</div>
+
+
+<!-- 次のアクション -->
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>酸化と還元は必ず<span class="rs">同時</span>に起こる ＝ <span class="rs">酸化還元反応</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>酸素：酸素を<span class="rs">得る</span> ＝ 酸化、酸素を<span class="rs">失う</span> ＝ 還元<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>水素：水素を<span class="rs">失う</span> ＝ 酸化、水素を<span class="rs">得る</span> ＝ 還元（酸素と逆）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>電子：電子を<span class="rs">失う</span> ＝ 酸化、電子を<span class="rs">得る</span> ＝ 還元（最も本質的）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>酸化数：酸化数が<span class="rs">増える</span> ＝ 酸化、酸化数が<span class="rs">減る</span> ＝ 還元（最も広い定義）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu では、Zn が<span class="rs">酸化</span>され、Cu²⁺ が<span class="rs">還元</span>された<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>渡した e⁻ の数 ＝ <span class="rs">受け取った</span> e⁻ の数<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>酸化数が変化しない反応（<span class="rs">中和</span>・沈殿など）は酸化還元反応ではない<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
+<div class="next-actions">
+  <h3>🎉 レッスン完了！</h3>
+  <p>練習問題で4つの定義をさらに定着させましょう！</p>
+  <div class="links">
+    <a href="oxred_def_practice.html">📝 練習問題へ</a>
+    
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  <a href="oxnum_lesson.html" class="sub">➡ 次の単元：酸化数の計算</a></div>
+</div>
+
+</main>
+</div><!-- /wrap -->
+
+
+<!-- ============================================================ -->
+<!-- ポップアップ：なぜ水素を離すと酸化なのか                        -->
+<!-- ============================================================ -->
+<div class="popup-overlay" id="popup-why-h" onclick="closePopup('popup-why-h')">
+  <div class="popup-box" onclick="event.stopPropagation()">
+    <div class="popup-head" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a;">
+      <h3 style="color:#92400e;font-size:.95em;">❓ なぜ「水素を離すと酸化」になるのか</h3>
+      <button class="popup-close" style="color:#92400e;" onclick="closePopup('popup-why-h')">✕</button>
+    </div>
+    <div class="popup-body">
+
+      <h4>カギは「H の酸化数が +1」であること</h4>
+      <p>H（水素）は化合物中で酸化数 <strong>+1</strong> をとります。<br>
+      つまり H は「プラスの電荷を帯びた状態」で他の原子にくっついています。</p>
+
+      <h4>H が離れるとき ── 電気陰性度から考える</h4>
+      <p>H の電気陰性度（電子を引き寄せる力）は <strong>2.2</strong> と小さく、<br>
+      S（2.6）、N（3.0）、O（3.4）などより小さいため、<br>
+      結合中の電子は常に相手側に偏っています。</p>
+
+      <div class="eq-line">H₂S の場合：S ──── H（電子は S 側に偏る）</div>
+
+      <p>H が離れるとき、<span style="color:var(--ox);font-weight:700;">H は電子を道連れにして去る</span>ため、<br>
+      残された S の電子が減り → 酸化数が増える → <strong>酸化された</strong>。</p>
+
+      <h4>図でまとめると</h4>
+      <table>
+        <tr><th>水素の動き</th><th>相手の酸化数</th><th>結果</th></tr>
+        <tr>
+          <td>H を<strong>失う</strong></td>
+          <td style="color:var(--ox);font-weight:700;">増える</td>
+          <td style="color:var(--ox);font-weight:700;">酸化</td>
+        </tr>
+        <tr>
+          <td>H を<strong>得る</strong></td>
+          <td style="color:var(--rd);font-weight:700;">減る</td>
+          <td style="color:var(--rd);font-weight:700;">還元</td>
+        </tr>
+      </table>
+
+
+
+      <div class="note-box">
+        <strong>一言まとめ：</strong><br>
+        「H の酸化数は +1 という1行に戻ればOK」<br>
+        H が去れば +1 が出ていく → 相手の酸化数が増える → 酸化<br>
+        H が来れば +1 がやってくる → 相手の酸化数が減る → 還元
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const s=Math.random()*10+6,l=Math.random()*100;
+    const d=Math.random()*.6,r=Math.random()*1.2+1.2;
+    const c=C[Math.floor(Math.random()*C.length)];
+    const sh=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${l}vw;width:${s}px;height:${s}px;background:${c};border-radius:${sh};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${r}s ${d}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(r+d)*1000+200);
+  }
+}
+
+/* ── ポップアップ ── */
+function openPopup(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closePopup(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')
+    document.querySelectorAll('.popup-overlay.open')
+      .forEach(p=>{p.classList.remove('open');document.body.style.overflow='';});
+});
+
+/* ── ミニテスト ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>[...q.querySelectorAll('.q4-c')]
+      .some(b=>b.classList.contains('correct')&&!b.classList.contains('wrong'))).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+});
+
+function resetMT(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
+<!--koe--><script>window.KOE={"oxred_def_lesson-0": [{"ic": "🔩", "t": "身近な酸化・還元", "d": "鉄がさびる → 酸素と結びつく → <b>酸化</b><br>鉄をつくる → 鉄鉱石から酸素を取る → <b>還元</b>", "say": "酸化と還元は身近なところで起きています。鉄がさびるのは、鉄が酸素と結びつく酸化です。鉄鉱石から酸素を取りのぞいて鉄をつくるのは、還元です。", "a": "koe/audio/oxred_def_lesson/0_0.mp3"}, {"ic": "👀", "t": "4つの視点", "d": "酸素・水素・電子・酸化数<br>4つの見方で定義を整理する", "say": "高校の化学では、酸素が関係しない反応でも、酸化と還元が起こります。そこで、酸素、水素、電子、酸化数の、4つの視点で整理していきます。", "a": "koe/audio/oxred_def_lesson/0_1.mp3"}, {"ic": "🤝", "t": "必ず同時に起こる", "d": "ある物質が酸化されるとき<br>別の物質が<b>必ず還元</b>されている", "say": "いちばん大事なのは、酸化と還元は必ず同時に起こる、ということです。ある物質が酸化されるとき、必ず別の物質が還元されています。この反応を、酸化還元反応といいます。", "a": "koe/audio/oxred_def_lesson/0_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 酸化と還元は<b>必ず同時</b><br>② 同時に起こる反応 ＝ <b>酸化還元反応</b>", "say": "ポイントです。酸化と還元は必ず同時に起こります。この反応を、酸化還元反応といいます。", "a": "koe/audio/oxred_def_lesson/0_3.mp3"}], "oxred_def_lesson-1": [{"ic": "🅾️", "t": "酸素による定義", "d": "酸素と<b>結びつく</b> → 酸化<br>酸素を<b>失う</b> → 還元", "say": "視点1は、酸素による定義です。酸素と結びつくと酸化、酸素を失うと還元です。", "a": "koe/audio/oxred_def_lesson/1_0.mp3"}, {"ic": "🧪", "t": "例：酸化銅と水素", "d": "CuO ＋ H₂ → Cu ＋ H₂O<br>CuO：O を失う → <b>還元</b>　H₂：O と結びつく → <b>酸化</b>", "say": "酸化銅と水素の反応では、酸化銅は酸素を失ったので還元されました。水素は酸素と結びついたので酸化されました。", "a": "koe/audio/oxred_def_lesson/1_1.mp3"}, {"ic": "⚠️", "t": "使えないとき", "d": "酸素が出てこない反応には<b>使えない</b><br>→ 視点②③④が必要", "say": "ただし、この定義は、酸素が出てこない反応には使えません。そこで、ほかの視点が必要になります。", "a": "koe/audio/oxred_def_lesson/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① O を<b>得る</b> → 酸化<br>② O を<b>失う</b> → 還元", "say": "ポイントです。酸素を得ると酸化、酸素を失うと還元です。", "a": "koe/audio/oxred_def_lesson/1_3.mp3"}], "oxred_def_lesson-2": [{"ic": "🅗", "t": "水素による定義", "d": "水素を<b>失う</b> → 酸化<br>水素と<b>結びつく</b> → 還元", "say": "視点2は、水素による定義です。水素を失うと酸化、水素と結びつくと還元です。", "a": "koe/audio/oxred_def_lesson/2_0.mp3"}, {"ic": "🔄", "t": "酸素と逆！", "d": "酸素：得ると酸化<br>水素：<b>失う</b>と酸化", "say": "酸素とは逆になっているので注意しましょう。酸素は得ると酸化、水素は失うと酸化です。水素の酸化数がプラス1だからです。", "a": "koe/audio/oxred_def_lesson/2_1.mp3"}, {"ic": "🧪", "t": "例", "d": "H₂S → S：H を失う → <b>酸化</b><br>N₂ ＋ 3H₂ → 2NH₃：N₂ は H と結びつく → <b>還元</b>", "say": "硫化水素が硫黄になるとき、水素を失うので酸化されています。アンモニアの合成では、窒素が水素と結びつくので、窒素は還元されています。", "a": "koe/audio/oxred_def_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① H を<b>失う</b> → 酸化<br>② H を<b>得る</b> → 還元<br>③ 酸素と<b>逆</b>", "say": "ポイントです。水素を失うと酸化、得ると還元。酸素と逆になっています。", "a": "koe/audio/oxred_def_lesson/2_3.mp3"}], "oxred_def_lesson-3": [{"ic": "⚡", "t": "電子による定義", "d": "電子を<b>失う</b> → 酸化<br>電子を<b>得る</b> → 還元", "say": "視点3は、電子による定義です。酸化還元の本当の正体は、電子のやり取りです。電子を失うと酸化、電子を得ると還元です。", "a": "koe/audio/oxred_def_lesson/3_0.mp3"}, {"ic": "🧪", "t": "例：Zn と Cu²⁺", "d": "Zn → Zn²⁺ ＋ 2e⁻（<b>酸化</b>）<br>Cu²⁺ ＋ 2e⁻ → Cu（<b>還元</b>）", "say": "亜鉛と銅イオンの反応では、亜鉛が電子を2個失って酸化され、銅イオンが電子を2個受け取って還元されます。", "a": "koe/audio/oxred_def_lesson/3_1.mp3"}, {"ic": "🎯", "t": "いちばん本質的", "d": "酸素も水素もない反応にも使える<br>渡した e⁻ の数 ＝ 受け取った e⁻ の数", "say": "電子の定義は、酸素も水素も出てこない反応にも使える、いちばん本質的な定義です。渡した電子の数と、受け取った電子の数は必ず等しくなります。", "a": "koe/audio/oxred_def_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① e⁻ を<b>失う</b> → 酸化<br>② e⁻ を<b>得る</b> → 還元", "say": "ポイントです。電子を失うと酸化、電子を得ると還元です。", "a": "koe/audio/oxred_def_lesson/3_3.mp3"}], "oxred_def_lesson-4": [{"ic": "🔢", "t": "酸化数による定義", "d": "酸化数が<b>増える</b> → 酸化<br>酸化数が<b>減る</b> → 還元", "say": "視点4は、酸化数による定義です。酸化数が増えると酸化、減ると還元です。", "a": "koe/audio/oxred_def_lesson/4_0.mp3"}, {"ic": "🧪", "t": "例：Zn と Cu²⁺", "d": "Zn：0 → ＋2（増加 → <b>酸化</b>）<br>Cu：＋2 → 0（減少 → <b>還元</b>）", "say": "さっきの反応では、亜鉛の酸化数は0からプラス2に増えたので酸化、銅はプラス2から0に減ったので還元です。", "a": "koe/audio/oxred_def_lesson/4_1.mp3"}, {"ic": "🌐", "t": "いちばん広い定義", "d": "酸化数の変化を見るだけで判定できる<br>変化しない反応（<b>中和・沈殿</b>）は酸化還元ではない", "say": "酸化数の定義は、いちばん広く使える定義です。酸化数が変化したかどうかを見るだけで判定できます。中和や沈殿のように、酸化数が変わらない反応は、酸化還元反応ではありません。", "a": "koe/audio/oxred_def_lesson/4_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 酸化数が<b>増える</b> → 酸化<br>② 酸化数が<b>減る</b> → 還元<br>③ 中和・沈殿は酸化還元ではない", "say": "ポイントです。酸化数が増えると酸化、減ると還元。中和や沈殿は、酸化還元反応ではありません。", "a": "koe/audio/oxred_def_lesson/4_3.mp3"}], "oxred_def_lesson-5": [{"ic": "📋", "t": "4つの定義のまとめ", "d": "酸化：O を得る・H を失う・<b>e⁻ を失う</b>・<b>酸化数が増える</b><br>還元：その<b>逆</b>", "say": "4つの定義をまとめます。酸化は、酸素を得る、水素を失う、電子を失う、酸化数が増える。還元はその逆です。", "a": "koe/audio/oxred_def_lesson/5_0.mp3"}, {"ic": "🔭", "t": "同じことを別の角度から", "d": "どの視点も<b>同じ現象</b>を見ている", "say": "どの視点も、同じ現象を、別の角度から見ているだけです。", "a": "koe/audio/oxred_def_lesson/5_1.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 酸化 ＝ <b>電子を失う</b> ＝ <b>酸化数が増える</b><br>② 還元 ＝ 電子を得る ＝ 酸化数が減る<br>③ 酸化と還元は<b>同時</b>", "say": "ポイントです。酸化は電子を失うこと、酸化数が増えること。還元は電子を得ること、酸化数が減ること。そして、酸化と還元は必ず同時に起こります。", "a": "koe/audio/oxred_def_lesson/5_2.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
+</body>
+</html>

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)file:///C:/Users/kogen/Downloads/index_13.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高認GAMBA化学 単元表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;background:#eff6ff;color:#1e293b;min-height:100vh;font-size:15px}
+.top-header{background:linear-gradient(135deg,#1e40af 0%,#2563eb 60%,#7c3aed 100%);color:#fff;padding:16px 16px 0;text-align:center}
+.top-header h1{font-size:1.15rem;font-weight:800;letter-spacing:.04em}
+.top-header p{font-size:.78rem;margin-top:3px;opacity:.85}
+.top-header .school-tag{font-size:.72rem;margin-top:6px;opacity:.75;letter-spacing:.05em}
+.summary-bar{background:rgba(0,0,0,.22);margin-top:12px;padding:9px 14px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:#fff}
+.sum-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.sum-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sum-dot-a{background:#4ade80}.sum-dot-b{background:#fbbf24}.sum-dot-c{background:#f87171}.sum-dot-n{background:#94a3b8}
+.sum-count{font-weight:800;font-size:1rem;min-width:18px;text-align:center}
+.tab-nav{background:rgba(255,255,255,.97);border-bottom:2px solid #bfdbfe;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:300;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tnav{font-family:inherit;font-size:.8em;font-weight:700;padding:7px 18px;border:2px solid #bfdbfe;border-radius:50px;background:#fff;color:#6b7a99;cursor:pointer;transition:.14s}
+.tnav:hover{border-color:#2563eb;color:#2563eb}
+.tnav.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.tab-sec{display:none}.tab-sec.on{display:block}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 70px}
+.welcome-box{background:linear-gradient(135deg,#fff8e7,#ffe6a5);border-radius:14px;border:2px solid #f5a623;padding:16px 20px;margin-bottom:18px}
+.welcome-box .wel-title{font-size:.95rem;font-weight:800;color:#b45309;margin-bottom:6px}
+.welcome-box .wel-body{font-size:.85rem;color:#7a4d00;line-height:1.7}
+.progress-wrap{background:#fff;border-radius:14px;border:1px solid #bfdbfe;padding:13px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.progress-lbl{font-size:.8rem;font-weight:800;color:#2563eb;margin-bottom:8px}
+.progress-bar-bg{background:#dbeafe;border-radius:20px;height:12px;overflow:hidden}
+.progress-bar-fill{background:linear-gradient(90deg,#2563eb,#7c3aed);height:100%;border-radius:20px;transition:.6s}
+.progress-pct{font-size:.8rem;font-weight:700;color:#2563eb;margin-top:5px;text-align:right}
+.unit{background:#fff;border-radius:14px;border:1px solid #bfdbfe;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:hidden}
+.unit-hd{padding:11px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+.unit-hd.ch-busshitsu{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.unit-hd.ch-atom{background:linear-gradient(90deg,#1e40af,#3b82f6)}
+.unit-hd.ch-mol{background:linear-gradient(90deg,#047857,#10b981)}
+.unit-hd.ch-oxred{background:linear-gradient(90deg,#0f766e,#14b8a6)}
+.unit-hd.ch-oxred2{background:linear-gradient(90deg,#6d28d9,#7c3aed)}
+.unit-hd.ch-oxred-old{background:linear-gradient(90deg,#78716c,#a8a29e)}
+.unit-hd.ch-acid{background:linear-gradient(90deg,#be123c,#f43f5e)}
+.unit-hd.ch-hatten{background:linear-gradient(90deg,#7c3aed,#a855f7)}
+.unit-num{background:rgba(255,255,255,.2);border-radius:7px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.unit-title{font-size:1rem;font-weight:800;flex:1}
+.unit-badge{font-size:.72rem;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 9px;font-weight:700;white-space:nowrap}
+.unit-body{padding:12px 14px}
+.group-label{font-size:.75rem;font-weight:800;color:#64748b;margin:12px 0 8px;letter-spacing:.05em;padding-bottom:4px;border-bottom:1.5px dashed #bfdbfe;display:flex;align-items:center;gap:7px}
+.group-label:first-child{margin-top:0}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:4px}
+.sec-card{border-radius:10px;border:1.5px solid #bfdbfe;overflow:hidden;transition:.18s;background:#fff;display:flex;flex-direction:column}
+.sec-card:hover{box-shadow:0 3px 14px rgba(37,99,235,.15);transform:translateY(-1px)}
+.sc-hd{background:#eff6ff;border-bottom:2px solid #2563eb;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.sc-num{background:#2563eb;color:#fff;border-radius:7px;padding:3px 9px;font-size:.75rem;font-weight:800;flex-shrink:0}
+.sc-title{font-size:.88rem;font-weight:800;flex:1;color:#1e40af;line-height:1.3}
+.sc-status{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;white-space:nowrap;flex-shrink:0;background:#e2e8f0;color:#64748b;border:1px solid #cbd5e1}
+.sc-status.done{background:#dcfce7;color:#16a34a;border-color:#16a34a}
+.sc-status.partial{background:#fef3c7;color:#92400e;border-color:#fbbf24}
+.sc-status.studying{background:#dbeafe;color:#1d4ed8;border-color:#3b82f6}
+.sc-body{padding:8px 12px;background:#fff;flex:1}
+.sc-topics{list-style:none;margin:0;padding:0}
+.sc-topics li{font-size:.78rem;color:#475569;padding:2px 0;border-bottom:1px solid #eff6ff;line-height:1.5}
+.sc-topics li:last-child{border-bottom:none}
+.sc-topics li::before{content:"・";color:#2563eb}
+.sc-meta{display:flex;align-items:center;gap:12px;padding:4px 12px 6px;font-size:.72rem;color:#64748b;background:#f8faff;border-top:1px dashed #bfdbfe}
+.sc-meta-item{display:flex;align-items:center;gap:3px}
+.sc-meta-val{font-weight:700;color:#1e40af}
+.sc-btn-row{display:flex;gap:5px;padding:8px 12px 0;flex-wrap:wrap}
+.sc-btn{flex:1;min-width:60px;text-align:center;padding:8px 4px;border-radius:8px;font-size:.78rem;font-weight:800;text-decoration:none;transition:.13s;border:none;cursor:pointer;display:block;color:#fff;font-family:inherit;background:#2563eb}
+.sc-btn:hover{background:#1e40af}
+.sc-btn-sub{background:#7c3aed}.sc-btn-sub:hover{background:#6d28d9}
+.sc-btn-fill{background:#0891b2}.sc-btn-fill:hover{background:#0e7490}
+.sc-btn-half{background:#6d28d9}.sc-btn-half:hover{background:#5b21b6}
+.sc-btn-hatten{background:#a855f7}.sc-btn-hatten:hover{background:#7e22ce}
+.sc-btn-drill{background:#f59e0b}.sc-btn-drill:hover{background:#d97706}
+.abc-row{display:flex;gap:5px;padding:8px 12px 10px}
+.abc-lbl{font-size:.68rem;color:#64748b;font-weight:700;align-self:center;margin-right:2px;white-space:nowrap}
+.abc-btn{flex:1;padding:7px 2px;border-radius:20px;font-size:.75rem;font-weight:800;font-family:inherit;cursor:pointer;transition:.13s;border:2px solid;text-align:center;background:#fff}
+.abc-a{border-color:#16a34a;color:#16a34a}.abc-a.sel{background:#16a34a;color:#fff}
+.abc-b{border-color:#d97706;color:#d97706}.abc-b.sel{background:#d97706;color:#fff}
+.abc-c{border-color:#dc2626;color:#dc2626}.abc-c.sel{background:#dc2626;color:#fff}
+.abc-btn:hover{opacity:.8}
+.sec-card.s-a{border-color:#16a34a}.sec-card.s-a .sc-hd{background:#dcfce7!important;border-bottom-color:#16a34a!important}
+.sec-card.s-b{border-color:#d97706}.sec-card.s-b .sc-hd{background:#fef3c7!important;border-bottom-color:#d97706!important}
+.sec-card.s-c{border-color:#dc2626}.sec-card.s-c .sc-hd{background:#fee2e2!important;border-bottom-color:#dc2626!important}
+.record-wrap{background:#fff;border-radius:14px;border:1px solid #bfdbfe;padding:14px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.record-title{font-size:.88rem;font-weight:800;color:#2563eb;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #dbeafe}
+.record-chapter{font-size:.78rem;font-weight:800;color:#7c3aed;margin:12px 0 6px;padding-left:8px;border-left:3px solid #7c3aed}
+.record-chapter:first-of-type{margin-top:0}
+.prog-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eff6ff}
+.prog-row:last-child{border-bottom:none}
+.prog-num{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700}
+.prog-title{flex:1;font-size:.85rem;font-weight:700}
+.prog-grade{font-size:.73em;font-weight:700;padding:3px 10px;border-radius:50px;background:#eff6ff;color:#64748b;border:1px solid #bfdbfe}
+.prog-grade.a{background:#16a34a;color:#fff;border-color:#16a34a}
+.prog-grade.b{background:#d97706;color:#fff;border-color:#d97706}
+.prog-grade.c{background:#dc2626;color:#fff;border-color:#dc2626}
+.prog-meta{font-size:.68em;color:#64748b;white-space:nowrap}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center}
+.modal-ov.open{display:flex}
+.modal-box{background:#fff;border-radius:18px;padding:34px 38px;text-align:center;max-width:340px;width:90%;box-shadow:0 16px 56px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+.modal-emoji{font-size:3em;margin-bottom:12px}
+.modal-title{font-size:1.2em;font-weight:900;margin-bottom:8px}
+.modal-sub{font-size:.87em;color:#64748b;margin-bottom:22px;line-height:1.6}
+.modal-close{font-family:inherit;font-size:.9em;font-weight:700;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;border-radius:50px;padding:11px 32px;cursor:pointer}
+canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:none}
+@media(max-width:480px){.unit-title{font-size:.9rem}.sec-grid{grid-template-columns:1fr}.sc-btn{font-size:.73rem;padding:7px 2px}}
+
+/* ===== 一覧スタイル（「化学基礎これだけは」と同じ見た目） ===== */
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--blue:#1a3a6b;--muted:#6b7a99;--border:#d8d3c8}
+body{background:var(--paper);color:var(--ink)}
+.top-header{background:var(--ink)}
+.summary-bar{background:rgba(255,255,255,.08)}
+.tab-nav{border-bottom-color:var(--border)}
+.tnav{border-color:var(--border)}
+.tnav.on{background:var(--blue);border-color:var(--blue)}
+.wrap{max-width:760px}
+.welcome-box,.how-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.welcome-box .wel-title,.how-box b{font-size:1rem;font-weight:800;color:var(--ink)}
+.welcome-box .wel-body{color:var(--muted);font-size:.88rem;line-height:1.8}
+.how-box ol{margin:8px 0 0 1.4em;font-size:.92rem;line-height:1.9}
+.progress-wrap{background:var(--card);border-color:var(--border)}
+.progress-lbl,.progress-pct{color:var(--blue)}
+.progress-bar-bg{background:#e8e3d8}
+.progress-bar-fill{background:linear-gradient(90deg,var(--gold),#f0c040)}
+.unit{background:transparent;border:none;box-shadow:none;border-radius:0;margin-bottom:8px;overflow:visible}
+.unit-hd,.unit-hd[class*="ch-"]{background:none!important;color:var(--blue);padding:4px 0 4px 10px;border-left:6px solid var(--gold);margin:18px 0 10px}
+.unit-num{background:none;padding:0;font-size:1.05rem;color:var(--blue)}
+.unit-title{font-size:1.05rem;color:var(--blue)}
+.unit-badge{display:none}
+.unit-body{padding:0}
+.group-label{display:none}
+.sec-grid{display:block;margin:0}
+.sec-card{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.sec-card:hover{transform:none;box-shadow:none;border-color:var(--gold)}
+.row-hd{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.r-no{font-size:1.5em;font-weight:700;color:var(--gold);min-width:2em;text-align:center}
+.r-body{flex:1;min-width:0}
+.r-t{font-weight:700;font-size:1rem;line-height:1.5}
+.r-s{font-size:.8em;color:var(--muted);line-height:1.5}
+.row-hd .sc-status{font-size:.75em;border-radius:20px;padding:2px 10px;border:none;background:#eee;color:var(--muted)}
+.row-hd .sc-status.done{background:#dcfce7;color:#15803d}
+.row-hd .sc-status.partial{background:#fef3c7;color:#92400e}
+.row-hd .sc-status.studying{background:#dbeafe;color:#1d4ed8}
+.r-arrow{color:var(--muted);font-size:.8em;transition:.2s}
+.sec-card.open .r-arrow{transform:rotate(180deg)}
+.row-open{display:none;border-top:1px dashed var(--border);padding-bottom:4px}
+.sec-card.open .row-open{display:block}
+.row-open .sc-meta{background:none;border:none;padding:8px 16px 0}
+.row-open .sc-btn-row,.row-open .abc-row{padding-left:16px;padding-right:16px}
+.sec-card.s-a{border-color:#16a34a}.sec-card.s-b{border-color:#d97706}.sec-card.s-c{border-color:#dc2626}
+.record-wrap{background:var(--card);border-color:var(--border)}
+@media(max-width:480px){.r-no{font-size:1.25em;min-width:1.6em}.row-hd{gap:8px;padding:12px}}
+</style>
+<style>.unit-hd.ch-ruidai{background:linear-gradient(135deg,#0f766e,#0d9488)}</style></head>
+<body>
+<canvas id="cnf"></canvas>
+<div class="top-header">
+  <h1>🌱 高認GAMBA化学 単元表</h1>
+  <p>高卒認定試験「化学基礎」に出るところだけを集めました</p>
+  <div class="school-tag">江原予備校</div>
+  <div class="summary-bar">
+    <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A 完璧 <span class="sum-count" id="cnt-a">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-b"></span>B 良好 <span class="sum-count" id="cnt-b">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-c"></span>C 要復習 <span class="sum-count" id="cnt-c">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">29</span></div>
+  </div>
+</div>
+<div class="tab-nav">
+  <button class="tnav on" onclick="switchTab(&#39;tab-units&#39;,this)">📋 単元表</button>
+  <button class="tnav" onclick="switchTab(&#39;tab-record&#39;,this)">📊 学習記録</button>
+</div>
+<div class="wrap">
+
+<div class="tab-sec on" id="tab-units">
+  <div class="welcome-box">
+    <div class="wel-title">高認 化学基礎　単元表</div>
+    <div class="wel-body">焦らなくて大丈夫です。今日は「これだけやろう」と思える1つの単元から始めてみてください。単元をタップすると「学習」「演習」のボタンが出ます。学習のあと「A・B・C」で理解度を記録すると、あなただけの学習の記録が残ります。</div>
+  </div>
+  <div class="how-box"><b>🔰 使い方</b><ol>
+    <li>単元をえらぶ（タップするとボタンが開きます）</li>
+    <li>📖 学習：【解説】を聞いて、🔴 赤シートで大事な言葉を覚える</li>
+    <li>✏️ 4択の確認テストに答える</li>
+    <li>📌「高認ではこう出る」で、出方を知る</li>
+    <li>🎯 演習で練習し、A・B・C で理解度を記録する</li>
+  </ol></div>
+  <div class="how-box"><b>🧭 時間がない人は、ここから</b><ol><li>第5単元 原子の構造と電子配置</li><li>第8単元 共有結合と分子の形</li><li>第13単元 溶液の濃度</li><li>第17単元 pH の計算</li><li>第23単元 酸化数の計算</li></ol><p style="margin-top:6px">過去問でくり返し出ている単元です。終わったら、第28単元の模擬テストや、第7章の年度別の類題に挑戦しましょう。</p></div>
+
+  <div class="progress-wrap">
+    <div class="progress-lbl">📊 全体の習熟度</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
+    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 29</span> 単元</div>
+  </div>
+
+  <div class="unit"><div class="unit-hd ch-busshitsu"><span class="unit-num">第1章</span><span class="unit-title">物質の構成</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">🧪 物質の分け方</div><div class="sec-grid" id="grid-busshitsu-0"></div><div class="group-label">🧊 三態</div><div class="sec-grid" id="grid-busshitsu-1"></div><div class="group-label">⚛ 原子とイオン</div><div class="sec-grid" id="grid-busshitsu-2"></div></div></div>
+<div class="unit"><div class="unit-hd ch-atom"><span class="unit-num">第2章</span><span class="unit-title">化学結合</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">🔗 結合の種類</div><div class="sec-grid" id="grid-atom-0"></div><div class="group-label">💎 分子と結晶</div><div class="sec-grid" id="grid-atom-1"></div></div></div>
+<div class="unit"><div class="unit-hd ch-mol"><span class="unit-num">第3章</span><span class="unit-title">物質量と化学反応式</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">⚖️ 原子量と物質量（mol）</div><div class="sec-grid" id="grid-mol-0"></div><div class="group-label">🧪 濃度と化学反応式</div><div class="sec-grid" id="grid-mol-1"></div></div></div>
+<div class="unit"><div class="unit-hd ch-acid"><span class="unit-num">第4章</span><span class="unit-title">酸と塩基</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">🍋 酸と塩基・pH</div><div class="sec-grid" id="grid-acid-0"></div><div class="group-label">🧂 中和</div><div class="sec-grid" id="grid-acid-1"></div><div class="group-label">🧫 中和滴定</div><div class="sec-grid" id="grid-acid-2"></div></div></div>
+<div class="unit"><div class="unit-hd ch-oxred"><span class="unit-num">第5章</span><span class="unit-title">酸化還元と電池</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">🔥 酸化と還元</div><div class="sec-grid" id="grid-oxred-0"></div><div class="group-label">🔋 金属と電池</div><div class="sec-grid" id="grid-oxred-1"></div></div></div>
+<div class="unit"><div class="unit-hd ch-oxred2"><span class="unit-num">第6章</span><span class="unit-title">くらしと探究</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">🏠 くらしの化学</div><div class="sec-grid" id="grid-oxred2-0"></div><div class="group-label">🔬 探究</div><div class="sec-grid" id="grid-oxred2-1"></div><div class="group-label">📝 仕上げ</div><div class="sec-grid" id="grid-oxred2-2"></div></div></div>
+<div class="unit"><div class="unit-hd ch-ruidai"><span class="unit-num">第7章</span><span class="unit-title">年度別の類題</span><span class="unit-badge">高認</span></div><div class="unit-body"><div class="group-label">🗓 各回の出題に合わせた類題</div><div class="sec-grid" id="grid-ruidai-0"></div></div></div>
+
+
+</div>
+
+<div class="tab-sec" id="tab-record">
+  <div class="record-wrap">
+    <div class="record-title">📊 単元別 理解度一覧</div>
+    <div id="record-list"><div class="record-chapter">第1章 物質の構成</div><div class="prog-row"><div class="prog-num">①</div><div class="prog-title">純物質・混合物・単体・化合物</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">②</div><div class="prog-title">元素と単体・元素記号</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">③</div><div class="prog-title">同素体・炎色反応・沈殿反応</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="record-chapter">第2章 原子の構造</div><div class="prog-row"><div class="prog-num">①</div><div class="prog-title">原子と元素・原子の構造</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="record-chapter">第3章 酸化還元</div><div class="prog-row"><div class="prog-num">①</div><div class="prog-title">酸化数のルールと計算</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">②</div><div class="prog-title">酸化数 練習問題(20問)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">③</div><div class="prog-title">酸化・還元の定義</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">④</div><div class="prog-title">酸化・還元の定義 練習問題(20問)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑤</div><div class="prog-title">酸化剤・還元剤 レッスン</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑥</div><div class="prog-title">語群穴埋め練習(28問)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑦</div><div class="prog-title">半反応式ステッパー(14種)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑧</div><div class="prog-title">酸化剤・還元剤 練習問題(20問)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑮</div><div class="prog-title">半反応式の組み合わせ レッスン</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑯</div><div class="prog-title">半反応式の組み合わせ 練習問題(20問)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="record-chapter">第4章 酸化還元応用</div><div class="prog-row"><div class="prog-num">⑨</div><div class="prog-title">旧レッスン:酸化還元(1)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑩</div><div class="prog-title">旧練習問題:酸化還元(1)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑪</div><div class="prog-title">旧確認問題:酸化還元(1)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑫</div><div class="prog-title">旧単元末テスト:酸化還元(1)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑬</div><div class="prog-title">旧レッスン:酸化還元(2)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">⑭</div><div class="prog-title">旧:半反応式マスター(旧版)</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="record-chapter">発展</div><div class="prog-row"><div class="prog-num">🌱</div><div class="prog-title">周期表の傾向を「なぜ?」から理解する</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div><div class="prog-row"><div class="prog-num">🌱</div><div class="prog-title">電子の軌道をすべて知る</div><div class="prog-grade">未学習</div><div class="prog-meta">0回 / ─</div></div></div>
+  </div>
+</div>
+
+</div>
+
+<div class="modal-ov" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-emoji" id="modal-emoji"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-sub" id="modal-sub"></div>
+    <button class="modal-close" onclick="closeModal()">閉じる</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ============================================================
+// 高認 化学基礎 全単元データ
+// ============================================================
+const UNITS=[
+ {
+  "id": "k01",
+  "num": "1",
+  "title": "純物質・混合物と分離",
+  "sub": [
+   "純物質と混合物",
+   "単体と化合物",
+   "ろ過・蒸留などの分離"
+  ],
+  "group": "busshitsu-0",
+  "chapter": "第1章 物質の構成",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "kagaku1.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "kagaku1-1.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k02",
+  "num": "2",
+  "title": "元素と単体・元素記号",
+  "sub": [
+   "元素と単体の区別",
+   "元素記号1〜20番"
+  ],
+  "group": "busshitsu-0",
+  "chapter": "第1章 物質の構成",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "kagaku2.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "kagaku2-1.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k03",
+  "num": "3",
+  "title": "同素体・炎色反応・沈殿反応",
+  "sub": [
+   "同素体 SCOP",
+   "炎色反応",
+   "塩素・二酸化炭素の確認"
+  ],
+  "group": "busshitsu-0",
+  "chapter": "第1章 物質の構成",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "kagaku3.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "kagaku3-1.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k04",
+  "num": "4",
+  "title": "物質の三態と熱運動",
+  "sub": [
+   "拡散と熱運動",
+   "三態と状態変化",
+   "絶対温度"
+  ],
+  "group": "busshitsu-1",
+  "chapter": "第1章 物質の構成",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "santai_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "santai_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k05",
+  "num": "5",
+  "title": "原子の構造と電子配置",
+  "sub": [
+   "陽子・中性子・電子",
+   "同位体",
+   "電子配置"
+  ],
+  "group": "busshitsu-2",
+  "chapter": "第1章 物質の構成",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "chem_atom.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "chem_atom_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k06",
+  "num": "6",
+  "title": "周期表とイオン",
+  "sub": [
+   "周期表",
+   "イオンのでき方",
+   "イオン化エネルギー"
+  ],
+  "group": "busshitsu-2",
+  "chapter": "第1章 物質の構成",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "chem_ion.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "chem_ion_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k07",
+  "num": "7",
+  "title": "イオン結合と組成式",
+  "sub": [
+   "イオン結晶",
+   "組成式のつくり方",
+   "身近な物質"
+  ],
+  "group": "atom-0",
+  "chapter": "第2章 化学結合",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "bond_ion_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "bond_ion_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k08",
+  "num": "8",
+  "title": "共有結合と分子の形",
+  "sub": [
+   "電子式・構造式",
+   "分子の形",
+   "配位結合・高分子"
+  ],
+  "group": "atom-0",
+  "chapter": "第2章 化学結合",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "bond_kyoyu_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "bond_kyoyu_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k09",
+  "num": "9",
+  "title": "極性と分子どうしの力",
+  "sub": [
+   "電気陰性度",
+   "極性分子と無極性分子",
+   "分子結晶"
+  ],
+  "group": "atom-1",
+  "chapter": "第2章 化学結合",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "bond_kyokusei_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "bond_kyokusei_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k10",
+  "num": "10",
+  "title": "金属結合と結晶のくらべ方",
+  "sub": [
+   "自由電子",
+   "金属の性質と合金",
+   "4種類の結晶"
+  ],
+  "group": "atom-1",
+  "chapter": "第2章 化学結合",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "bond_kinzoku_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "bond_kinzoku_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k11",
+  "num": "11",
+  "title": "原子量・分子量・式量",
+  "sub": [
+   "相対質量と原子量",
+   "分子量",
+   "式量"
+  ],
+  "group": "mol-0",
+  "chapter": "第3章 物質量と化学反応式",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "mol1_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "mol1_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k12",
+  "num": "12",
+  "title": "物質量（mol）の計算",
+  "sub": [
+   "粒の数と mol",
+   "質量と mol",
+   "気体の体積と mol"
+  ],
+  "group": "mol-0",
+  "chapter": "第3章 物質量と化学反応式",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "mol2_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "mol2_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k13",
+  "num": "13",
+  "title": "溶液の濃度",
+  "sub": [
+   "質量パーセント濃度",
+   "モル濃度",
+   "溶液のつくり方"
+  ],
+  "group": "mol-1",
+  "chapter": "第3章 物質量と化学反応式",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "mol3_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "mol3_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k14",
+  "num": "14",
+  "title": "化学反応式のつくり方",
+  "sub": [
+   "係数の合わせ方",
+   "イオン反応式"
+  ],
+  "group": "mol-1",
+  "chapter": "第3章 物質量と化学反応式",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "mol4_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "mol4_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k15",
+  "num": "15",
+  "title": "化学反応式の量的関係",
+  "sub": [
+   "係数比＝mol比",
+   "計算の手順",
+   "過不足のある反応"
+  ],
+  "group": "mol-1",
+  "chapter": "第3章 物質量と化学反応式",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "mol5_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "mol5_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k16",
+  "num": "16",
+  "title": "酸と塩基の定義・強弱",
+  "sub": [
+   "アレニウスの定義",
+   "ブレンステッドの定義",
+   "価数と電離度"
+  ],
+  "group": "acid-0",
+  "chapter": "第4章 酸と塩基",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ab1_def_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "ab1_def_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k17",
+  "num": "17",
+  "title": "pH の計算",
+  "sub": [
+   "pH の意味",
+   "酸の pH",
+   "塩基の pH"
+  ],
+  "group": "acid-0",
+  "chapter": "第4章 酸と塩基",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ab2_ph_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "ab2_ph_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k18",
+  "num": "18",
+  "title": "中和反応と塩",
+  "sub": [
+   "中和反応式",
+   "塩の分類",
+   "塩の水溶液の性質"
+  ],
+  "group": "acid-1",
+  "chapter": "第4章 酸と塩基",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ab3_salt_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "ab3_salt_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k19",
+  "num": "19",
+  "title": "中和の計算",
+  "sub": [
+   "H⁺ と OH⁻ の mol",
+   "溶液どうし",
+   "固体・気体"
+  ],
+  "group": "acid-1",
+  "chapter": "第4章 酸と塩基",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ab4_calc_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "ab4_calc_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k20",
+  "num": "20",
+  "title": "中和滴定の器具と指示薬",
+  "sub": [
+   "器具と共洗い",
+   "指示薬",
+   "滴定曲線"
+  ],
+  "group": "acid-2",
+  "chapter": "第4章 酸と塩基",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ab5_titr_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "ab5_titr_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k21",
+  "num": "21",
+  "title": "中和滴定の実験（シュウ酸・食酢）",
+  "sub": [
+   "標準溶液",
+   "NaOH の濃度",
+   "食酢の濃度"
+  ],
+  "group": "acid-2",
+  "chapter": "第4章 酸と塩基",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ab6_jikken_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "ab6_jikken_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k22",
+  "num": "22",
+  "title": "酸化・還元の定義",
+  "sub": [
+   "酸素・水素・電子",
+   "酸化数で判定"
+  ],
+  "group": "oxred-0",
+  "chapter": "第5章 酸化還元と電池",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "oxred_def_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "oxred_def_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k23",
+  "num": "23",
+  "title": "酸化数の計算",
+  "sub": [
+   "5つのルール",
+   "計算の手順"
+  ],
+  "group": "oxred-0",
+  "chapter": "第5章 酸化還元と電池",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "oxnum_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "oxnum_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k24",
+  "num": "24",
+  "title": "イオン化傾向",
+  "sub": [
+   "イオン化列",
+   "金属樹",
+   "トタンとブリキ"
+  ],
+  "group": "oxred-1",
+  "chapter": "第5章 酸化還元と電池",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ch11_ion_tendency.html",
+    "cls": ""
+   },
+   {
+    "label": "🏠 トタンとブリキ",
+    "href": "ch13_totan_buriki.html",
+    "cls": "sc-btn-half"
+   }
+  ]
+ },
+ {
+  "id": "k25",
+  "num": "25",
+  "title": "電池のしくみ",
+  "sub": [
+   "ボルタ電池",
+   "ダニエル電池"
+  ],
+  "group": "oxred-1",
+  "chapter": "第5章 酸化還元と電池",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "ch14_battery.html",
+    "cls": ""
+   }
+  ]
+ },
+ {
+  "id": "k26",
+  "num": "26",
+  "title": "化学と人間生活",
+  "sub": [
+   "金属の製錬",
+   "プラスチック",
+   "洗剤・食品"
+  ],
+  "group": "oxred2-0",
+  "chapter": "第6章 くらしと探究",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "kurashi_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "kurashi_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k27",
+  "num": "27",
+  "title": "探究：実験の考え方",
+  "sub": [
+   "安全な実験",
+   "抽出と色素の分離",
+   "溶解度・指示薬"
+  ],
+  "group": "oxred2-1",
+  "chapter": "第6章 くらしと探究",
+  "btns": [
+   {
+    "label": "📖 学習",
+    "href": "tankyu_lesson.html",
+    "cls": ""
+   },
+   {
+    "label": "🎯 演習",
+    "href": "tankyu_practice.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k28",
+  "num": "28",
+  "title": "高認形式 模擬テスト（20問）",
+  "sub": [
+   "大問5つ",
+   "5択",
+   "1問5点・50分"
+  ],
+  "group": "oxred2-2",
+  "chapter": "第6章 くらしと探究",
+  "btns": [
+   {
+    "label": "📝 挑戦する",
+    "href": "moshi.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k29",
+  "num": "29",
+  "title": "令和7年度の類題",
+  "sub": [
+   "第1回と第2回",
+   "各20問・5択",
+   "1問5点・50分"
+  ],
+  "group": "ruidai-0",
+  "chapter": "第7章 年度別の類題",
+  "btns": [
+   {
+    "label": "📝 第1回",
+    "href": "ruidai_r7_1.html",
+    "cls": "sc-btn-drill"
+   },
+   {
+    "label": "📝 第2回",
+    "href": "ruidai_r7_2.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k30",
+  "num": "30",
+  "title": "令和6年度の類題",
+  "sub": [
+   "第1回と第2回",
+   "各20問・5択",
+   "1問5点・50分"
+  ],
+  "group": "ruidai-0",
+  "chapter": "第7章 年度別の類題",
+  "btns": [
+   {
+    "label": "📝 第1回",
+    "href": "ruidai_r6_1.html",
+    "cls": "sc-btn-drill"
+   },
+   {
+    "label": "📝 第2回",
+    "href": "ruidai_r6_2.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k31",
+  "num": "31",
+  "title": "令和5年度の類題",
+  "sub": [
+   "第1回と第2回",
+   "各20問・5択",
+   "1問5点・50分"
+  ],
+  "group": "ruidai-0",
+  "chapter": "第7章 年度別の類題",
+  "btns": [
+   {
+    "label": "📝 第1回",
+    "href": "ruidai_r5_1.html",
+    "cls": "sc-btn-drill"
+   },
+   {
+    "label": "📝 第2回",
+    "href": "ruidai_r5_2.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k32",
+  "num": "32",
+  "title": "令和4年度の類題",
+  "sub": [
+   "第1回と第2回",
+   "各20問・5択",
+   "1問5点・50分"
+  ],
+  "group": "ruidai-0",
+  "chapter": "第7章 年度別の類題",
+  "btns": [
+   {
+    "label": "📝 第1回",
+    "href": "ruidai_r4_1.html",
+    "cls": "sc-btn-drill"
+   },
+   {
+    "label": "📝 第2回",
+    "href": "ruidai_r4_2.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ },
+ {
+  "id": "k33",
+  "num": "33",
+  "title": "令和3年度の類題",
+  "sub": [
+   "第1回と第2回",
+   "各20問・5択",
+   "1問5点・50分"
+  ],
+  "group": "ruidai-0",
+  "chapter": "第7章 年度別の類題",
+  "btns": [
+   {
+    "label": "📝 第1回",
+    "href": "ruidai_r3_1.html",
+    "cls": "sc-btn-drill"
+   },
+   {
+    "label": "📝 第2回",
+    "href": "ruidai_r3_2.html",
+    "cls": "sc-btn-drill"
+   }
+  ]
+ }
+];
+
+// ============================================================
+// LocalStorage キー(単元評価・回数・最終日)
+// ============================================================
+const KEY_GRADE=id=>'kgk_grade_'+id;
+const KEY_CNT  =id=>'kgk_cnt_'  +id;
+const KEY_LAST =id=>'kgk_last_' +id;
+const getGrade=id=>localStorage.getItem(KEY_GRADE(id))||'';
+const getCount=id=>parseInt(localStorage.getItem(KEY_CNT(id))||'0');
+const getLast =id=>localStorage.getItem(KEY_LAST(id))||'';
+
+function setGrade(id,g){
+  localStorage.setItem(KEY_GRADE(id),g);
+  const d=new Date().toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});
+  localStorage.setItem(KEY_CNT(id), getCount(id)+1);
+  localStorage.setItem(KEY_LAST(id),d);
+}
+
+// ============================================================
+// カード生成
+// ============================================================
+function buildCards(){
+  // 保存されたページに残っている古いカードを消してから作り直す（カードの重複を防ぐ）
+  document.querySelectorAll('.sec-grid').forEach(g=>{g.innerHTML='';});
+  let no=0;
+  UNITS.forEach(u=>{
+    const grid=document.getElementById('grid-'+u.group);
+    if(!grid){console.warn('grid not found:',u.group);return;}
+    const mark=(u.group==='hatten')?'🌱':String(++no);
+    const el=document.createElement('div');
+    el.className='sec-card'; el.dataset.id=u.id;
+    const btnHtml=u.btns.map(b=>`<a href="${b.href}" class="sc-btn ${b.cls}" onclick="incCount('${u.id}')">${b.label}</a>`).join('');
+    el.innerHTML=`
+      <div class="row-hd" onclick="this.parentNode.classList.toggle('open')">
+        <span class="r-no">${mark}</span>
+        <div class="r-body"><div class="r-t">${u.title}</div><div class="r-s">${u.sub.join('・')}</div></div>
+        <span class="sc-status" id="st-${u.id}">未学習</span><span class="r-arrow">▼</span>
+      </div>
+      <div class="row-open">
+        <div class="sc-meta">
+          <div class="sc-meta-item">📖 学習回数 <span class="sc-meta-val" id="cnt-${u.id}">0</span></div>
+          <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-${u.id}">─</span></div>
+        </div>
+        <div class="sc-btn-row">${btnHtml}</div>
+        <div class="abc-row">
+          <span class="abc-lbl">理解度:</span>
+          <button class="abc-btn abc-a" onclick="rate('${u.id}','a',this)">A 完璧</button>
+          <button class="abc-btn abc-b" onclick="rate('${u.id}','b',this)">B 良好</button>
+          <button class="abc-btn abc-c" onclick="rate('${u.id}','c',this)">C 要復習</button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+
+// 学習リンクをタップしたら回数だけ加算(評価はしない)
+function incCount(id){
+  const d=new Date().toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});
+  localStorage.setItem(KEY_CNT(id), getCount(id)+1);
+  localStorage.setItem(KEY_LAST(id), d);
+}
+
+function rate(id,g,btn){
+  setGrade(id,g); render();
+  const msgs={
+    a:['🌟','完璧です!','この調子でどんどん進んでいきましょう!'],
+    b:['📘','良い調子です','もう一度復習すると、さらに定着しますよ。'],
+    c:['📌','復習しましょう','大丈夫、また戻って学び直せば必ず身につきます。']
+  };
+  const[em,title,sub]=msgs[g];
+  document.getElementById('modal-emoji').textContent=em;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-sub').textContent=sub;
+  document.getElementById('modal').classList.add('open');
+  if(g==='a') launchConfetti();
+}
+
+function render(){
+  let ca=0,cb=0,cc=0,cn=0;
+  UNITS.forEach(u=>{
+    const g=getGrade(u.id); const cnt=getCount(u.id); const last=getLast(u.id);
+    const card=document.querySelector(`[data-id="${u.id}"]`);
+    if(card){
+      card.classList.remove('s-a','s-b','s-c');
+      if(g) card.classList.add('s-'+g);
+      card.querySelectorAll('.abc-btn').forEach(b=>{b.classList.remove('sel');if(b.classList.contains('abc-'+g))b.classList.add('sel');});
+    }
+    const ce=document.getElementById('cnt-'+u.id);  if(ce)ce.textContent=cnt;
+    const le=document.getElementById('last-'+u.id); if(le)le.textContent=last||'─';
+    const st=document.getElementById('st-'+u.id);
+    if(st){
+      if(g==='a'){st.className='sc-status done';st.textContent='✅ 完璧';}
+      else if(g==='b'){st.className='sc-status partial';st.textContent='📘 良好';}
+      else if(g==='c'){st.className='sc-status partial';st.textContent='📌 要復習';}
+      else if(cnt>0){st.className='sc-status studying';st.textContent='学習中';}
+      else{st.className='sc-status';st.textContent='未学習';}
+    }
+    if(g==='a')ca++; else if(g==='b')cb++; else if(g==='c')cc++; else cn++;
+  });
+  const total=UNITS.length;
+  document.getElementById('cnt-a').textContent=ca;
+  document.getElementById('cnt-b').textContent=cb;
+  document.getElementById('cnt-c').textContent=cc;
+  document.getElementById('cnt-n').textContent=cn;
+  const pct=total?Math.round(ca/total*100):0;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progPct').innerHTML=`${pct}%　A評価 <span id="progNote">${ca} / ${total}</span> 単元`;
+  buildRecord();
+}
+
+function buildRecord(){
+  const el=document.getElementById('record-list'); el.innerHTML='';
+  // 章ごとにグループ化
+  const byChapter={};
+  UNITS.forEach(u=>{
+    if(!byChapter[u.chapter]) byChapter[u.chapter]=[];
+    byChapter[u.chapter].push(u);
+  });
+  Object.keys(byChapter).forEach(ch=>{
+    const hd=document.createElement('div');
+    hd.className='record-chapter';
+    hd.textContent=ch;
+    el.appendChild(hd);
+    byChapter[ch].forEach(u=>{
+      const g=getGrade(u.id); const cnt=getCount(u.id); const last=getLast(u.id);
+      const row=document.createElement('div'); row.className='prog-row';
+      row.innerHTML=`<div class="prog-num">${u.num}</div><div class="prog-title">${u.title}</div><div class="prog-grade${g?' '+g:''}">${g?{a:'A 完璧',b:'B 良好',c:'C 要復習'}[g]:'未学習'}</div><div class="prog-meta">${cnt}回 / ${last||'─'}</div>`;
+      el.appendChild(row);
+    });
+  });
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on'); btn.classList.add('on');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+// ============================================================
+// 花吹雪(A評価をつけたときの演出)
+// ============================================================
+function launchConfetti(){
+  const cvs=document.getElementById('cnf');
+  cvs.width=innerWidth; cvs.height=innerHeight; cvs.style.display='block';
+  const ctx=cvs.getContext('2d');
+  const parts=Array.from({length:120},()=>({
+    x:Math.random()*innerWidth,y:-10,
+    vx:(Math.random()-.5)*4,vy:Math.random()*4+2,
+    r:Math.random()*6+3,
+    color:['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa'][Math.floor(Math.random()*6)],
+    rot:Math.random()*360,rv:(Math.random()-.5)*8,
+  }));
+  let frame;
+  function draw(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    parts.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;
+    });
+    if(parts.some(p=>p.y<innerHeight)){frame=requestAnimationFrame(draw);}
+    else{cvs.style.display='none';cancelAnimationFrame(frame);}
+  }
+  draw();
+  setTimeout(()=>{cvs.style.display='none';cancelAnimationFrame(frame);},3500);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{buildCards();render();});
+</script>
+
+
+</body></html>

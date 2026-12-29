@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探究：実験の考え方 | 高認GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
+<style>/* 高認版で足した部品 */
+.kounin-box{margin:14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;padding:12px 16px;font-size:.93em;line-height:1.85;color:#431407}
+.kounin-box .kb-t{font-weight:700;color:#c2410c;margin-bottom:4px}.kounin-box ul{margin-left:1.2em}
+.kg-fig{margin:14px 16px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.kg-fig{overflow-x:auto}.kg-fig svg{width:100%;min-width:480px;height:auto;display:block}.kg-fig figcaption{position:sticky;left:0;font-size:.82em;color:#475569;text-align:center;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.container table,.section-box table{display:block;overflow-x:auto;max-width:100%}.page-nav{gap:4px}}
+.kg-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#1e3a8a;font-size:.86em}.kg-nav a{color:#fff;text-decoration:none;font-weight:700}
+.kg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 14px 28px}.kg-foot a{background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.92em}.kg-foot a.s{background:#fff;color:#1e3a8a;border:2px solid #bfdbfe}
+.q-header>div{min-width:0;flex:1}.q-stem .kg-fig{margin:10px 0 8px -30px;padding:6px}.q-stem .kg-fig svg{min-width:0;max-width:460px;margin:auto}.q-stem .kg-fig svg[viewBox="0 0 580 228"]{min-width:440px;max-width:none}
+</style></head>
+<body class="sheet-on">
+<nav class="topnav"><span class="brand">⚗️ 高認GAMBA化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="tankyu_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">高認 化学基礎 / 第6章 くらしと探究 / 第27単元</div>
+  <h1>探究：実験の考え方</h1>
+  <p class="sub">最近の高認では、最後の大問で、実験の文章を読んで答える問題が出ています。むずかしい知識より、「何のためにその操作をするのか」が大切です。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
+<main><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li>最後の大問は<b>実験の文章</b>を読む問題です。抽出・ろ過・色素の分離、アジサイの色と pH などが出ました。</li></ul></div>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>安全な実験の基本</div>
+<div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="tankyu_lesson-0"></div><div class="step-label">② 赤シートで覚える</div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】実験のきまり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">目を守るために<strong class="rs">保護めがね</strong>をかける</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">においは、直接かがず、手で<strong class="rs">あおいで</strong>かぐ</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">濃硫酸をうすめるときは、<strong class="rs">水</strong>の中に<strong class="rs">濃硫酸</strong>を少しずつ加える（逆はしない）</div></div><div class="rule-item"><span class="rule-num">4</span><div class="rule-body">液体を加熱するときは、<strong class="rs">沸騰石</strong>を入れて突沸を防ぐ</div></div><div class="rule-item"><span class="rule-num">5</span><div class="rule-body">薬品が手や目についたら、すぐに大量の<strong class="rs">水</strong>で洗う</div></div><div class="rule-item"><span class="rule-num">6</span><div class="rule-body">余った薬品は、もとのびんに<strong class="rs">もどさない</strong></div></div></div></div>
+<div class="mega"><span class="label">👀 なぜ「水に濃硫酸」なのか</span><br>濃硫酸が水に溶けると、たくさんの熱が出ます。濃硫酸に水を加えると、水が急に沸騰して、硫酸が飛び散ることがあります。</div>
+<div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① においは<b>手であおぐ</b></li><li>② <b>水に濃硫酸</b>を少しずつ加える</li><li>③ 薬品がついたら<b>すぐ大量の水</b>で洗う</li></ul></div>
+<div class="step-label">③ 4択で確かめる</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全4問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>濃硫酸をうすめる方法として正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：濃硫酸に水を少しずつ加える</button>
+<button class="q4-c" data-v="b">イ：濃硫酸に水を一度に加える</button>
+<button class="q4-c" data-v="c">ウ：濃硫酸を加熱してから水を加える</button>
+<button class="q4-c" data-v="d">エ：水に濃硫酸を少しずつ加える</button>
+</div><div class="q4-exp">正解は<strong>エ：水に濃硫酸を少しずつ加える</strong>。<br>熱が出るので、多い水のほうに少しずつ加えます。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>気体のにおいのかぎ方として正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：手であおいでかぐ</button>
+<button class="q4-c" data-v="b">イ：容器を鼻につける</button>
+<button class="q4-c" data-v="c">ウ：顔を近づけて深く吸う</button>
+<button class="q4-c" data-v="d">エ：口から吸う</button>
+</div><div class="q4-exp">正解は<strong>ア：手であおいでかぐ</strong>。<br>有毒な気体を吸いこまないためです。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>液体を加熱するとき、沸騰石を入れる理由はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：早く冷やすため</button>
+<button class="q4-c" data-v="b">イ：突沸（急な沸騰）を防ぐため</button>
+<button class="q4-c" data-v="c">ウ：沸点を下げるため</button>
+<button class="q4-c" data-v="d">エ：液体に色をつけるため</button>
+</div><div class="q4-exp">正解は<strong>イ：突沸（急な沸騰）を防ぐため</strong>。<br>蒸留の実験でも使います。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>薬品が目に入ったとき、最初にすることはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：すぐに大量の水で洗う</button>
+<button class="q4-c" data-v="b">イ：反対の性質の薬品を入れる</button>
+<button class="q4-c" data-v="c">ウ：目をこする</button>
+<button class="q4-c" data-v="d">エ：かわくまで待つ</button>
+</div><div class="q4-exp">正解は<strong>ア：すぐに大量の水で洗う</strong>。<br>そのあと、先生に伝えて医師にみてもらいます。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>分ける実験（抽出・色素の分離）</div>
+<div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="tankyu_lesson-1"></div><div class="step-label">② 赤シートで覚える</div>
+<div class="read-box"><p>お茶の葉にお湯を注ぐと、味や色の成分がお湯に溶け出します。このように、溶けやすさのちがいを使って、目的の成分を溶かし出す操作を<strong class="rs">抽出</strong>といいます。</p><p>そのあと、茶葉（固体）とお茶（液体）を分けるのが<strong class="rs">ろ過</strong>です。</p></div>
+<div class="read-box"><p>黒い水性ペンのインクを、ろ紙につけて水をしみこませると、いくつかの色に分かれます。これが<strong class="rs">クロマトグラフィー</strong>です。黒いインクは<strong class="rs">混合物</strong>だとわかります。</p></div><figure class="kg-fig"><svg viewBox="0 0 580 196" role="img" aria-label="ペーパークロマトグラフィー。黒い水性インクが、いくつかの色に分かれる" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#475569"/></marker></defs><rect x="60" y="15" width="70" height="130" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><line x1="60" y1="120" x2="130" y2="120" stroke="#475569" stroke-width="1.5" /><rect x="40" y="130" width="110" height="40" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/><circle cx="95" cy="120" r="6" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/><line x1="175" y1="85" x2="225" y2="85" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/><rect x="260" y="15" width="70" height="130" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><line x1="260" y1="120" x2="330" y2="120" stroke="#475569" stroke-width="1.5" /><rect x="240" y="130" width="110" height="40" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/><ellipse cx="295" cy="40" rx="13" ry="7" fill="#facc15"/><ellipse cx="295" cy="68" rx="13" ry="7" fill="#f472b6"/><ellipse cx="295" cy="98" rx="13" ry="7" fill="#38bdf8"/><text x="375" y="45" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">上まで進んだ色</text><text x="375" y="64" font-size="12" fill="#475569" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">→ 水となじみ、ろ紙につきにくい</text><text x="375" y="100" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">下に残った色</text><text x="375" y="119" font-size="12" fill="#475569" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">→ ろ紙につきやすい</text><text x="95" y="186" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">はじめ</text><text x="295" y="186" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">水がしみた後</text></svg><figcaption>ペーパークロマトグラフィー。黒い水性インクが、いくつかの色に分かれる</figcaption></figure>
+<div class="tbl-wrap"><table class="t-table left"><tr><th>分けたいもの</th><th>使う方法</th></tr><tr><td>茶葉から成分を溶かし出す</td><td>抽出</td></tr><tr><td>茶葉とお茶</td><td>ろ過</td></tr><tr><td>インクの色素</td><td>クロマトグラフィー</td></tr><tr><td>食塩水から水をとり出す</td><td><strong class="rs">蒸留</strong></td></tr></table></div>
+<div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 溶かし出す → <b>抽出</b></li><li>② 固体と液体を分ける → <b>ろ過</b></li><li>③ 色素を分ける → <b>クロマトグラフィー</b></li></ul></div>
+<div class="step-label">③ 4択で確かめる</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全4問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>コーヒーの粉にお湯を注いで、成分を溶かし出す操作はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：蒸留</button>
+<button class="q4-c" data-v="b">イ：再結晶</button>
+<button class="q4-c" data-v="c">ウ：抽出</button>
+<button class="q4-c" data-v="d">エ：昇華</button>
+</div><div class="q4-exp">正解は<strong>ウ：抽出</strong>。<br>溶けやすさのちがいを使います。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>黒いインクが、赤・青・黄などに分かれた。この結果からわかることはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：黒いインクは化合物である</button>
+<button class="q4-c" data-v="b">イ：黒いインクは混合物である</button>
+<button class="q4-c" data-v="c">ウ：黒いインクは単体である</button>
+<button class="q4-c" data-v="d">エ：インクが化学変化した</button>
+</div><div class="q4-exp">正解は<strong>イ：黒いインクは混合物である</strong>。<br>いくつかの色素が混ざっていました。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>ペーパークロマトグラフィーで色素が分かれるのは、何がちがうからか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：沸点</button>
+<button class="q4-c" data-v="b">イ：電気の通しやすさ</button>
+<button class="q4-c" data-v="c">ウ：ろ紙へのつきやすさと溶けやすさ</button>
+<button class="q4-c" data-v="d">エ：融点</button>
+</div><div class="q4-exp">正解は<strong>ウ：ろ紙へのつきやすさと溶けやすさ</strong>。<br>つきにくい色素ほど、遠くまで進みます。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>砂の混ざった水から、砂をとりのぞく方法はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：ろ過</button>
+<button class="q4-c" data-v="b">イ：昇華</button>
+<button class="q4-c" data-v="c">ウ：抽出</button>
+<button class="q4-c" data-v="d">エ：分留</button>
+</div><div class="q4-exp">正解は<strong>ア：ろ過</strong>。<br>固体と液体を分けます。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u3">
+<div class="unit-title"><span class="num">3</span>溶解度と再結晶</div>
+<div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="tankyu_lesson-2"></div><div class="step-label">② 赤シートで覚える</div>
+<div class="read-box"><p>水100g に溶ける物質の、いちばん多い質量〔g〕を<strong class="rs">溶解度</strong>といいます。これ以上溶けない溶液を<strong class="rs">飽和溶液</strong>といいます。</p></div><figure class="kg-fig"><svg viewBox="0 0 580 228" role="img" aria-label="溶解度曲線。硝酸カリウムは、温度が下がると溶ける量が大きくへる" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#475569"/></marker></defs><line x1="60" y1="190" x2="430" y2="190" stroke="#64748b" stroke-width="2" /><line x1="60" y1="190" x2="60" y2="20" stroke="#64748b" stroke-width="2" /><text x="245" y="220" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">温度〔℃〕</text><text x="56" y="14" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">水100gに溶ける量〔g〕</text><text x="60.0" y="206" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">0</text><text x="176.0" y="206" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">20</text><text x="292.0" y="206" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">40</text><text x="408.0" y="206" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">60</text><text x="54" y="194.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">0</text><line x1="60" y1="190.0" x2="430" y2="190.0" stroke="#e2e8f0" stroke-width="1" /><text x="54" y="138.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">40</text><line x1="60" y1="134.0" x2="430" y2="134.0" stroke="#e2e8f0" stroke-width="1" /><text x="54" y="82.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">80</text><line x1="60" y1="78.0" x2="430" y2="78.0" stroke="#e2e8f0" stroke-width="1" /><text x="54" y="40.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">110</text><line x1="60" y1="36.0" x2="430" y2="36.0" stroke="#e2e8f0" stroke-width="1" /><polyline points="60.0,171.8 176.0,145.2 292.0,100.4 408.0,37.400000000000006" fill="none" stroke="#dc2626" stroke-width="3.5"/><polyline points="60.0,140.01999999999998 176.0,139.88 292.0,139.18 408.0,138.06" fill="none" stroke="#2563eb" stroke-width="3.5"/><text x="440" y="60" font-size="13" fill="#b91c1c" text-anchor="start" font-weight="700" font-family="BIZ UDPGothic,Meiryo,sans-serif">硝酸カリウム</text><text x="440" y="78" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">0℃ 13／20℃ 32</text><text x="440" y="94" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">40℃ 64／60℃ 109</text><text x="440" y="138" font-size="13" fill="#1e40af" text-anchor="start" font-weight="700" font-family="BIZ UDPGothic,Meiryo,sans-serif">塩化ナトリウム</text><text x="440" y="156" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="BIZ UDPGothic,Meiryo,sans-serif">ほとんど変わらない</text></svg><figcaption>溶解度曲線。硝酸カリウムは、温度が下がると溶ける量が大きくへる</figcaption></figure>
+<div class="ex-box hide-ans"><div class="ex-title">【例題】60℃の水100g に、硝酸カリウムを 100g 溶かした。20℃まで冷やすと、何g の結晶が出てくるか。（20℃の溶解度は 32）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 20℃の水100g に溶けていられるのは 32g まで</div><div>② 溶けきれない分が出てくる：100 − 32 ＝ 68</div><div>答え　<span class="ans">68g</span></div></div></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>冷やして結晶をとり出す<strong class="rs">再結晶</strong>は、温度によって溶解度が<strong class="rs">大きく変わる</strong>物質に向いています。塩化ナトリウムは、溶解度がほとんど変わらないので、水を<strong class="rs">蒸発</strong>させてとり出します。</div>
+<div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 溶解度 ＝ 水<b>100g</b>に溶ける最大の質量</li><li>② 出てくる量 ＝ <b>溶かした量 − 冷やした温度の溶解度</b></li><li>③ 温度で大きく変わる物質 → <b>再結晶</b></li></ul></div>
+<div class="step-label">③ 4択で確かめる</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全4問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>溶解度は、水何g に溶ける最大の質量で表すか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10g</button>
+<button class="q4-c" data-v="b">イ：100g</button>
+<button class="q4-c" data-v="c">ウ：1000g</button>
+<button class="q4-c" data-v="d">エ：1g</button>
+</div><div class="q4-exp">正解は<strong>イ：100g</strong>。<br>ふつうは水<strong>100g</strong>あたりです。</div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>60℃の水100g に硝酸カリウム 80g を溶かし、20℃に冷やした（溶解度32）。出てくる結晶は何g か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：112g</button>
+<button class="q4-c" data-v="b">イ：80g</button>
+<button class="q4-c" data-v="c">ウ：32g</button>
+<button class="q4-c" data-v="d">エ：48g</button>
+</div><div class="q4-exp">正解は<strong>エ：48g</strong>。<br>80 − 32 ＝ <strong>48g</strong></div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>再結晶に向いている物質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：温度で溶解度が大きく変わる物質</button>
+<button class="q4-c" data-v="b">イ：水にまったく溶けない物質</button>
+<button class="q4-c" data-v="c">ウ：気体になりやすい液体</button>
+<button class="q4-c" data-v="d">エ：温度で溶解度がほとんど変わらない物質</button>
+</div><div class="q4-exp">正解は<strong>ア：温度で溶解度が大きく変わる物質</strong>。<br>冷やしたときに、たくさん出てくるからです。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>食塩水から食塩をとり出すのに向いている方法はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：少し冷やす</button>
+<button class="q4-c" data-v="b">イ：水を蒸発させる</button>
+<button class="q4-c" data-v="c">ウ：ろ紙でこす</button>
+<button class="q4-c" data-v="d">エ：磁石を近づける</button>
+</div><div class="q4-exp">正解は<strong>イ：水を蒸発させる</strong>。<br>食塩の溶解度は、温度でほとんど変わりません。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">4</span>色で調べる（指示薬とアジサイ）</div>
+<div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="tankyu_lesson-3"></div><div class="step-label">② 赤シートで覚える</div>
+<div class="read-box"><p>むらさきキャベツやアジサイには、<strong class="rs">アントシアニン</strong>という色素のなかまがふくまれています。むらさきキャベツの液は、pH によって色が変わるので、<strong class="rs">指示薬</strong>の代わりになります。</p></div>
+<div class="tbl-wrap"><table class="t-table left"><tr><th></th><th>酸性</th><th>中性</th><th>塩基性</th></tr><tr><td>むらさきキャベツの液</td><td><strong class="rs">赤</strong>〜ピンク</td><td>むらさき</td><td>青〜緑〜黄</td></tr><tr><td>BTB溶液</td><td><strong class="rs">黄</strong></td><td><strong class="rs">緑</strong></td><td><strong class="rs">青</strong></td></tr><tr><td>フェノールフタレイン</td><td>無色</td><td>無色</td><td><strong class="rs">赤</strong></td></tr><tr><td>リトマス紙</td><td>青 → 赤</td><td>変化なし</td><td>赤 → 青</td></tr></table></div>
+<div class="read-box"><p>アジサイの花は、むらさきキャベツの液とは話がちがいます。土が<strong class="rs">酸性</strong>だと、土の中の<strong>アルミニウムイオン</strong>が溶け出して根から吸われ、花は<strong class="rs">青く</strong>なりやすくなります。酸性でない土では、赤っぽくなりやすくなります。</p></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 酸性だから、アジサイも赤くなる</span><br><span class="mb-right">○ アジサイは、酸性の土で<strong>青</strong>。リトマス紙やキャベツの色とは逆なので注意</span></div></div></div>
+<div class="tatoe"><span class="label">🧪 実験を読むコツ</span><br>くらべる実験では、<strong>調べたい条件だけを変えて、ほかの条件は同じにします</strong>。これを対照実験といいます。</div>
+<div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① BTB：酸性 <b>黄</b>・中性 <b>緑</b>・塩基性 <b>青</b></li><li>② アジサイ：<b>酸性の土で青</b></li><li>③ 変える条件は<b>1つだけ</b> → 対照実験</li></ul></div>
+<div class="step-label">③ 4択で確かめる</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全4問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>BTB溶液を加えると黄色になった。この水溶液の性質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：どちらともいえない</button>
+<button class="q4-c" data-v="b">イ：塩基性</button>
+<button class="q4-c" data-v="c">ウ：中性</button>
+<button class="q4-c" data-v="d">エ：酸性</button>
+</div><div class="q4-exp">正解は<strong>エ：酸性</strong>。<br>酸性で<strong>黄</strong>、中性で緑、塩基性で青です。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>アジサイの花が青くなりやすい土はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：中性の土</button>
+<button class="q4-c" data-v="b">イ：水分のない土</button>
+<button class="q4-c" data-v="c">ウ：酸性の土</button>
+<button class="q4-c" data-v="d">エ：塩基性の土</button>
+</div><div class="q4-exp">正解は<strong>ウ：酸性の土</strong>。<br>酸性の土では、アルミニウムイオンが溶け出しやすくなります。</div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>むらさきキャベツの液に、レモンの汁を加えると何色になるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：緑</button>
+<button class="q4-c" data-v="b">イ：黄</button>
+<button class="q4-c" data-v="c">ウ：青</button>
+<button class="q4-c" data-v="d">エ：赤〜ピンク</button>
+</div><div class="q4-exp">正解は<strong>エ：赤〜ピンク</strong>。<br>レモンの汁は酸性です。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>肥料のはたらきを調べる対照実験で、変える条件はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：すべての条件</button>
+<button class="q4-c" data-v="b">イ：肥料と光と温度</button>
+<button class="q4-c" data-v="c">ウ：肥料があるかないかだけ</button>
+<button class="q4-c" data-v="d">エ：肥料と水の量</button>
+</div><div class="q4-exp">正解は<strong>ウ：肥料があるかないかだけ</strong>。<br>変えるのは、調べたい条件<strong>1つだけ</strong>です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<section class="matome2" id="matome"><div class="m-head">📝 このページのまとめ（赤シート）</div><div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div><ol><li>濃硫酸をうすめるときは、<span class="rs">水</span>に<span class="rs">濃硫酸</span>を少しずつ加える<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li><li>成分を溶かし出す操作 ＝<span class="rs">抽出</span>、固体と液体を分ける操作 ＝<span class="rs">ろ過</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li><li>色素を分ける方法 ＝<span class="rs">クロマトグラフィー</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li><li>水100g に溶ける最大の質量 ＝<span class="rs">溶解度</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li><li>温度による溶解度の差で結晶をとり出す ＝<span class="rs">再結晶</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li><li>BTB溶液：酸性 ＝<span class="rs">黄</span>、中性 ＝<span class="rs">緑</span>、塩基性 ＝<span class="rs">青</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li><li>調べたい条件だけを変える実験 ＝<span class="rs">対照実験</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li></ol></section>
+<div class="next-actions"><h3>🎉 レッスンお疲れさまでした</h3><p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p><div class="links"><a href="tankyu_practice.html">🎯 練習問題（7問）へ</a><a href="index.html" class="sub">📊 単元表へ</a><a href="moshi.html" class="sub">➡ 次の単元：高認形式 模擬テスト（20問）</a></div></div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
+<!--koe--><script>window.KOE={"tankyu_lesson-0": [{"ic": "🥽", "t": "保護めがね", "d": "目を守る", "say": "実験では、まず保護めがねをかけます。目を守ることが、いちばん大切です。", "a": "koe/audio/tankyu_lesson/0_0.mp3"}, {"ic": "👃", "t": "においのかぎ方", "d": "手で<b>あおいで</b>かぐ", "say": "においをかぐときは、鼻を近づけず、手であおいでかぎます。", "a": "koe/audio/tankyu_lesson/0_1.mp3"}, {"ic": "💦", "t": "濃硫酸のうすめ方", "d": "<b>水</b>に<b>濃硫酸</b>を少しずつ", "say": "濃硫酸をうすめるときは、水の中に、濃硫酸を少しずつ加えます。反対にすると、急に沸騰して飛び散るので、とても危険です。", "a": "koe/audio/tankyu_lesson/0_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① においは<b>手であおぐ</b><br>② <b>水に濃硫酸</b>を少しずつ加える<br>③ 薬品がついたら<b>すぐ大量の水</b>で洗う", "say": "ポイントです。においは手であおいでかぎます。水に濃硫酸を、少しずつ加えます。薬品がついたら、すぐに大量の水で洗いましょう。", "a": "koe/audio/tankyu_lesson/0_3.mp3"}], "tankyu_lesson-1": [{"ic": "🍵", "t": "抽出", "d": "目的の成分を<b>溶かし出す</b>", "say": "お茶をいれるとき、お湯に、味や色の成分が溶け出します。これが抽出です。コーヒーも同じです。", "a": "koe/audio/tankyu_lesson/1_0.mp3"}, {"ic": "🧻", "t": "ろ過", "d": "<b>固体</b>と<b>液体</b>を分ける", "say": "そのあと、茶葉とお茶を分けるのは、ろ過です。粒の大きさのちがいで分けています。", "a": "koe/audio/tankyu_lesson/1_1.mp3"}, {"ic": "🖊️", "t": "クロマトグラフィー", "d": "ろ紙への<b>つきやすさ</b>のちがい<br>黒いインク → いくつもの色", "say": "黒い水性ペンのインクを、ろ紙と水で広げると、いろいろな色に分かれます。ろ紙へのつきやすさが、色によってちがうからです。黒いインクは、混合物だったのです。", "a": "koe/audio/tankyu_lesson/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 溶かし出す → <b>抽出</b><br>② 固体と液体を分ける → <b>ろ過</b><br>③ 色素を分ける → <b>クロマトグラフィー</b>", "say": "ポイントです。成分を溶かし出すのが抽出、固体と液体を分けるのがろ過、色素を分けるのがクロマトグラフィーです。", "a": "koe/audio/tankyu_lesson/1_3.mp3"}], "tankyu_lesson-2": [{"ic": "📈", "t": "溶解度", "d": "水<b>100g</b>に溶ける最大の質量", "say": "水100グラムに、最大で何グラム溶けるかを、溶解度といいます。", "a": "koe/audio/tankyu_lesson/2_0.mp3"}, {"ic": "❄️", "t": "再結晶", "d": "冷やすと<b>溶けきれない分</b>が出てくる", "say": "温度の高い水にたくさん溶かして、冷やすと、溶けきれなくなった分が、結晶になって出てきます。これを使って、きれいな結晶をとり出すのが、再結晶です。", "a": "koe/audio/tankyu_lesson/2_1.mp3"}, {"ic": "🧮", "t": "計算のしかた", "d": "出てくる量 ＝ 溶かした量 − 低い温度の溶解度<br>100 − 32 ＝ <b>68g</b>", "say": "出てくる量は、引き算です。溶かした量から、冷やした温度で溶けていられる量を引きます。100引く32で、68グラムです。", "a": "koe/audio/tankyu_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 溶解度 ＝ 水<b>100g</b>に溶ける最大の質量<br>② 出てくる量 ＝ <b>溶かした量 − 冷やした温度の溶解度</b><br>③ 温度で大きく変わる物質 → <b>再結晶</b>", "say": "ポイントです。溶解度は、水100グラムに溶ける最大の質量です。出てくる量は、溶かした量から、冷やした温度の溶解度を引きます。温度で大きく変わる物質が、再結晶に向いています。", "a": "koe/audio/tankyu_lesson/2_3.mp3"}], "tankyu_lesson-3": [{"ic": "🥬", "t": "むらさきキャベツ", "d": "酸性 → <b>赤</b><br>塩基性 → 青・緑・黄", "say": "むらさきキャベツの液は、酸性で赤、塩基性で青や緑や黄色に変わります。指示薬の代わりになります。", "a": "koe/audio/tankyu_lesson/3_0.mp3"}, {"ic": "🎨", "t": "BTB溶液", "d": "酸性 <b>黄</b>・中性 <b>緑</b>・塩基性 <b>青</b>", "say": "ビーティービー溶液は、酸性で黄色、中性で緑、塩基性で青です。", "a": "koe/audio/tankyu_lesson/3_1.mp3"}, {"ic": "💠", "t": "アジサイ", "d": "土が酸性 → 花は<b>青</b><br>アルミニウムイオンのはたらき", "say": "アジサイは、土が酸性だと、花が青くなりやすいです。土の中のアルミニウムイオンが溶け出して、花に届くからです。リトマス紙とは反対なので、気をつけましょう。", "a": "koe/audio/tankyu_lesson/3_2.mp3"}, {"ic": "🔬", "t": "対照実験", "d": "<b>1つだけ</b>条件を変える", "say": "実験の問題では、何を変えて、何を同じにしているかを見つけましょう。調べたいことだけを変えるのが、対照実験です。", "a": "koe/audio/tankyu_lesson/3_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① BTB：酸性 <b>黄</b>・中性 <b>緑</b>・塩基性 <b>青</b><br>② アジサイ：<b>酸性の土で青</b><br>③ 変える条件は<b>1つだけ</b> → 対照実験", "say": "ポイントです。ビーティービー溶液は、酸性で黄色、中性で緑、塩基性で青です。アジサイは、酸性の土で青くなります。変える条件を1つだけにするのが、対照実験です。", "a": "koe/audio/tankyu_lesson/3_4.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
+</body>
+</html>

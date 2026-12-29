@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中和反応と塩・塩の水溶液の性質 | 高認GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
+<style>/* 高認版で足した部品 */
+.kounin-box{margin:14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;padding:12px 16px;font-size:.93em;line-height:1.85;color:#431407}
+.kounin-box .kb-t{font-weight:700;color:#c2410c;margin-bottom:4px}.kounin-box ul{margin-left:1.2em}
+.kg-fig{margin:14px 16px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.kg-fig{overflow-x:auto}.kg-fig svg{width:100%;min-width:480px;height:auto;display:block}.kg-fig figcaption{position:sticky;left:0;font-size:.82em;color:#475569;text-align:center;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.container table,.section-box table{display:block;overflow-x:auto;max-width:100%}.page-nav{gap:4px}}
+.kg-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#1e3a8a;font-size:.86em}.kg-nav a{color:#fff;text-decoration:none;font-weight:700}
+.kg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 14px 28px}.kg-foot a{background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.92em}.kg-foot a.s{background:#fff;color:#1e3a8a;border:2px solid #bfdbfe}
+.q-header>div{min-width:0;flex:1}.q-stem .kg-fig{margin:10px 0 8px -30px;padding:6px}.q-stem .kg-fig svg{min-width:0;max-width:460px;margin:auto}.q-stem .kg-fig svg[viewBox="0 0 580 228"]{min-width:440px;max-width:none}
+</style></head>
+<body class="sheet-on">
+<nav class="topnav"><span class="brand">⚗️ 高認GAMBA化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab3_salt_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">高認 化学基礎 / 第4章 酸と塩基 / 第18単元</div>
+  <h1>中和反応と塩・塩の水溶液の性質</h1>
+  <p class="sub">酸と塩基を混ぜると、たがいの性質を打ち消し合って「<strong>塩（えん）</strong>」と水ができます。塩の水溶液が酸性・中性・塩基性のどれになるかは、「<strong>親（もとの酸と塩基）の強さ</strong>」で決まります。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
+<main><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li>塩の水溶液が<b>酸性・中性・塩基性</b>のどれになるかが出ます。</li></ul></div>
+<div class="unit">
+<div class="unit-title"><span class="num">1</span>中和反応と中和反応式</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab3_salt_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+<div class="read-box"><p>酸と塩基が反応すると、水と塩ができます。この反応を <strong class="rs">中和反応</strong> といいます。酸の H⁺ と塩基の OH⁻ が結びついて H₂O ができ、残りの<strong class="rs">酸の陰イオン</strong>と<strong class="rs">塩基の陽イオン</strong>が結びついたものが <strong class="rs">塩</strong> です。</p></div>
+<div class="rule-box"><div class="rule-box-title">【重要】中和反応</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＋ 塩基 → 塩 ＋ 水</strong><br>\(\mathrm{H^+ + OH^- \longrightarrow H_2O}\)</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>H⁺ と OH⁻ の数がそろうように、酸と塩基の係数をあわせる</strong></div></div>
+</div></div>
+<div class="step-calc"><div class="sc-title">📝 中和反応式の作り方（硫酸＋水酸化ナトリウム）</div><div class="sc-body">
+<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">価数を調べる：H₂SO₄ は2価の酸、NaOH は1価の塩基</div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">H⁺ と OH⁻ の数をそろえる：H⁺ 2個 には OH⁻ 2個 → NaOH を<strong>2</strong>つ</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">塩は「塩基の陽イオン＋酸の陰イオン」：Na⁺ 2個 と SO₄²⁻ → Na₂SO₄。水は 2個<span class="sc-eq">\[\mathrm{H_2SO_4 + 2NaOH \longrightarrow Na_2SO_4 + 2H_2O}\]</span></div></div>
+</div></div>
+<div class="warn-box"><span class="label">⚠ 水ができない中和もある</span><br>アンモニアと塩酸の中和では<strong class="rs">水ができません</strong>：HCl ＋ NH₃ → NH₄Cl</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 酸 ＋ 塩基 → <b>塩 ＋ 水</b></li><li>② H⁺ と OH⁻ の<b>数をそろえる</b></li><li>③ NH₃ ＋ HCl は水ができない</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>塩酸と水酸化カルシウムの中和反応式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：HCl ＋ Ca(OH)₂ → CaCl ＋ H₂O</button>
+<button class="q4-c" data-v="b">イ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</button>
+<button class="q4-c" data-v="c">ウ：HCl ＋ Ca(OH)₂ → CaCl₂ ＋ H₂O</button>
+<button class="q4-c" data-v="d">エ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ H₂O</button></div><div class="q4-exp">正解は<strong>イ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</strong>。<br>Ca(OH)₂ は2価 → HCl を2つ。水も2つ。<strong>2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</strong></div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>硝酸と水酸化カルシウムの中和でできる塩の名前は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：硝酸カルシウム</button>
+<button class="q4-c" data-v="b">イ：水酸化硝酸</button>
+<button class="q4-c" data-v="c">ウ：炭酸カルシウム</button>
+<button class="q4-c" data-v="d">エ：硝化カルシウム</button></div><div class="q4-exp">正解は<strong>ア：硝酸カルシウム</strong>。<br>2HNO₃ ＋ Ca(OH)₂ → Ca(NO₃)₂ ＋ 2H₂O。Ca(NO₃)₂ は<strong>硝酸カルシウム</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>中和反応でできるものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸と塩基</button>
+<button class="q4-c" data-v="b">イ：塩と水</button>
+<button class="q4-c" data-v="c">ウ：塩基と水</button>
+<button class="q4-c" data-v="d">エ：水素と酸素</button>
+</div><div class="q4-exp">正解は<strong>イ：塩と水</strong>。<br>酸＋塩基 → 塩＋水 です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>HCl と NaOH の中和でできる塩はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH</button>
+<button class="q4-c" data-v="b">イ：Na₂O</button>
+<button class="q4-c" data-v="c">ウ：HCl</button>
+<button class="q4-c" data-v="d">エ：NaCl</button>
+</div><div class="q4-exp">正解は<strong>エ：NaCl</strong>。<br>塩基の陽イオン Na⁺ と酸の陰イオン Cl⁻ で NaCl ができます。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>H₂SO₄ ＋ ？NaOH → Na₂SO₄ ＋ 2H₂O の ？ に入る係数はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2</button>
+<button class="q4-c" data-v="b">イ：1</button>
+<button class="q4-c" data-v="c">ウ：4</button>
+<button class="q4-c" data-v="d">エ：3</button>
+</div><div class="q4-exp">正解は<strong>ア：2</strong>。<br>H₂SO₄ は2価なので、1価の NaOH は2つ必要です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">2</span>塩の分類（酸性塩・正塩・塩基性塩）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab3_salt_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+<div class="tbl-wrap"><table class="t-table"><tr><th>分類</th><th>どんな塩？</th><th>例</th></tr>
+<tr><td>酸性塩</td><td>酸の H が<strong class="rs">残っている</strong>塩</td><td>NaHCO₃、NaHSO₄</td></tr>
+<tr><td>正塩（中性塩）</td><td>H も OH も<strong class="rs">残っていない</strong>塩</td><td>NaCl、Na₂SO₄、Na₂CO₃、CH₃COONa</td></tr>
+<tr><td>塩基性塩</td><td>塩基の OH が<strong class="rs">残っている</strong>塩</td><td>Cu(OH)Cl、MgCl(OH)</td></tr>
+</table></div>
+<div class="warn-box"><span class="label">⚠ 名前と液性は別もの</span><br>この分類は「<strong>形（H や OH が残っているか）</strong>」による分け方です。水溶液が酸性か塩基性か（液性）とは<strong class="rs">関係ありません</strong>。<br>たとえば NaHCO₃ は「酸性塩」ですが、水溶液は<strong class="rs">塩基性</strong>です。</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① H が残る → <b>酸性塩</b>、OH が残る → <b>塩基性塩</b></li><li>② 分類は<b>形</b>で決まり、液性とは<b>関係ない</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaHCO₃ は塩の分類のどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：正塩</button>
+<button class="q4-c" data-v="b">イ：酸性塩</button>
+<button class="q4-c" data-v="c">ウ：塩基性塩</button>
+<button class="q4-c" data-v="d">エ：塩ではない</button></div><div class="q4-exp">正解は<strong>イ：酸性塩</strong>。<br>H が残っているので<strong>酸性塩</strong>。ただし水溶液は塩基性です。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>正塩はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaHSO₄</button>
+<button class="q4-c" data-v="b">イ：Na₂CO₃</button>
+<button class="q4-c" data-v="c">ウ：MgCl(OH)</button>
+<button class="q4-c" data-v="d">エ：KHCO₃</button></div><div class="q4-exp">正解は<strong>イ：Na₂CO₃</strong>。<br>Na₂CO₃ には H も OH も残っていないので<strong>正塩</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>NaHSO₄ は塩の分類で何にあたるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：正塩</button>
+<button class="q4-c" data-v="b">イ：複塩</button>
+<button class="q4-c" data-v="c">ウ：塩基性塩</button>
+<button class="q4-c" data-v="d">エ：酸性塩</button>
+</div><div class="q4-exp">正解は<strong>エ：酸性塩</strong>。<br>酸の H が残っているので酸性塩です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>Na₂CO₃ は塩の分類で何にあたるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：正塩</button>
+<button class="q4-c" data-v="b">イ：両性塩</button>
+<button class="q4-c" data-v="c">ウ：酸性塩</button>
+<button class="q4-c" data-v="d">エ：塩基性塩</button>
+</div><div class="q4-exp">正解は<strong>ア：正塩</strong>。<br>H も OH も残っていないので正塩です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>塩の分類（酸性塩・正塩・塩基性塩）は何で決まるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：溶けやすさ</button>
+<button class="q4-c" data-v="b">イ：色</button>
+<button class="q4-c" data-v="c">ウ：H や OH が残っているかという形</button>
+<button class="q4-c" data-v="d">エ：水溶液の pH</button>
+</div><div class="q4-exp">正解は<strong>ウ：H や OH が残っているかという形</strong>。<br>分類は形によるもので、水溶液の性質とは関係ありません。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">3</span>塩の水溶液の性質（液性）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab3_salt_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+<div class="read-box"><p>塩の水溶液の性質は、その塩が<strong>どの酸とどの塩基からできたか</strong>（親）を考えるとわかります。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>塩の液性は、酸と塩基の<strong class="rs">綱引き</strong>です。<strong class="rs">強いほうが勝ちます</strong>。<br>・強酸と弱塩基 → 酸の勝ち → <span class="red rs">酸性</span><br>・弱酸と強塩基 → 塩基の勝ち → <span class="blue rs">塩基性</span><br>・強酸と強塩基 → 引き分け → 中性</div>
+<div class="step-calc"><div class="sc-title">📝 塩の液性を判断する手順</div><div class="sc-body">
+<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">塩を「陽イオン」と「陰イオン」に分ける（例：CH₃COONa → Na⁺ と CH₃COO⁻）</div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">親の塩基（陽イオン ＋ OH）と、親の酸（陰イオン ＋ H）を考える（NaOH と CH₃COOH）</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">強い・弱いを判断し、強いほうの性質になる（強塩基 ＋ 弱酸 → <strong class="rs">塩基性</strong>）</div></div>
+</div></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>塩の親</th><th>例</th><th>水溶液の性質</th></tr>
+<tr><td>強酸 ＋ 強塩基 の正塩</td><td>NaCl、K₂SO₄、KNO₃</td><td>中性</td></tr>
+<tr><td>強酸 ＋ 弱塩基</td><td>NH₄Cl、CuSO₄、NH₄NO₃</td><td><span class="red rs">酸性</span></td></tr>
+<tr><td>弱酸 ＋ 強塩基</td><td>CH₃COONa、Na₂CO₃</td><td><span class="blue rs">塩基性</span></td></tr>
+<tr><td>強酸 ＋ 強塩基 の<strong class="rs">酸性塩</strong></td><td>NaHSO₄、KHSO₄</td><td><span class="red rs">酸性</span>（例外として覚える）</td></tr>
+<tr><td>弱酸 ＋ 強塩基 の酸性塩</td><td>NaHCO₃、KHCO₃</td><td><span class="blue rs">弱い塩基性</span></td></tr>
+</table></div>
+<div class="rule-box"><div class="rule-box-title">【重要】注意すべき酸性塩</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>NaHCO₃ 炭酸水素ナトリウム → 塩基性</strong><br>\(\mathrm{NaHCO_3 \longrightarrow Na^+ + HCO_3^-}\)　\(\mathrm{HCO_3^- + H_2O \rightleftarrows H_2CO_3 + OH^-}\)</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>NaHSO₄ 硫酸水素ナトリウム → 酸性</strong><br>\(\mathrm{NaHSO_4 \longrightarrow Na^+ + HSO_4^-}\)　\(\mathrm{HSO_4^- \rightleftarrows H^+ + SO_4^{2-}}\)</div></div>
+</div></div>
+<div class="read-box"><p><strong class="rs">加水分解</strong>：弱酸からできた陰イオン（CH₃COO⁻ など）や弱塩基からできた陽イオン（NH₄⁺ など）は、一部が水と反応してもとの弱酸・弱塩基にもどり、OH⁻ や H⁺ を生じます。これを<strong class="rs">塩の加水分解</strong>といいます。</p><p>\[\mathrm{CH_3COO^- + H_2O \rightleftarrows CH_3COOH + OH^-}\quad(塩基性になる)\]</p><p>\[\mathrm{NH_4^+ + H_2O \rightleftarrows NH_3 + H_3O^+}\quad(酸性になる)\]</p><p>強酸と強塩基からなる正塩（NaCl など）は加水分解しません。</p></div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① <b>強いほう</b>の性質になる</li><li>② NH₄Cl は<b>酸性</b>、CH₃COONa は<b>塩基性</b></li><li>③ NaHCO₃ 塩基性、NaHSO₄ 酸性</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NH₄Cl の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：決まらない</button></div><div class="q4-exp">正解は<strong>ア：酸性</strong>。<br>親は HCl（強酸）と NH₃（弱塩基）。強酸の勝ち → <strong>酸性</strong>。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>CH₃COONa の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：決まらない</button></div><div class="q4-exp">正解は<strong>ウ：塩基性</strong>。<br>親は CH₃COOH（弱酸）と NaOH（強塩基）。強塩基の勝ち → <strong>塩基性</strong>。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>NaHSO₄ の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：決まらない</button></div><div class="q4-exp">正解は<strong>ア：酸性</strong>。<br>HSO₄⁻ が電離して H⁺ を出すので<strong>酸性</strong>。強酸と強塩基の酸性塩です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>K₂SO₄ の水溶液の性質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：塩基性</button>
+<button class="q4-c" data-v="c">ウ：わからない</button>
+<button class="q4-c" data-v="d">エ：中性</button>
+</div><div class="q4-exp">正解は<strong>エ：中性</strong>。<br>強酸（H₂SO₄）と強塩基（KOH）からできた正塩なので中性です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>Na₂CO₃ の水溶液の性質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：塩基性</button>
+<button class="q4-c" data-v="b">イ：酸性</button>
+<button class="q4-c" data-v="c">ウ：両性</button>
+<button class="q4-c" data-v="d">エ：中性</button>
+</div><div class="q4-exp">正解は<strong>ア：塩基性</strong>。<br>弱酸（H₂CO₃）と強塩基（NaOH）からできた塩なので塩基性です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>酸 ＋ 塩基 → <span class="rs">塩</span> ＋ <span class="rs">水</span>（H⁺ ＋ OH⁻ → H₂O）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>塩 ＝ 塩基の<span class="rs">陽イオン</span> ＋ 酸の<span class="rs">陰イオン</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">酸性塩</span>：酸の H が残る（NaHCO₃）　／　<span class="rs">正塩</span>：H も OH も残らない　／　<span class="rs">塩基性塩</span>：OH が残る<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>塩の分類（形）と水溶液の性質（液性）は<span class="rs">別もの</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強酸 ＋ 強塩基の正塩 → <span class="rs">中性</span>　（NaCl・K₂SO₄）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強酸 ＋ 弱塩基の塩 → <span class="rs">酸性</span>　（NH₄Cl・CuSO₄）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>弱酸 ＋ 強塩基の塩 → <span class="rs">塩基性</span>　（CH₃COONa・Na₂CO₃）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>NaHSO₄ は<span class="rs">酸性</span>、NaHCO₃ は弱い<span class="rs">塩基性</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    </ol>
+</section>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="ab3_salt_practice.html">🎯 練習問題（11問）へ</a><a href="index.html" class="sub">📊 単元表へ</a><a href="ab4_calc_lesson.html" class="sub">➡ 次の単元：中和の計算</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
+<!--koe--><script>window.KOE={"ab3_salt_lesson-0": [{"ic": "🤝", "t": "中和反応", "d": "酸 ＋ 塩基 → <b>塩 ＋ 水</b><br>H⁺ ＋ OH⁻ → H₂O", "say": "酸と塩基が反応すると、水と塩ができます。この反応を中和反応といいます。酸の水素イオンと、塩基の水酸化物イオンが結びついて、水ができます。", "a": "koe/audio/ab3_salt_lesson/0_0.mp3"}, {"ic": "🧂", "t": "塩（えん）", "d": "<b>塩基の陽イオン</b> ＋ <b>酸の陰イオン</b><br>例：NaCl、Na₂SO₄", "say": "残った、塩基の陽イオンと、酸の陰イオンが結びついたものが、塩です。しおではなく、えんと読みます。", "a": "koe/audio/ab3_salt_lesson/0_1.mp3"}, {"ic": "⚖️", "t": "反応式の作り方", "d": "H₂SO₄（2価）＋ NaOH（1価）<br>→ NaOH を <b>2つ</b>：H₂SO₄ ＋ 2NaOH → Na₂SO₄ ＋ 2H₂O", "say": "中和反応式は、水素イオンと水酸化物イオンの数をそろえます。硫酸は2価、水酸化ナトリウムは1価なので、水酸化ナトリウムを2つにします。", "a": "koe/audio/ab3_salt_lesson/0_2.mp3"}, {"ic": "⚠️", "t": "水ができない中和", "d": "HCl ＋ NH₃ → <b>NH₄Cl</b>（水はできない）", "say": "アンモニアと塩酸の中和では、水ができません。塩化アンモニウムだけができます。", "a": "koe/audio/ab3_salt_lesson/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 酸 ＋ 塩基 → <b>塩 ＋ 水</b><br>② H⁺ と OH⁻ の<b>数をそろえる</b><br>③ NH₃ ＋ HCl は水ができない", "say": "ポイントです。酸と塩基で、塩と水ができます。水素イオンと水酸化物イオンの数をそろえて係数を決めます。アンモニアと塩酸では、水はできません。", "a": "koe/audio/ab3_salt_lesson/0_4.mp3"}], "ab3_salt_lesson-1": [{"ic": "🅷", "t": "酸性塩", "d": "酸の <b>H が残っている</b>塩<br>例：NaHCO₃、NaHSO₄", "say": "塩は、形によって3つに分けられます。酸の水素が残っている塩を、酸性塩といいます。炭酸水素ナトリウムなどです。", "a": "koe/audio/ab3_salt_lesson/1_0.mp3"}, {"ic": "⚪", "t": "正塩", "d": "H も OH も<b>残っていない</b>塩<br>例：NaCl、Na₂SO₄、Na₂CO₃", "say": "水素も、オーエイチも残っていない塩を、正塩といいます。塩化ナトリウムや硫酸ナトリウムです。", "a": "koe/audio/ab3_salt_lesson/1_1.mp3"}, {"ic": "🅾️", "t": "塩基性塩", "d": "塩基の <b>OH が残っている</b>塩<br>例：Cu(OH)Cl", "say": "塩基のオーエイチが残っている塩を、塩基性塩といいます。", "a": "koe/audio/ab3_salt_lesson/1_2.mp3"}, {"ic": "⚠️", "t": "名前と液性は別", "d": "NaHCO₃ は「酸性塩」でも<br>水溶液は<b>塩基性</b>", "say": "注意しましょう。この分け方は形によるもので、水溶液の性質とは関係ありません。炭酸水素ナトリウムは酸性塩ですが、水溶液は塩基性です。", "a": "koe/audio/ab3_salt_lesson/1_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① H が残る → <b>酸性塩</b>、OH が残る → <b>塩基性塩</b><br>② 分類は<b>形</b>で決まり、液性とは<b>関係ない</b>", "say": "ポイントです。水素が残れば酸性塩、オーエイチが残れば塩基性塩。この分類は形で決まり、液性とは関係ありません。", "a": "koe/audio/ab3_salt_lesson/1_4.mp3"}], "ab3_salt_lesson-2": [{"ic": "🪢", "t": "綱引きで考える", "d": "塩の液性は、親の酸と塩基の<b>綱引き</b><br><b>強いほう</b>が勝つ", "say": "塩の水溶液の性質は、その塩が、どの酸とどの塩基からできたかを考えるとわかります。酸と塩基の綱引きで、強いほうが勝ちます。", "a": "koe/audio/ab3_salt_lesson/2_0.mp3"}, {"ic": "🔍", "t": "判断の手順", "d": "CH₃COONa → Na⁺ と CH₃COO⁻<br>親：NaOH（強）と CH₃COOH（弱）→ <b>塩基性</b>", "say": "酢酸ナトリウムなら、ナトリウムイオンと酢酸イオンに分けます。親は水酸化ナトリウムと酢酸。強い塩基と弱い酸なので、塩基性になります。", "a": "koe/audio/ab3_salt_lesson/2_1.mp3"}, {"ic": "📊", "t": "3つの組み合わせ", "d": "強酸 ＋ 強塩基 → <b>中性</b>（NaCl）<br>強酸 ＋ 弱塩基 → <b>酸性</b>（NH₄Cl）<br>弱酸 ＋ 強塩基 → <b>塩基性</b>（CH₃COONa）", "say": "強い酸と強い塩基なら中性、強い酸と弱い塩基なら酸性、弱い酸と強い塩基なら塩基性です。", "a": "koe/audio/ab3_salt_lesson/2_2.mp3"}, {"ic": "⚠️", "t": "注意する酸性塩", "d": "NaHCO₃ → <b>塩基性</b><br>NaHSO₄ → <b>酸性</b>", "say": "酸性塩では、炭酸水素ナトリウムは塩基性、硫酸水素ナトリウムは酸性です。ここはよく出ます。", "a": "koe/audio/ab3_salt_lesson/2_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① <b>強いほう</b>の性質になる<br>② NH₄Cl は<b>酸性</b>、CH₃COONa は<b>塩基性</b><br>③ NaHCO₃ 塩基性、NaHSO₄ 酸性", "say": "ポイントです。強いほうの性質になります。塩化アンモニウムは酸性、酢酸ナトリウムは塩基性。炭酸水素ナトリウムは塩基性、硫酸水素ナトリウムは酸性です。", "a": "koe/audio/ab3_salt_lesson/2_4.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
+</body>
+</html>

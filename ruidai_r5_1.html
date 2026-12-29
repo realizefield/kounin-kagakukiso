@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>令和5年度 第1回の類題 | 高認GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+.hero{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 100%);
+  color:#fff;padding:24px 20px 22px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.3em,4vw,1.9em);font-weight:800;margin-bottom:6px;}
+.hero .sub{font-size:.86em;opacity:.9;line-height:1.75;}
+.hero .meta{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── SECTION BLOCK ── */
+.section-block{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1em;
+  border-bottom:1.5px solid var(--border);
+}
+.section-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+.section-title .tag{
+  margin-left:auto;font-size:.75em;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+
+/* ── HINT BOX ── */
+.hint-box{
+  margin:14px 16px 0;
+  background:var(--warn-light);border:1.5px solid #fde68a;
+  border-radius:10px;padding:11px 14px;
+  font-size:.87em;line-height:1.8;color:#78350f;
+}
+.hint-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.76em;font-weight:700;
+  padding:2px 10px;border-radius:20px;
+  margin-bottom:6px;
+}
+
+/* ── STEP HINT（途中式のヒント） ── */
+.step-hint{
+  display:none;
+  margin:8px 0 0;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;
+  border-radius:8px;padding:10px 14px;
+  font-size:.85em;line-height:1.8;color:#0c4a6e;
+}
+.step-hint.open{display:block;}
+.step-hint .eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #7dd3fc;
+  text-align:center;margin:5px 0;font-size:.95em;
+}
+
+/* ── Q BLOCK ── */
+.q-block{
+  padding:16px 16px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.q-block:last-of-type{border-bottom:none;}
+.q-header{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.84em;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.q-num.hard{background:var(--accent);}
+.q-num.medium{background:var(--warn);}
+.q-stem{font-size:.93em;font-weight:600;line-height:1.65;flex:1;}
+.q-sub{
+  font-size:.82em;color:var(--text-sub);
+  margin-top:3px;font-weight:400;
+}
+
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+
+.hint-toggle{
+  font-family:inherit;font-size:.78em;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  border:1.5px solid #7dd3fc;background:#f0f9ff;color:#0369a1;
+  cursor:pointer;margin-bottom:8px;transition:.15s;
+}
+.hint-toggle:hover{background:#e0f2fe;}
+
+.q4-exp{
+  display:none;font-size:.85em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-bottom:14px;
+}
+.q4-exp.show{display:block;}
+.q4-exp .eq{
+  display:block;font-weight:700;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #86efac;
+  text-align:center;margin:5px 0;font-size:.95em;color:var(--primary-dark);
+}
+.q4-exp .ans{color:var(--accent);font-weight:800;}
+
+/* ── SCORE BOARD ── */
+.score-board{
+  background:linear-gradient(135deg,var(--primary-light),#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;text-align:center;
+  display:none;
+}
+.score-board.show{display:block;}
+.score-board .big{font-size:2.2em;font-weight:800;color:var(--primary);}
+.score-board .msg{font-size:.9em;color:var(--text-sub);margin-top:6px;}
+.score-board .stars{font-size:1.4em;margin-top:4px;}
+
+/* ── BOTTOM ACTIONS ── */
+.bottom-actions{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.progress-wrap{display:flex;align-items:center;gap:10px;flex:1;}
+.progress-bar{
+  flex:1;height:8px;background:#e2e8f0;
+  border-radius:4px;overflow:hidden;min-width:80px;
+}
+.progress-fill{
+  height:100%;background:var(--primary);
+  border-radius:4px;transition:width .3s;width:0%;
+}
+.progress-text{font-size:.82em;color:var(--text-sub);white-space:nowrap;}
+.reset-all-btn{
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 20px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.reset-all-btn:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .bottom-actions{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>/* 高認版で足した部品 */
+.kounin-box{margin:14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;padding:12px 16px;font-size:.93em;line-height:1.85;color:#431407}
+.kounin-box .kb-t{font-weight:700;color:#c2410c;margin-bottom:4px}.kounin-box ul{margin-left:1.2em}
+.kg-fig{margin:14px 16px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.kg-fig{overflow-x:auto}.kg-fig svg{width:100%;min-width:480px;height:auto;display:block}.kg-fig figcaption{position:sticky;left:0;font-size:.82em;color:#475569;text-align:center;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.container table,.section-box table{display:block;overflow-x:auto;max-width:100%}.page-nav{gap:4px}}
+.kg-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#1e3a8a;font-size:.86em}.kg-nav a{color:#fff;text-decoration:none;font-weight:700}
+.kg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 14px 28px}.kg-foot a{background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.92em}.kg-foot a.s{background:#fff;color:#1e3a8a;border:2px solid #bfdbfe}
+.q-header>div{min-width:0;flex:1}.q-stem .kg-fig{margin:10px 0 8px -30px;padding:6px}.q-stem .kg-fig svg{min-width:0;max-width:460px;margin:auto}.q-stem .kg-fig svg[viewBox="0 0 580 228"]{min-width:440px;max-width:none}
+</style></head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ 高認GAMBA化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">高認 化学基礎 / 第7章 年度別の類題 / 第31単元</div>
+  <h1>令和5年度 第1回の類題</h1>
+  <p class="sub">高認「化学基礎」令和5年度第1回に出た単元と出題の形に合わせて、新しく作った問題です。過去問そのものではありません。<br>大問5つ・20問・5択。1問5点、時間は50分が目安です。まちがえた問題は「復習」から単元にもどれます。</p>
+  <div class="meta"><span class="badge">📝 全20問</span><span class="badge">⏱ 50分</span><span class="badge">💯 100点満点</span></div>
+</header>
+<main>
+<div class="bottom-actions">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 / 20 回答済み</div>
+  </div>
+  <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
+</div>
+<div class="score-board" id="score-board"><div class="stars" id="score-stars"></div><div class="big" id="score-num"></div><div class="msg" id="score-msg"></div></div>
+<div class="section-block"><div class="section-title"><span class="num">1</span>大問1　化学と人間生活<span class="tag">20点</span></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">1</span><div><div class="q-stem">ポリエチレンは、小さな分子であるエチレンが数多くつながってできている。エチレンのようなもとの小さな分子を（ A ）、つながってできた大きな分子を（ B ）という。組み合わせはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：A…同位体　B…同素体</button>
+<button class="q4-c" data-v="b">イ：A…単体　B…化合物</button>
+<button class="q4-c" data-v="c">ウ：A…単量体　B…重合体</button>
+<button class="q4-c" data-v="d">エ：A…単量体　B…単体</button>
+<button class="q4-c" data-v="e">オ：A…重合体　B…単量体</button>
+</div><div class="q4-exp">正解は<strong>ウ：A…単量体　B…重合体</strong>。<br>単量体は<strong>モノマー</strong>、重合体は<strong>ポリマー</strong>ともいいます。<br><a href="kurashi_lesson.html">📖 復習：化学と人間生活</a></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">2</span><div><div class="q-stem">水の入ったコップに赤いインクを1滴落とし、かき混ぜずに1日おくと、水全体がうすい赤色になった。この現象を表す語句はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：凝固</button>
+<button class="q4-c" data-v="b">イ：拡散</button>
+<button class="q4-c" data-v="c">ウ：沈殿</button>
+<button class="q4-c" data-v="d">エ：昇華</button>
+<button class="q4-c" data-v="e">オ：ろ過</button>
+</div><div class="q4-exp">正解は<strong>イ：拡散</strong>。<br>粒子が<strong>熱運動</strong>をしているので、自然に広がります。<br><a href="santai_lesson.html">📖 復習：物質の三態と熱運動</a></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">3</span><div><div class="q-stem">硝酸カルシウム、硝酸ナトリウム、硝酸銅(Ⅱ)を、この順に燃えるようにつめた花火がある。炎の色が現れる順番はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：橙赤色 → 黄色 → 青緑色</button>
+<button class="q4-c" data-v="b">イ：橙赤色 → 青緑色 → 黄色</button>
+<button class="q4-c" data-v="c">ウ：赤紫色 → 黄色 → 黄緑色</button>
+<button class="q4-c" data-v="d">エ：青緑色 → 黄色 → 橙赤色</button>
+<button class="q4-c" data-v="e">オ：黄色 → 橙赤色 → 青緑色</button>
+</div><div class="q4-exp">正解は<strong>ア：橙赤色 → 黄色 → 青緑色</strong>。<br>Ca は橙赤、Na は黄、Cu は青緑です。<br><a href="kagaku3.html">📖 復習：同素体・炎色反応・沈殿反応</a></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">4</span><div><div class="q-stem">斜方硫黄、赤リン、単斜硫黄、オゾン、黒鉛のうち、互いに同素体である組み合わせはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：斜方硫黄と赤リン</button>
+<button class="q4-c" data-v="b">イ：斜方硫黄と単斜硫黄</button>
+<button class="q4-c" data-v="c">ウ：単斜硫黄とオゾン</button>
+<button class="q4-c" data-v="d">エ：オゾンと黒鉛</button>
+<button class="q4-c" data-v="e">オ：赤リンと黒鉛</button>
+</div><div class="q4-exp">正解は<strong>イ：斜方硫黄と単斜硫黄</strong>。<br>どちらも<strong>硫黄 S</strong> だけでできた単体です。<br><a href="kagaku3.html">📖 復習：同素体・炎色反応・沈殿反応</a></div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">2</span>大問2　物質の構成粒子<span class="tag">20点</span></div>
+<div class="q-block" data-correct="e"><div class="q-header"><span class="q-num">5</span><div><div class="q-stem">酸素には、次の3種類の原子がある。A にあてはまる数と、これらの原子どうしの関係を表す語句の組み合わせはどれか。<div class="tbl-wrap" style="overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;font-size:.95em;background:#fff"><tr><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center"></th><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">¹⁶₈O</th><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">¹⁷₈O</th><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">¹⁸₈O</th></tr><tr><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">陽子の数</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">8</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">8</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">8</td></tr><tr><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">中性子の数</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">8</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">9</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">A</td></tr></table></div></div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：A…18　同位体</button>
+<button class="q4-c" data-v="b">イ：A…9　同位体</button>
+<button class="q4-c" data-v="c">ウ：A…8　同素体</button>
+<button class="q4-c" data-v="d">エ：A…10　同素体</button>
+<button class="q4-c" data-v="e">オ：A…10　同位体</button>
+</div><div class="q4-exp">正解は<strong>オ：A…10　同位体</strong>。<br>18−8＝<strong>10</strong>。陽子の数が同じで中性子の数がちがう原子どうしが同位体です。<br><a href="chem_atom.html">📖 復習：原子の構造と電子配置</a></div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">6</span><div><div class="q-stem">放射性同位体の量が半分になるまでの時間を半減期という。半減期が5700年の同位体は、17100年たつと、はじめの何分の1になるか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：3分の1</button>
+<button class="q4-c" data-v="b">イ：2分の1</button>
+<button class="q4-c" data-v="c">ウ：16分の1</button>
+<button class="q4-c" data-v="d">エ：8分の1</button>
+<button class="q4-c" data-v="e">オ：4分の1</button>
+</div><div class="q4-exp">正解は<strong>エ：8分の1</strong>。<br>17100÷5700＝3回。1/2×1/2×1/2＝<strong>1/8</strong> です。<br><a href="chem_atom.html">📖 復習：原子の構造と電子配置</a></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">7</span><div><div class="q-stem">ベリリウム原子 ⁹₄Be のつくりとして正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：原子核に陽子4個と電子4個、まわりに中性子5個</button>
+<button class="q4-c" data-v="b">イ：原子核に陽子4個と中性子5個、まわりに電子4個</button>
+<button class="q4-c" data-v="c">ウ：原子核に陽子5個と中性子4個、まわりに電子5個</button>
+<button class="q4-c" data-v="d">エ：原子核に陽子4個と中性子9個、まわりに電子4個</button>
+<button class="q4-c" data-v="e">オ：原子核に陽子9個と中性子4個、まわりに電子9個</button>
+</div><div class="q4-exp">正解は<strong>イ：原子核に陽子4個と中性子5個、まわりに電子4個</strong>。<br>中性子は 9−4＝<strong>5個</strong>。電子は、原子核のまわりにあります。<br><a href="chem_atom.html">📖 復習：原子の構造と電子配置</a></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">8</span><div><div class="q-stem">原子番号が3から10まで1つずつふえるとき、価電子の数はどのように変わるか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1、2、3、4、5、6、7、0</button>
+<button class="q4-c" data-v="b">イ：2、2、2、2、2、2、2、2</button>
+<button class="q4-c" data-v="c">ウ：1、2、3、4、5、6、7、8</button>
+<button class="q4-c" data-v="d">エ：0、1、2、3、4、5、6、7</button>
+<button class="q4-c" data-v="e">オ：3、4、5、6、7、8、9、10</button>
+</div><div class="q4-exp">正解は<strong>ア：1、2、3、4、5、6、7、0</strong>。<br>最後のネオンは貴ガスなので、価電子は<strong>0</strong>とします。<br><a href="chem_ion.html">📖 復習：周期表とイオン</a></div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">3</span>大問3　物質と化学結合<span class="tag">20点</span></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">9</span><div><div class="q-stem">1価の陰イオンになったとき、アルゴン Ar と同じ電子配置になる原子はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：S</button>
+<button class="q4-c" data-v="b">イ：Ca</button>
+<button class="q4-c" data-v="c">ウ：K</button>
+<button class="q4-c" data-v="d">エ：Cl</button>
+<button class="q4-c" data-v="e">オ：F</button>
+</div><div class="q4-exp">正解は<strong>エ：Cl</strong>。<br>Cl（電子17個）が1個受け取って<strong>18個</strong>になります。F⁻ はネオンと同じです。<br><a href="chem_ion.html">📖 復習：周期表とイオン</a></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">10</span><div><div class="q-stem">酸化アルミニウムと塩化鉄(Ⅲ)の組成式の組み合わせはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：Al₃O₂ と Fe₃Cl</button>
+<button class="q4-c" data-v="b">イ：Al₂O₃ と FeCl₃</button>
+<button class="q4-c" data-v="c">ウ：AlO₃ と FeCl₂</button>
+<button class="q4-c" data-v="d">エ：AlO と FeCl₃</button>
+<button class="q4-c" data-v="e">オ：Al₂O₃ と FeCl₂</button>
+</div><div class="q4-exp">正解は<strong>イ：Al₂O₃ と FeCl₃</strong>。<br>(Ⅲ) は鉄が<strong>3価</strong>（Fe³⁺）という意味です。<br><a href="bond_ion_lesson.html">📖 復習：イオン結合と組成式</a></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">11</span><div><div class="q-stem">メタン CH₄ と同じ形（正四面体形）の分子はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：四塩化炭素 CCl₄</button>
+<button class="q4-c" data-v="b">イ：アンモニア NH₃</button>
+<button class="q4-c" data-v="c">ウ：二酸化炭素 CO₂</button>
+<button class="q4-c" data-v="d">エ：塩化水素 HCl</button>
+<button class="q4-c" data-v="e">オ：硫化水素 H₂S</button>
+</div><div class="q4-exp">正解は<strong>ア：四塩化炭素 CCl₄</strong>。<br>CH₄ の H が Cl にかわった形です。NH₃ は三角錐形、H₂S は折れ線形です。<br><a href="bond_kyoyu_lesson.html">📖 復習：共有結合と分子の形</a></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">12</span><div><div class="q-stem">物質 A、B の電気の通しやすさを示す。A、B の組み合わせはどれか。<div class="tbl-wrap" style="overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;font-size:.95em;background:#fff"><tr><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center"></th><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">固体</th><th style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">とかした液体</th></tr><tr><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">A</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">通す</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">通す</td></tr><tr><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">B</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">通さない</td><td style="border:1px solid #94a3b8;padding:6px 9px;text-align:center">通す</td></tr></table></div></div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：A…鉄　B…銅</button>
+<button class="q4-c" data-v="b">イ：A…銅　B…塩化ナトリウム</button>
+<button class="q4-c" data-v="c">ウ：A…塩化ナトリウム　B…銅</button>
+<button class="q4-c" data-v="d">エ：A…銅　B…ヨウ素</button>
+<button class="q4-c" data-v="e">オ：A…ヨウ素　B…塩化ナトリウム</button>
+</div><div class="q4-exp">正解は<strong>イ：A…銅　B…塩化ナトリウム</strong>。<br>固体で通すのは金属、とかすと通すのは<strong>イオン結晶</strong>です。ヨウ素は、どちらでも通しません。<br><a href="bond_kinzoku_lesson.html">📖 復習：金属結合と結晶のくらべ方</a></div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">4</span>大問4　物質量と化学反応式<span class="tag">20点</span></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">13</span><div><div class="q-stem">1円硬貨は1.0g、50円硬貨は4.0g、10円硬貨は4.5g である。1円硬貨の質量を2と決めたとき、50円硬貨と10円硬貨の相対質量の組み合わせはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：50円…6.0　10円…6.5</button>
+<button class="q4-c" data-v="b">イ：50円…9.0　10円…8.0</button>
+<button class="q4-c" data-v="c">ウ：50円…4.0　10円…4.5</button>
+<button class="q4-c" data-v="d">エ：50円…8.0　10円…9.0</button>
+<button class="q4-c" data-v="e">オ：50円…2.0　10円…2.25</button>
+</div><div class="q4-exp">正解は<strong>エ：50円…8.0　10円…9.0</strong>。<br>1.0g を2とするので、質量の値を<strong>2倍</strong>します。原子の相対質量も同じ考え方です。<br><a href="mol1_lesson.html">📖 復習：原子量・分子量・式量</a></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">14</span><div><div class="q-stem">酸化マグネシウム MgO にふくまれるマグネシウムと酸素の質量の比はどれか。（Mg＝24、O＝16）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：3：2</button>
+<button class="q4-c" data-v="b">イ：1：1</button>
+<button class="q4-c" data-v="c">ウ：2：3</button>
+<button class="q4-c" data-v="d">エ：2：1</button>
+<button class="q4-c" data-v="e">オ：4：1</button>
+</div><div class="q4-exp">正解は<strong>ア：3：2</strong>。<br>原子の数は1：1なので、質量の比は 24：16＝<strong>3：2</strong><br><a href="mol1_lesson.html">📖 復習：原子量・分子量・式量</a></div></div>
+<div class="q-block" data-correct="e"><div class="q-header"><span class="q-num">15</span><div><div class="q-stem">塩化ナトリウム NaCl 11.7g を水に溶かして 500mL にした。この水溶液のモル濃度はどれか。（NaCl＝58.5）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.20 mol/L</button>
+<button class="q4-c" data-v="b">イ：0.10 mol/L</button>
+<button class="q4-c" data-v="c">ウ：2.5 mol/L</button>
+<button class="q4-c" data-v="d">エ：23.4 mol/L</button>
+<button class="q4-c" data-v="e">オ：0.40 mol/L</button>
+</div><div class="q4-exp">正解は<strong>オ：0.40 mol/L</strong>。<br>11.7÷58.5＝0.200mol。0.200÷0.500＝<strong>0.40mol/L</strong><br><a href="mol3_lesson.html">📖 復習：溶液の濃度</a></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">16</span><div><div class="q-stem">過酸化水素水から酸素をつくる。ふたまた試験管や三角フラスコに先に入れる黒い粉は（ A ）で、反応を速める（ B ）としてはたらく。酸素は水に溶けにくいので（ C ）で集める。組み合わせはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：A…酸化マンガン(Ⅳ)　B…指示薬　C…下方置換</button>
+<button class="q4-c" data-v="b">イ：A…酸化マンガン(Ⅳ)　B…触媒　C…水上置換</button>
+<button class="q4-c" data-v="c">ウ：A…酸化銅(Ⅱ)　B…溶媒　C…水上置換</button>
+<button class="q4-c" data-v="d">エ：A…炭素　B…酸　C…上方置換</button>
+<button class="q4-c" data-v="e">オ：A…酸化マンガン(Ⅳ)　B…触媒　C…上方置換</button>
+</div><div class="q4-exp">正解は<strong>イ：A…酸化マンガン(Ⅳ)　B…触媒　C…水上置換</strong>。<br><strong>触媒</strong>は、自分は変わらずに反応を速くする物質です。<br><a href="tankyu_lesson.html">📖 復習：探究：実験の考え方</a></div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">5</span>大問5　化学反応<span class="tag">20点</span></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">17</span><div><div class="q-stem">ブレンステッド・ローリーの定義で、下線部の物質が酸としてはたらいているものはどれか。右向きの反応で考えること。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：<u>NH₃</u> ＋ HCl → NH₄Cl</button>
+<button class="q4-c" data-v="b">イ：HCl ＋ <u>H₂O</u> → H₃O⁺ ＋ Cl⁻</button>
+<button class="q4-c" data-v="c">ウ：<u>CO₃²⁻</u> ＋ H₂O → HCO₃⁻ ＋ OH⁻</button>
+<button class="q4-c" data-v="d">エ：NH₃ ＋ <u>H₂O</u> → NH₄⁺ ＋ OH⁻</button>
+<button class="q4-c" data-v="e">オ：CH₃COOH ＋ <u>H₂O</u> → CH₃COO⁻ ＋ H₃O⁺</button>
+</div><div class="q4-exp">正解は<strong>エ：NH₃ ＋ <u>H₂O</u> → NH₄⁺ ＋ OH⁻</strong>。<br>H⁺ を<strong>与える</strong>ほうが酸です。H₂O は、相手によって酸にも塩基にもなります。<br><a href="ab1_def_lesson.html">📖 復習：酸と塩基の定義・強弱</a></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">18</span><div><div class="q-stem">0.10mol/L の硫酸 10mL に、0.10mol/L の水酸化ナトリウム水溶液 10mL を混ぜた。正しい説明はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：酸が残り、水溶液は酸性になる</button>
+<button class="q4-c" data-v="b">イ：ちょうど中和し、水溶液は中性になる</button>
+<button class="q4-c" data-v="c">ウ：水酸化ナトリウムがあと 30mL 必要である</button>
+<button class="q4-c" data-v="d">エ：塩基が残り、水溶液は塩基性になる</button>
+<button class="q4-c" data-v="e">オ：中和は起こらず、2つの層に分かれる</button>
+</div><div class="q4-exp">正解は<strong>ア：酸が残り、水溶液は酸性になる</strong>。<br>H⁺ は 2×0.10×10＝2.0ミリmol、OH⁻ は 1.0ミリmol。<strong>硫酸は2価</strong>なので酸が残ります。必要なのは、あと10mLです。<br><a href="ab4_calc_lesson.html">📖 復習：中和の計算</a></div></div>
+<div class="q-block" data-correct="e"><div class="q-header"><span class="q-num">19</span><div><div class="q-stem">次の反応のうち、酸化還元反応はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：NH₃ ＋ HCl → NH₄Cl</button>
+<button class="q4-c" data-v="b">イ：HCl ＋ NaOH → NaCl ＋ H₂O</button>
+<button class="q4-c" data-v="c">ウ：NaCl ＋ AgNO₃ → AgCl ＋ NaNO₃</button>
+<button class="q4-c" data-v="d">エ：CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂</button>
+<button class="q4-c" data-v="e">オ：2Mg ＋ O₂ → 2MgO</button>
+</div><div class="q4-exp">正解は<strong>オ：2Mg ＋ O₂ → 2MgO</strong>。<br>Mg が0から＋2に変わります。<strong>単体</strong>が出てくる反応は、酸化還元反応と考えてよいです。<br><a href="oxred_def_lesson.html">📖 復習：酸化・還元の定義</a></div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">20</span><div><div class="q-stem">うすい塩酸に入れても、気体が発生しない金属はどれか。<br>（イオン化列：Mg＞Al＞Zn＞Fe＞(H₂)＞Cu）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：鉄</button>
+<button class="q4-c" data-v="b">イ：亜鉛</button>
+<button class="q4-c" data-v="c">ウ：マグネシウム</button>
+<button class="q4-c" data-v="d">エ：銅</button>
+<button class="q4-c" data-v="e">オ：アルミニウム</button>
+</div><div class="q4-exp">正解は<strong>エ：銅</strong>。<br><strong>水素より右</strong>にある銅は、塩酸の H⁺ に電子をわたせません。<br><a href="ch11_ion_tendency.html">📖 復習：イオン化傾向</a></div></div>
+</div>
+
+
+<div class="next-actions">
+  <h3>🎉 練習問題お疲れさま！</h3>
+  <p>間違えた問題はレッスンに戻って確認しましょう。<br>全問正解できたら次の単元へ進もう！</p>
+  <div class="links"><a href="ruidai_r5_2.html">📝 第2回の類題へ</a>
+    
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  <a href="ruidai_r4_1.html" class="sub">➡ 次の単元：令和4年度の類題</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── ヒント開閉 ── */
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const open=hint.classList.toggle('open');
+  btn.textContent=open?'💡 ヒントを隠す':'💡 ヒントを見る';
+}
+
+/* ── 問題ロジック ── */
+let answered=0;
+const TOTAL=document.querySelectorAll('.q-block').length;
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q-block').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        // ヒントを閉じる
+        const hint=q.querySelector('.step-hint');
+        if(hint){hint.classList.remove('open');}
+        const htBtn=q.querySelector('.hint-toggle');
+        if(htBtn){htBtn.textContent='💡 ヒントを見る';}
+
+        exp.classList.add('show');
+        answered++;
+        updateProgress();
+        if(answered===TOTAL) setTimeout(showScore,600);
+      });
+    });
+  });
+
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct=Math.round(answered/TOTAL*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 回答済み`;
+  if(document.getElementById('prog-fill2')){
+    document.getElementById('prog-fill2').style.width=pct+'%';
+    document.getElementById('prog-text2').textContent=`${answered} / ${TOTAL} 回答済み`;
+  }
+}
+
+function showScore(){
+  // 正解数を数える
+  const correct=TOTAL-document.querySelectorAll('.q4-c.wrong').length;
+  const board=document.getElementById('score-board');
+  const pct=correct/TOTAL;
+  let stars='',msg='';
+  if(pct===1){
+    stars='🌟🌟🌟';msg='完璧です！全問正解おめでとう！';
+    launchConfetti();setTimeout(launchConfetti,800);
+  } else if(pct>=.8){
+    stars='⭐⭐🌟';msg='よくできました！惜しい問題をレッスンで確認しよう。';
+  } else if(pct>=.6){
+    stars='⭐⭐';msg='もう少し！間違えた問題の解説をよく読んでみよう。';
+  } else {
+    stars='⭐';msg='レッスンに戻って、パターンと目のつけどころをもう一度確認しよう。';
+  }
+  document.getElementById('score-stars').textContent=stars;
+  document.getElementById('score-num').textContent=`${correct*5}点（${correct} / ${TOTAL} 正解）`;
+  document.getElementById('score-msg').textContent=msg;
+  board.classList.add('show');
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  answered=0;
+  document.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  document.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  document.querySelectorAll('.step-hint').forEach(h=>{
+    h.classList.remove('open');
+  });
+  document.querySelectorAll('.hint-toggle').forEach(b=>{
+    b.textContent='💡 ヒントを見る';
+  });
+  document.getElementById('score-board').classList.remove('show');
+  updateProgress();
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+</body>
+</html>

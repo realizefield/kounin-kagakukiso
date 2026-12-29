@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学反応式のつくり方 | 高認GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
+<style>/* 高認版で足した部品 */
+.kounin-box{margin:14px;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;padding:12px 16px;font-size:.93em;line-height:1.85;color:#431407}
+.kounin-box .kb-t{font-weight:700;color:#c2410c;margin-bottom:4px}.kounin-box ul{margin-left:1.2em}
+.kg-fig{margin:14px 16px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.kg-fig{overflow-x:auto}.kg-fig svg{width:100%;min-width:480px;height:auto;display:block}.kg-fig figcaption{position:sticky;left:0;font-size:.82em;color:#475569;text-align:center;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.container table,.section-box table{display:block;overflow-x:auto;max-width:100%}.page-nav{gap:4px}}
+.kg-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#1e3a8a;font-size:.86em}.kg-nav a{color:#fff;text-decoration:none;font-weight:700}
+.kg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 14px 28px}.kg-foot a{background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:.92em}.kg-foot a.s{background:#fff;color:#1e3a8a;border:2px solid #bfdbfe}
+.q-header>div{min-width:0;flex:1}.q-stem .kg-fig{margin:10px 0 8px -30px;padding:6px}.q-stem .kg-fig svg{min-width:0;max-width:460px;margin:auto}.q-stem .kg-fig svg[viewBox="0 0 580 228"]{min-width:440px;max-width:none}
+</style></head>
+<body class="sheet-on">
+<nav class="topnav"><span class="brand">⚗️ 高認GAMBA化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol4_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">高認 化学基礎 / 第3章 物質量と化学反応式 / 第14単元</div>
+  <h1>化学反応式のつくり方</h1>
+  <p class="sub">化学反応式は「原子の数あわせ」です。目算法のやり方を身につければ、高認に出る反応式は書けるようになります。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
+<main><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li>燃焼の反応式の<b>係数</b>を合わせる問題がよく出ます。</li></ul></div>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>化学反応式とは</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+<div class="read-box"><p>化学変化を化学式を使って表した式を<strong class="rs">化学反応式</strong>（反応式）といいます。</p><p>反応の前後で原子がなくなったり、新しく生まれたりはしません（原子の組み合わせが変わるだけ）。だから、<strong>左辺と右辺で、それぞれの原子の数が等しく</strong>なるように係数をつけます。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】化学反応式の書き方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">左辺に<strong class="rs">反応する物質</strong>（反応物）、右辺に<strong class="rs">できる物質</strong>（生成物）の化学式を書き、→で結ぶ</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の原子の数が等しくなるように<strong class="rs">係数</strong>をつける</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">係数は<strong class="rs">いちばん簡単な整数</strong>にする。1は書かない</div></div></div></div>
+<div class="point-box"><span class="label">★ 係数の求め方</span><ul><li><strong class="rs">目算法</strong>：いちばん複雑な物質の係数を1として、順に合わせる</li></ul></div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 両辺の<b>原子の数</b>を等しく</li><li>② 係数は簡単な整数、1は書かない</li><li>③ 求め方：<b>目算法</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>化学反応式で、両辺で必ず等しくなるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：分子の数</button>
+<button class="q4-c" data-v="b">イ：それぞれの原子の数</button>
+<button class="q4-c" data-v="c">ウ：係数の合計</button>
+<button class="q4-c" data-v="d">エ：物質の種類</button>
+</div><div class="q4-exp">正解は<strong>イ：それぞれの原子の数</strong>。<br>原子は消えたり生まれたりしないので、<strong>原子の数</strong>が等しくなります。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>化学反応式の左辺に書くのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：溶媒</button>
+<button class="q4-c" data-v="b">イ：触媒</button>
+<button class="q4-c" data-v="c">ウ：生成物（できる物質）</button>
+<button class="q4-c" data-v="d">エ：反応物（反応する物質）</button>
+</div><div class="q4-exp">正解は<strong>エ：反応物（反応する物質）</strong>。<br>左辺に反応物、右辺に生成物を書き、→ で結びます。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>係数が1のときはどうするか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：書かない</button>
+<button class="q4-c" data-v="b">イ：必ず書く</button>
+<button class="q4-c" data-v="c">ウ：かっこに入れる</button>
+<button class="q4-c" data-v="d">エ：0と書く</button>
+</div><div class="q4-exp">正解は<strong>ア：書かない</strong>。<br>係数1は書きません。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>係数はどのようにするか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：いちばん簡単な整数の比</button>
+<button class="q4-c" data-v="b">イ：小数</button>
+<button class="q4-c" data-v="c">ウ：できるだけ大きな数</button>
+<button class="q4-c" data-v="d">エ：分数のまま</button>
+</div><div class="q4-exp">正解は<strong>ア：いちばん簡単な整数の比</strong>。<br>係数はいちばん簡単な整数にします。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>2H₂ ＋ O₂ → 2H₂O の左辺の H 原子は何個か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2個</button>
+<button class="q4-c" data-v="b">イ：8個</button>
+<button class="q4-c" data-v="c">ウ：6個</button>
+<button class="q4-c" data-v="d">エ：4個</button>
+</div><div class="q4-exp">正解は<strong>エ：4個</strong>。<br>H₂ が2つなので H は 2×2＝4個です。右辺も H₂O 2つで4個。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>目算法（燃焼の反応式）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+<div class="read-box"><p>C・H（・O）でできた物質が完全燃焼すると、<strong>二酸化炭素 CO₂ と水 H₂O</strong> ができます。</p></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】エタン C₂H₆ の完全燃焼の化学反応式を書け。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 反応物と生成物を書く：C₂H₆ ＋ O₂ → CO₂ ＋ H₂O</div><div>② C₂H₆ の係数を1として、C と H を合わせる：C₂H₆ ＋ O₂ → <strong>2</strong>CO₂ ＋ <strong>3</strong>H₂O</div><div>③ 右辺の O は 2×2＋3＝7個。O₂ の係数は 7/2：C₂H₆ ＋ <strong>7/2</strong>O₂ → 2CO₂ ＋ 3H₂O</div><div>④ 分数をなくすため両辺を2倍：2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</div><div>答え　<span class="ans">2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</span></div></div></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>燃焼の式は <strong class="rs">C → H → O</strong> の順に合わせます。O はいちばん最後。O₂ の係数が分数になったら、全体を2倍します。</div>
+<div class="tbl-wrap"><table class="t-table left"><tr><th>燃える物質</th><th>完全燃焼の化学反応式</th></tr><tr><td>メタン CH₄</td><td>CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</td></tr><tr><td>プロパン C₃H₈</td><td>C₃H₈ ＋ 5O₂ → 3CO₂ ＋ 4H₂O</td></tr><tr><td>エチレン C₂H₄</td><td>C₂H₄ ＋ 3O₂ → 2CO₂ ＋ 2H₂O</td></tr><tr><td>アセチレン C₂H₂</td><td>2C₂H₂ ＋ 5O₂ → 4CO₂ ＋ 2H₂O</td></tr><tr><td>エタノール C₂H₅OH</td><td>C₂H₅OH ＋ 3O₂ → 2CO₂ ＋ 3H₂O</td></tr><tr><td>メタノール CH₃OH</td><td>2CH₃OH ＋ 3O₂ → 2CO₂ ＋ 4H₂O</td></tr></table></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ エタノールの O を数え忘れる</span><br><span class="mb-right">○ C₂H₅OH の中にも O が1個ある。右辺の O（7個）から 1個引いて、O₂ は 3個</span></div></div></div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① <b>C → H → O</b> の順に合わせる</li><li>② O₂ が分数なら<b>2倍</b></li><li>③ エタノールは中の <b>O</b> も数える</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>プロパン C₃H₈ の完全燃焼で、O₂ の係数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
+<button class="q4-c" data-v="b">イ：4</button>
+<button class="q4-c" data-v="c">ウ：5</button>
+<button class="q4-c" data-v="d">エ：10</button>
+</div><div class="q4-exp">正解は<strong>ウ：5</strong>。<br>C₃H₈＋5O₂→3CO₂＋4H₂O。右辺の O は 6＋4＝10個なので O₂ は <strong>5</strong>。</div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>2Cu ＋ O₂ → 2CuO のように、銀の酸化 aAg ＋ bO₂ → cAg₂O を完成させると？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2Ag ＋ O₂ → 2Ag₂O</button>
+<button class="q4-c" data-v="b">イ：Ag ＋ O₂ → Ag₂O</button>
+<button class="q4-c" data-v="c">ウ：4Ag ＋ 2O₂ → 2Ag₂O</button>
+<button class="q4-c" data-v="d">エ：4Ag ＋ O₂ → 2Ag₂O</button>
+</div><div class="q4-exp">正解は<strong>エ：4Ag ＋ O₂ → 2Ag₂O</strong>。<br>O₂ 1個で Ag₂O が2個、Ag は4個。<strong>4Ag＋O₂→2Ag₂O</strong></div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>メタン CH₄ の完全燃焼の化学反応式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：CH₄ ＋ O₂ → CO₂ ＋ H₂O</button>
+<button class="q4-c" data-v="b">イ：CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</button>
+<button class="q4-c" data-v="c">ウ：2CH₄ ＋ O₂ → 2CO₂ ＋ H₂O</button>
+<button class="q4-c" data-v="d">エ：CH₄ ＋ 3O₂ → CO₂ ＋ 2H₂O</button>
+</div><div class="q4-exp">正解は<strong>イ：CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</strong>。<br>C → H → O の順に合わせます。右辺の O は 2＋2＝4個なので O₂ は2。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>燃焼の式で、最後に合わせる原子はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：N</button>
+<button class="q4-c" data-v="b">イ：H</button>
+<button class="q4-c" data-v="c">ウ：C</button>
+<button class="q4-c" data-v="d">エ：O</button>
+</div><div class="q4-exp">正解は<strong>エ：O</strong>。<br>燃焼の式は C → H → O の順。O はいちばん最後です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問5</span>エタノール C₂H₅OH の完全燃焼で、O₂ の係数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：7</button>
+<button class="q4-c" data-v="b">イ：3</button>
+<button class="q4-c" data-v="c">ウ：7/2</button>
+<button class="q4-c" data-v="d">エ：2</button>
+</div><div class="q4-exp">正解は<strong>イ：3</strong>。<br>C₂H₅OH ＋ 3O₂ → 2CO₂ ＋ 3H₂O。エタノールの中の O 1個を忘れないこと。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">3</span>イオン反応式</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
+<div class="read-box"><p>水溶液中のイオンが関係する反応では、<strong>反応にかかわらないイオンを除いて</strong>、かかわるイオンだけで表すことがあります。これを<strong class="rs">イオン反応式</strong>といいます。</p></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題4】AgNO₃ ＋ NaCl → AgCl↓ ＋ NaNO₃ をイオン反応式にせよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 水溶液中のイオンで書く：Ag⁺ ＋ NO₃⁻ ＋ Na⁺ ＋ Cl⁻ → AgCl ＋ Na⁺ ＋ NO₃⁻</div><div>② 両辺で変わらない Na⁺ と NO₃⁻ を消す</div><div>答え　<span class="ans">Ag⁺ ＋ Cl⁻ → AgCl</span></div></div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】イオン反応式のきまり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">両辺の<strong class="rs">原子の数</strong>が等しい</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の<strong class="rs">電荷の合計</strong>も等しい</div></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題5】a Cu ＋ b Ag⁺ → c Cu²⁺ ＋ d Ag を完成させよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>原子：a＝c、b＝d　電荷：b＝2c</div><div>c＝1 とすると a＝1, b＝2, d＝2</div><div>答え　<span class="ans">Cu ＋ 2Ag⁺ → Cu²⁺ ＋ 2Ag</span></div></div></div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 変わらないイオンは<b>消す</b></li><li>② <b>原子の数</b>と<b>電荷の合計</b>を両辺でそろえる</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>CuSO₄ ＋ BaCl₂ → BaSO₄↓ ＋ CuCl₂ のイオン反応式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Cu²⁺ ＋ 2Cl⁻ → CuCl₂</button>
+<button class="q4-c" data-v="b">イ：Cu²⁺ ＋ Ba²⁺ → CuBa</button>
+<button class="q4-c" data-v="c">ウ：Ba²⁺ ＋ SO₄²⁻ → BaSO₄</button>
+<button class="q4-c" data-v="d">エ：SO₄²⁻ ＋ 2Cl⁻ → SO₄Cl₂</button>
+</div><div class="q4-exp">正解は<strong>ウ：Ba²⁺ ＋ SO₄²⁻ → BaSO₄</strong>。<br>沈殿する BaSO₄ ができる部分だけ。<strong>Ba²⁺＋SO₄²⁻→BaSO₄</strong></div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>a Al ＋ b H⁺ → c Al³⁺ ＋ d H₂ を完成させると？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Al ＋ 3H⁺ → Al³⁺ ＋ H₂</button>
+<button class="q4-c" data-v="b">イ：Al ＋ 2H⁺ → Al³⁺ ＋ H₂</button>
+<button class="q4-c" data-v="c">ウ：2Al ＋ 3H⁺ → 2Al³⁺ ＋ 3H₂</button>
+<button class="q4-c" data-v="d">エ：2Al ＋ 6H⁺ → 2Al³⁺ ＋ 3H₂</button>
+</div><div class="q4-exp">正解は<strong>エ：2Al ＋ 6H⁺ → 2Al³⁺ ＋ 3H₂</strong>。<br>電荷：b＝3c、H：b＝2d、Al：a＝c。c＝2 とすると b＝6, d＝3。<strong>2Al＋6H⁺→2Al³⁺＋3H₂</strong></div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>イオン反応式で、両辺でそろえるものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：質量だけ</button>
+<button class="q4-c" data-v="b">イ：分子の数</button>
+<button class="q4-c" data-v="c">ウ：原子の数だけ</button>
+<button class="q4-c" data-v="d">エ：原子の数と電荷の合計</button>
+</div><div class="q4-exp">正解は<strong>エ：原子の数と電荷の合計</strong>。<br>イオン反応式は、原子の数と電荷の合計の両方を等しくします。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>AgNO₃ ＋ NaCl → AgCl ＋ NaNO₃ のイオン反応式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：AgNO₃ → Ag⁺ ＋ NO₃⁻</button>
+<button class="q4-c" data-v="b">イ：Ag⁺ ＋ Cl⁻ → AgCl</button>
+<button class="q4-c" data-v="c">ウ：Na⁺ ＋ NO₃⁻ → NaNO₃</button>
+<button class="q4-c" data-v="d">エ：Na ＋ Cl → NaCl</button>
+</div><div class="q4-exp">正解は<strong>イ：Ag⁺ ＋ Cl⁻ → AgCl</strong>。<br>反応にかかわらない Na⁺ と NO₃⁻ を消すと Ag⁺ ＋ Cl⁻ → AgCl になります。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>Cu ＋ 2Ag⁺ → Cu²⁺ ＋ 2Ag の左辺の電荷の合計はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：＋2</button>
+<button class="q4-c" data-v="b">イ：＋1</button>
+<button class="q4-c" data-v="c">ウ：－2</button>
+<button class="q4-c" data-v="d">エ：0</button>
+</div><div class="q4-exp">正解は<strong>ア：＋2</strong>。<br>Ag⁺ が2個なので＋2。右辺も Cu²⁺ で＋2 になっています。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>左辺に<span class="rs">反応物</span>、右辺に<span class="rs">生成物</span>を書き、両辺の原子の数を揃えるように<span class="rs">係数</span>を付ける<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>係数はいちばん簡単な<span class="rs">整数</span>にし、<span class="rs">1</span>は書かない<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">目算法</span>：いちばん複雑な物質の係数を1として順に合わせる（燃焼の式）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>燃焼の式は <span class="rs">C</span> → <span class="rs">H</span> → <span class="rs">O</span> の順に合わせる。O₂ が分数になったら全体を2倍<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>C・H（・O）からなる物質が完全燃焼すると <span class="rs">CO₂</span> と <span class="rs">H₂O</span> ができる<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">イオン反応式</span>：反応にかかわるイオンだけで表した式<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>イオン反応式では、両辺の原子の数と<span class="rs">電荷</span>の合計を揃える<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="mol4_practice.html">🎯 練習問題（10問）へ</a><a href="index.html" class="sub">📊 単元表へ</a><a href="mol5_lesson.html" class="sub">➡ 次の単元：化学反応式の量的関係</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
+<!--koe--><script>window.KOE={"mol4_lesson-0": [{"ic": "📝", "t": "化学反応式", "d": "化学変化を<b>化学式</b>で表した式<br>左辺 ＝ 反応物、右辺 ＝ 生成物", "say": "化学変化を、化学式を使って表した式を、化学反応式といいます。左に反応する物質、右にできる物質を書いて、矢印で結びます。", "a": "koe/audio/mol4_lesson/0_0.mp3"}, {"ic": "⚖️", "t": "原子の数をそろえる", "d": "原子はなくならない、生まれない<br>→ 両辺の<b>原子の数</b>を等しくする", "say": "反応の前と後で、原子がなくなったり、新しく生まれたりはしません。組み合わせが変わるだけです。だから、左と右で、それぞれの原子の数が等しくなるように係数をつけます。", "a": "koe/audio/mol4_lesson/0_1.mp3"}, {"ic": "🔢", "t": "係数のきまり", "d": "<b>いちばん簡単な整数</b>にする<br><b>1</b>は書かない", "say": "係数は、いちばん簡単な整数にします。1は書きません。", "a": "koe/audio/mol4_lesson/0_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 両辺の<b>原子の数</b>を等しく<br>② 係数は簡単な整数、1は書かない<br>③ 求め方：<b>目算法</b>", "say": "ポイントです。両辺の原子の数を等しくします。係数は、いちばん簡単な整数にして、1は書きません。求め方は、次の目算法で練習しましょう。", "a": "koe/audio/mol4_lesson/k0_0.mp3"}], "mol4_lesson-1": [{"ic": "🔥", "t": "完全燃焼", "d": "C・H（・O）の物質が燃えると<br><b>CO₂</b> と <b>H₂O</b> ができる", "say": "炭素と水素でできた物質が完全燃焼すると、二酸化炭素と水ができます。", "a": "koe/audio/mol4_lesson/1_0.mp3"}, {"ic": "1️⃣", "t": "C → H → O の順", "d": "C₂H₆ の係数を1として C、H を合わせる<br>C₂H₆ ＋ O₂ → <b>2</b>CO₂ ＋ <b>3</b>H₂O", "say": "エタンで考えます。いちばん複雑なエタンの係数を1として、まず炭素、次に水素を合わせます。二酸化炭素が2、水が3になります。", "a": "koe/audio/mol4_lesson/1_1.mp3"}, {"ic": "2️⃣", "t": "O は最後", "d": "右辺の O は 2×2＋3 ＝ 7個<br>O₂ の係数は <b>7/2</b>", "say": "酸素はいちばん最後に合わせます。右の酸素原子は、2かける2たす3で7個。だから酸素分子の係数は、2分の7です。", "a": "koe/audio/mol4_lesson/1_2.mp3"}, {"ic": "3️⃣", "t": "分数は2倍", "d": "全体を2倍<br><b>2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</b>", "say": "分数をなくすために、全体を2倍します。これで完成です。", "a": "koe/audio/mol4_lesson/1_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① <b>C → H → O</b> の順に合わせる<br>② O₂ が分数なら<b>2倍</b><br>③ エタノールは中の <b>O</b> も数える", "say": "ポイントです。炭素、水素、酸素の順に合わせます。酸素分子の係数が分数になったら全体を2倍します。エタノールのように、物質の中に酸素がある場合は、それも数えましょう。", "a": "koe/audio/mol4_lesson/1_4.mp3"}], "mol4_lesson-3": [{"ic": "✂️", "t": "イオン反応式", "d": "反応にかかわらないイオンを<b>除いて</b><br>かかわるイオンだけで表す", "say": "水溶液の中のイオンが関係する反応では、反応にかかわらないイオンを除いて、かかわるイオンだけで表すことがあります。これをイオン反応式といいます。", "a": "koe/audio/mol4_lesson/3_0.mp3"}, {"ic": "🧪", "t": "例：塩化銀の沈殿", "d": "Ag⁺ ＋ NO₃⁻ ＋ Na⁺ ＋ Cl⁻ → AgCl ＋ Na⁺ ＋ NO₃⁻<br>→ <b>Ag⁺ ＋ Cl⁻ → AgCl</b>", "say": "硝酸銀と塩化ナトリウムの反応では、両辺で変わらないナトリウムイオンと硝酸イオンを消します。銀イオンと塩化物イオンから、塩化銀ができる、という式になります。", "a": "koe/audio/mol4_lesson/3_1.mp3"}, {"ic": "⚡", "t": "電荷もそろえる", "d": "Cu ＋ <b>2</b>Ag⁺ → Cu²⁺ ＋ <b>2</b>Ag<br>電荷：左 ＋2 ＝ 右 ＋2", "say": "イオン反応式では、原子の数だけでなく、電荷の合計も両辺で等しくします。銅と銀イオンの反応では、銀イオンが2つで、左右の電荷がプラス2でそろいます。", "a": "koe/audio/mol4_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 変わらないイオンは<b>消す</b><br>② <b>原子の数</b>と<b>電荷の合計</b>を両辺でそろえる", "say": "ポイントです。変わらないイオンは消します。原子の数と、電荷の合計の両方を、左右でそろえましょう。", "a": "koe/audio/mol4_lesson/3_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
+</body>
+</html>
