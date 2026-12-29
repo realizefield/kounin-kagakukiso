@@ -123,7 +123,8 @@
     <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
     <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます</span>
 </div>
-<div class="container"><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li>「元素」と「単体」のことばの使い分けに注意しましょう。</li><li>元素記号は、すべての単元の土台です。1〜20番を覚えましょう。</li></ul></div>
+<div class="container"><div class="kounin-box"><div class="kb-t">📌 高認ではこう出る</div><ul><li>「元素」と「単体」のことばの使い分けに注意しましょう。</li><li>元素記号は、すべての単元の土台です。1〜20番を覚えましょう。</li></ul></div><!--ug--><div class="ugoku" data-u="k02"></div><!--/ug-->
+
 
     <!-- セクション1 -->
     <div class="section-box">
@@ -447,5 +448,6 @@ function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight;
 function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(function(p){ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); requestAnimationFrame(updateCnf); }
 </script>
 <!--koe--><script>window.KOE={"kagaku2-0": [{"ic": "🧩", "t": "元素と単体", "d": "同じ「酸素」でも、2つの意味があります<br><b>元素</b>と<b>単体</b>を区別しよう", "say": "同じ「酸素」という言葉でも、元素の意味で使うときと、単体の意味で使うときがあります。この2つを区別できるようにしましょう。", "a": "koe/audio/kagaku2/0_0.mp3"}, {"ic": "🔤", "t": "元素", "d": "物質をつくっている<b>成分</b>のこと<br>実際に取り出せる物質ではない", "say": "元素は、物質をつくっている成分のことです。材料の名前のようなもので、実際に取り出せる物質のことではありません。", "a": "koe/audio/kagaku2/0_1.mp3"}, {"ic": "🎈", "t": "単体", "d": "1種類の元素でできた、実際に存在する<b>物質</b><br>例：気球のヘリウム、光合成で出る酸素", "say": "単体は、1種類の元素でできていて、実際に存在する物質のことです。気球に入っているヘリウムや、光合成で出てくる酸素は、実物なので単体です。", "a": "koe/audio/kagaku2/0_2.mp3"}, {"ic": "🥬", "t": "見分けるコツ", "d": "「〜からできている」「〜が含まれる」→ <b>元素</b><br>「〜が発生する」「〜を吸入する」→ <b>単体</b>", "say": "見分けるコツです。からできている、や、が含まれる、という言い方なら、成分の意味なので元素です。ホウレンソウに含まれる鉄は元素です。が発生する、や、を吸入する、のように、実物として出てくるなら単体です。", "a": "koe/audio/kagaku2/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 成分の意味 → <b>元素</b><br>② 実物の意味 → <b>単体</b><br>③「含まれる」は元素、「発生する」は単体", "say": "ポイントです。成分の意味なら元素、実物の意味なら単体です。含まれるなら元素、発生するなら単体と覚えましょう。", "a": "koe/audio/kagaku2/0_4.mp3"}], "kagaku2-1": [{"ic": "📋", "t": "元素記号を覚えよう", "d": "原子番号1〜20の元素は<b>必ず覚える</b><br>ごろ合わせで覚えると楽！", "say": "次は元素記号です。原子番号1番から20番までは、化学の基本なので必ず覚えましょう。ごろ合わせを使うと楽に覚えられます。", "a": "koe/audio/kagaku2/1_0.mp3"}, {"ic": "⚓", "t": "1〜10番", "d": "「<b>水兵リーベ ぼくの ふね</b>」<br>H He Li Be B C N O F Ne", "say": "1番から10番は、すいへいリーベ、ぼくのふね、です。水素、ヘリウム、リチウム、ベリリウム、ホウ素、炭素、窒素、酸素、フッ素、ネオンです。", "a": "koe/audio/kagaku2/1_1.mp3"}, {"ic": "🚢", "t": "11〜20番", "d": "「<b>七曲がり シップス クラークか</b>」<br>Na Mg Al Si P S Cl Ar K Ca", "say": "11番から20番は、ななまがり、シップス、クラークか、です。ナトリウム、マグネシウム、アルミニウム、ケイ素、リン、硫黄、塩素、アルゴン、カリウム、カルシウムです。", "a": "koe/audio/kagaku2/1_2.mp3"}, {"ic": "✍️", "t": "書き方の注意", "d": "1文字目は<b>大文字</b>、2文字目は<b>小文字</b><br>例：He、Na、Cl", "say": "元素記号を書くときは、1文字目は大文字、2文字目は小文字にします。たとえば、ヘリウムは、大文字のエイチに小文字のイーです。", "a": "koe/audio/kagaku2/1_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 1〜10：<b>水兵リーベ ぼくの ふね</b><br>② 11〜20：<b>七曲がり シップス クラークか</b><br>③ 2文字目は<b>小文字</b>", "say": "ポイントです。1番から10番は、すいへいリーベ、ぼくのふね。11番から20番は、ななまがり、シップス、クラークか。元素記号の2文字目は小文字で書きます。", "a": "koe/audio/kagaku2/1_4.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
+<!--ug--><link rel="stylesheet" href="ugoku/ugoku.css"><script src="ugoku/ugoku.js"></script><script src="ugoku/time.js"></script><script src="ugoku/k02.js"></script><!--/ug-->
 </body>
 </html>
