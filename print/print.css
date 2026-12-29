@@ -1,0 +1,12 @@
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef4f1;color:#152d37;font-family:"BIZ UDPGothic","Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6}
+.in{max-width:860px;margin:0 auto;padding:12px 12px 48px}.nav{display:flex;flex-wrap:wrap;gap:4px 18px}.nav a,.all a{color:#006453;font-weight:700;display:inline-block;padding:8px 0}
+h1{font-size:22px;line-height:1.4;margin:6px 0 10px}h1 small{display:block;font-size:14px;color:#006453}h2{font-size:18px;margin:26px 0 8px;color:#006453}
+.pn{background:#fff;border:2px solid #9fcabd;border-radius:16px;padding:14px}.pn p{margin:0 0 8px;font-weight:700}.bt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button,.pdf{font-family:inherit;font-size:16px;font-weight:700;line-height:1.4;min-height:50px;padding:8px 12px;border-radius:12px;border:2px solid #006453;background:#fff;color:#006453;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+button.m{background:#006453;color:#fff}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c9306a;outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:8px;cursor:pointer}input{width:24px;height:24px;flex:none;accent-color:#006453}.pn small{display:block;font-size:13px;color:#4d636b;margin-top:6px}
+.sc{overflow-x:auto;border:1px solid #cfe2db;background:#fff}.pg{position:relative;width:100%}.pg img{display:block;width:100%;height:auto}.big .pg{width:200%}.cv{position:absolute;left:0;right:0;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.an{background:#fff;border:2px solid #c9306a;border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.an img{width:100%;height:auto;display:block}
+.pdf{margin-top:8px}@media(max-width:640px){.bt,.an{grid-template-columns:1fr}}
+@page{size:A4;margin:0}@media print{body{background:#fff}.in{max-width:none;padding:0}.in>*:not(.sheet),.sheet>*:not(.sc){display:none!important}.sheet[data-p=n]{display:none}.sc{overflow:visible;border:0}.big .pg,.pg{width:99.6%;break-inside:avoid}.sheet+.sheet[data-p=y]{break-before:page}.sheet[data-p=n]+.sheet{break-before:auto!important}
+.cv{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
